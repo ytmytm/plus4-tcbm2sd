@@ -1,0 +1,52 @@
+--- a/src/tcbm_commands.cpp
++++ b/src/tcbm_commands.cpp
+@@ -239,6 +239,7 @@
+ 
+ void TCBM_Commands::ResetStateMachine()
+ {
++    lastFastWriteByte = 0;
+     tcbmState        = TCBM_STATE_IDLE;
+     deviceRole       = DEVICE_ROLE_PASSIVE;
+     secondaryAddress = 0;
+@@ -403,7 +404,10 @@
+ {
+     TCBM_Bus::ReadBrowseMode();
+     if (!TCBM_Bus::IsDAVAsserted())
++    {
++        lastFastWriteByte = 0;
+         return 0;
++    }
+ 
+     TCBM_Bus::ReadBrowseMode();
+     u8 first = TCBM_Bus::GetPI_Data();
+@@ -412,6 +416,12 @@
+ 
+     if (first != second)
+         return 0;
++
++    // The host clears DIO after sampling the final ACK. Until then a
++    // payload byte in the command range must not start another handshake.
++    if (lastFastWriteByte && second == lastFastWriteByte)
++        return 0;
++    lastFastWriteByte = 0;
+ 
+     if (!(second & 0x80))
+         return 0;
+@@ -1841,6 +1851,8 @@
+ 
+ 		if (blockIoBytesRemaining > 0)
+ 			--blockIoBytesRemaining;
++		if (!blockIoBytesRemaining && data >= TCBM_CODE_COMMAND && data <= TCBM_CODE_SEND)
++			lastFastWriteByte = data;
+ 	}
+ }
+ 
+--- a/src/tcbm_commands.h
++++ b/src/tcbm_commands.h
+@@ -211,5 +211,6 @@
+ 	} fastRequest;
+ 
+ 	u32 blockIoBytesRemaining;
++	u8 lastFastWriteByte;
+ };
+ #endif
