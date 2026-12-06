@@ -159,9 +159,16 @@ try:
                 return
         raise AssertionError(('physical key',row,column,expected,screen_text(bitmap(),subs)))
 
+    def capture_reader(name):
+        m.command('step 20000')
+        at_key()
+        m.command(f'screenshot "{OUT/name}" 2')
+
     matrix(2,5,2,'Paragraph 14 / 2')
     assert 'Graffiti is scrawled' in screen_text(bitmap(),subs)
+    capture_reader('purgatory-paragraph-14-page-2.png')
     matrix(3,4,2,'Paragraph 14 / 1')
+    capture_reader('purgatory-paragraph-14.png')
     assert bitmap()==first
     matrix(4,6,3,'Paragraph 14 / 2')
     matrix(5,6,0,'Paragraph 14 / 1')
