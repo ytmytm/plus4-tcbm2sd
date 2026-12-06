@@ -51,7 +51,7 @@ def native_side(side):
 
 
 def build():
-    target = ROOT / 'dragon_wars-d82.d82'
+    target = ROOT / 'dragon_wars.d82'
     subprocess.run(['c1541', '-format', 'dragon wars,dw', 'd82', str(target)], check=True)
     image = bytearray(target.read_bytes())
     destinations = payload_sectors()

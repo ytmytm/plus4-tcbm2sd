@@ -6,7 +6,7 @@ KickAss (`../../../loader/tools/KickAss.jar`), Exomizer, c1541, ACME, ca65, ld65
 The mapping test also requires py65.
 
 `make` produces `dragon_wars-d82.prg`, its SFX executable, and
-`dragon_wars-d82.d82`. `build_d82.py` reads the five original D64s without
+`dragon_wars.d82`, copied to `games/dragon_wars.d82` for download. `build_d82.py` reads the five original D64s without
 modifying them, translates the separate victory resource for TED, formats the D82,
 allocates native data in its BAM, and adds the
 SFX as the first and only directory file, `DRAGON WARS`. It verifies every
@@ -49,35 +49,6 @@ This executable links VICE to `tcbm_commands.cpp`, `tcbm_bus.cpp` and
 including raw `U0` read/write, rather than a 1551 ROM-only drive emulator.
 Its builder is `tools/build_browser_vice_test.py` in that project. The existing
 Parobek builds alone do not include this backend.
-
-The Pi1551 revision used for development could interpret a final sector byte
-in the range `$81..$84` as a command before the Plus/4 observed ACK.
-`tests/pi1551-fast-write.patch` fixes the drive-side handshake. Apply it in the
-Pi1541 source tree before relinking that revision. The prepared local build
-is available as `tests/build/pi1551`. From the game directory use
-`python3 tests/test_vice.py --pi1551 tests/build/pi1551` to check all four
-values, native Save and a cold Continue. The same option works for the catalog
-and campaign tests.
-
-The test uses a disposable D82 under `../tests/build/run/`, mounts it through
-DOS `CD:GAME.D82`, and uses stock KERNAL LOAD through the TCBM bus. No game
-sectors are injected from the host. It checks U0 reads against original D64
-bytes, an exact one-sector write/readback and restoration, then continues the
-original intro and native game through Begin, confirmation, party acceptance,
-and Purgatory (Y=13, X=20, region=1, facing=2). Logs, screenshots and results are kept in the
-same directory. The monitor needs loopback TCP access.
-
-Override local paths with `--pi1551`, `--vice-data`, and `--rom`. The default
-ROM/data locations are `/usr/local/share/vice`. The native game always loads
-from the mounted image. The focused paragraph regression sets the party at
-Y=14, X=20, facing north and walks onto the event. The matrix backend presses
-L, J, both horizontal cursor keys and K. The test checks the displayed text,
-bitmap equality after paging back, and byte-exact RAM restoration. A native
-Save followed by a new emulator process and Continue checks the persisted
-position and the paragraph event on the saved tile.
-The optional `--catalog` run invokes the native reader for each of the 147
-numbers in that running game, comparing all displayed body text with the
-transcription and checking restoration after each entry.
 
 ## Paragraph reader on a stock 64 KiB Plus/4
 

@@ -1,40 +1,45 @@
-# Dragon Wars — one D82, Plus/4 + TCBM2SD
+# Dragon Wars for Plus/4 and TCBM2SD
 
-Development branch: `dragon-wars-d82`. This directory was copied from the current
-`dragon_wars` working tree; the original directory is unchanged.
+Based on the original Plus/4 port of Dragon Wars, available on
+[Plus/4 World](https://plus4world.powweb.com/software/Dragon_Wars).
 
-The active version is in `src/`. Mount `src/dragon_wars-d82.d82` on TCBM2SD device
-8, then `LOAD"DRAGON WARS",8,1` and `RUN`. It starts the original intro directly.
-All five original disk sides are mapped onto this single mounted image. Reads
-and writes use the existing GEOS-style TCBM2SD `U0` block protocol; no image
-switching is needed. The current save is stored inside the D82.
+Changes in this version
 
-D82 is 1,066,496 bytes (4166 sectors); D80 is 533,248 bytes. The five original
-D64s occupy 3415 sectors. The built D82 additionally contains the intro program
-and all 147 numbered paragraphs. It has 181 free DOS blocks.
+- All five disk sides combined into a single D82 image.
+- All 147 numbered paragraphs built into the game, with an in-game reader.
+- TCBM2SD fastloader for sector reads and writes.
+- Fixed ending with TED graphics and working epilogue screens.
 
-```sh
-make -C src
-make -C src test
-python3 tests/test_vice.py
+[Download Dragon Wars (D82)](../dragon_wars.d82?raw=true).
+
+The game runs on a stock 64 KB Plus/4 and has been tested on real hardware
+with Arduino-based TCBM2SD.
+
+Mount `dragon_wars.d82` on TCBM2SD device 8, then enter
+
+```basic
+LOAD"DRAGON WARS",8,1
+RUN
 ```
 
-See `src/README.md` for the layout and emulator setup. `disasm/` and `repack/`
-are historical copies, not the D82 build path.
+The game starts with its original intro. Save progress using the game's normal
+Save command. Saves are stored inside the mounted D82.
 
-No new startup menu, VDC code, or expansion-specific code is included. This
-version uses the stock 64 KB Plus/4 memory configuration. Paragraphs open at the original map events. The horizontal cursor keys or J/L turn pages. K returns to the game.
-The current-game-only character editor is future work.
-The inherited intro's U/UTILS route is still unsupported; it is not a character
-editor port.
+Paragraphs open automatically at the original story events. Use the horizontal
+cursor keys or J/L to turn pages, and K, Return or Space to return to the game.
 
-## Emulator checks
+The paragraph transcription is by Maciej Witkowiak, who typed the entire text
+twice. In April 1996, he borrowed the original manual for about a week,
+transcribed and formatted the paragraphs in GEOS GeoWrite, and printed them.
+A few months later, the data disk was lost along with the text files. Only
+the printed copy survived. He later typed the text again so more people could
+play Dragon Wars and discover the story of Oceana, Dilmun, Magan and Namtar.
+This history is recorded in the introduction to the
+[paragraph transcription](src/paragraphs.sgml.gz).
 
-The 64 KiB Plus/4 campaign replay follows nine redone routes with the prepared
-starting party. It reaches the pit in Magan, the four illustrated epilogue
-pages and the separate “The End” screen. A native save made at the pit also
-continues in a fresh emulator with the body in the party's inventory.
-The route opens paragraphs 3, 4, 9, 14, 29, 55, 64, 70, 94, 98, 100, 113 and
-121 during play. A separate catalog test compares all 249 pages of the 147
-paragraphs with the transcription. See `src/README.md` for replay commands
-and the Pi1551 fast-write fix.
+The epilogue runs silently. The inherited U/UTILS option on the intro remains
+unsupported.
+
+Sources, build instructions and instructions for automated end-to-end testing
+from the start of the game through the final ending are in
+[src/README.md](src/README.md).

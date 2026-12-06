@@ -32,7 +32,7 @@ EPILOGUE = (
 
 
 def prepare_disk(start_reu, path):
-    image = bytearray((SRC/'dragon_wars-d82.d82').read_bytes())
+    image = bytearray((SRC/'dragon_wars.d82').read_bytes())
     original_hash = hashlib.sha256(image).hexdigest()
     save = start_reu.read_bytes()[0x1cd00:0x20e00]
     if len(save) != 16640:

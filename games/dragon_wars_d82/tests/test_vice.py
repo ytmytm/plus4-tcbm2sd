@@ -18,7 +18,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 if a.catalog:
     (OUT/'catalog-progress.json').unlink(missing_ok=True)
 card=OUT/'card';card.mkdir(exist_ok=True)
-disk=card/'GAME.D82';shutil.copyfile(ROOT/'../src/dragon_wars-d82.d82',disk)
+disk=card/'GAME.D82';shutil.copyfile(ROOT/'../src/dragon_wars.d82',disk)
 source_hash=hashlib.sha256(disk.read_bytes()).hexdigest()
 (OUT/'key.txt').unlink(missing_ok=True)
 boot=OUT/'boot.prg';labels=OUT/'boot.labels'
