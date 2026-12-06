@@ -1,0 +1,11 @@
+#*.d64
+#*.d81
+#*.bin
+*.prg
+*.sym
+#*.s
+
+__pycache__/
+paragraph-reader.o
+paragraph-reader.bin
+ending.bin

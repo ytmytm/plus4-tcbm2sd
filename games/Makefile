@@ -1,6 +1,7 @@
 
 DIRS := \
 	alpharay \
+	dragon_wars_d82/src \
 	giana_sisters \
 	lemmings \
 	petsrescue \
