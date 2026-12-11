@@ -28,7 +28,7 @@ the D81 format.
 | [Ingrid's Back](ingrids_back/) | — | [D80](ingrids_back.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Ingrids_Back) | All three parts and pictures, fast loading and native disk saves. |
 | [Laser Squad II](laser_squad_ii/) | — | [D80](laser_squad_ii.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Laser_Squad_II) | Five scenarios, fast loading and standard TCBM saves. |
 | [Lemmings](lemmings/) | [D64](lemmings-tcbm.d64?raw=true) | [D64](lemmings-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Lemmings) | |
-| [Lykia and Lykia Prologue](lykia/sd2iec-ted/) | [D81 images (ZIP)](lykia-ted-tcbm.zip?raw=true) | — | [Lykia](https://plus4world.powweb.com/software/Lykia), [Prologue](https://plus4world.powweb.com/software/Lykia_Prologue_-_Nathans_Journey)  TED sound version. |
+| [Lykia and Lykia Prologue](lykia/sd2iec-ted/) | [D81 images (ZIP)](lykia-ted-tcbm.zip?raw=true) | — | [Lykia](https://plus4world.powweb.com/software/Lykia), [Prologue](https://plus4world.powweb.com/software/Lykia_Prologue_-_Nathans_Journey) | TED sound version. |
 | [Myth V6.4/C](myth/) | — | [D80](myth.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Myth) | Patch of the preview. Original second-world bugs remain. |
 | [Pets Rescue](petsrescue/) | [D81](petsrescue-tcbm.d81?raw=true) | — | [Page](https://plus4world.powweb.com/software/Pets_Rescue) | |
 | [Prince of Persia](prince_of_persia/) | [D81](prince-tcbm.d81?raw=true) | [D81](prince-tcbmfast.d81?raw=true) | [Page](https://plus4world.powweb.com/software/Prince_of_Persia) | |
