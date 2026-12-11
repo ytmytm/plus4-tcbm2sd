@@ -1,6 +1,6 @@
 # The Lands of Zador · TCBM2SD
 
-Mount the D81 on device 8 on a PAL Plus/4. [Download The Lands of Zador (D81)](../lands_of_zador.d81?raw=true)
+Mount the D80 in TCBM2SD on device 8 on a PAL Plus/4. [Download The Lands of Zador (D80)](../lands_of_zador.d80?raw=true)
 
 ```basic
 LOAD"ZADOR",8

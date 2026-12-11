@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Build a TCBM2SD D81 from the official The Lands of Zador D64."""
+"""Build a TCBM2SD D80 from the official The Lands of Zador D64."""
 import argparse
 import hashlib
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from battle_chess.build import offset, sectors_d80
 SOURCE_SHA256 = "074263e74879398b57305d68055e579f8f6dc12bad2730cc93f951b479395ea8"
 FILES = (
     "core", "ed", "es", "ess", "ls", "sf", "sh", "sp", "ss",
@@ -40,11 +43,11 @@ def build(source, output, work):
         boot[index:index + 3] = patched
     (work / "zador.prg").write_bytes(boot + (work / "boot-hook.bin").read_bytes())
 
-    target = work / "zador.d81"
-    subprocess.run(["c1541", "-format", "zador,16", "d81", target], check=True)
+    target = work / "zador.d80"
+    subprocess.run(["c1541", "-format", "zador,16", "d80", target], check=True)
     subprocess.run(["c1541", target, "-write", "zador.prg", "zador"], cwd=work, check=True)
     image = bytearray(target.read_bytes())
-    directory = (39 * 40 + 3) * 256
+    directory = offset(39, 1, sectors_d80)
     assert image[directory:directory + 3] == b"\x00\xff\x82"
     border = b"-" * 16
     for i, name in enumerate((border, b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026", border), 1):
@@ -63,7 +66,7 @@ def build(source, output, work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    parser.add_argument("output", type=Path, nargs="?", default=ROOT.parent / "lands_of_zador.d81")
+    parser.add_argument("output", type=Path, nargs="?", default=ROOT.parent / "lands_of_zador.d80")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as directory:
         build(args.source, args.output, Path(directory))

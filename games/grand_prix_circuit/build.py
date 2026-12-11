@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a TCBM2SD Grand Prix Circuit D81 from Ceekay's 1551 D64."""
+"""Build a TCBM2SD Grand Prix Circuit D80 from Ceekay's 1551 D64."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from battle_chess.build import offset, sectors_d64
+from battle_chess.build import offset, sectors_d64, sectors_d80
 
 SOURCE_SHA256 = "fa7247718d3fd8c65ddd855fa4e86d2a9a0c528842576780c863044bf119866c"
 
@@ -43,13 +43,13 @@ def build(source, output, work):
     (work / "startup-core.bin").write_bytes(b"\x00\x10" + startup[0x1000:])
     (work / "startup-high.bin").write_bytes(capture[-0xc0:])
 
-    target = work / "grand-prix.d81"
-    subprocess.run(["c1541", "-format", "grand prix,gp", "d81", target], check=True)
+    target = work / "grand-prix.d80"
+    subprocess.run(["c1541", "-format", "grand prix,gp", "d80", target], check=True)
     subprocess.run(["acme", ROOT / "boot.asm"], cwd=work, check=True)
     subprocess.run(["c1541", target, "-write", "grand-prix.prg", "grand prix"], cwd=work, check=True)
 
     image = bytearray(target.read_bytes())
-    directory = (39 * 40 + 3) * 256
+    directory = offset(39, 1, sectors_d80)
     assert image[directory:directory + 3] == b"\x00\xff\x82"
     border = b"-" * 16
     for i, name in enumerate((border, b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026", border), 1):
@@ -85,7 +85,7 @@ def build(source, output, work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    parser.add_argument("output", type=Path, nargs="?", default=ROOT.parent / "grand_prix_circuit.d81")
+    parser.add_argument("output", type=Path, nargs="?", default=ROOT.parent / "grand_prix_circuit.d80")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as directory:
         build(args.source, args.output, Path(directory))

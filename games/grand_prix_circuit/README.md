@@ -1,6 +1,6 @@
 # Grand Prix Circuit · TCBM2SD
 
-Mount the D81 on device 8 on a PAL Plus/4. [Download Grand Prix Circuit (D81)](../grand_prix_circuit.d81?raw=true)
+Mount the D80 in TCBM2SD on device 8 on a PAL Plus/4. [Download Grand Prix Circuit (D80)](../grand_prix_circuit.d80?raw=true)
 
 ```basic
 LOAD"GRAND PRIX",8
@@ -9,7 +9,7 @@ RUN
 
 The boot opens the original car selection screen. It skips the disk release's introductory loaders. The game reads the original sequential files by name through TCBMFAST.
 
-YaPe with a 1551 was used to trace the original boot. VICE with the TCBM2SD backend verified loading from the D81 and reaching the Canada circuit in Practice mode. The game loaded the circuit program as `K,S`.
+YaPe with a 1551 was used to trace the original boot. VICE with the TCBM2SD backend verified loading from the D80 and reaching the Canada circuit in Practice mode. The game loaded the circuit program as `K,S`.
 
 ## Building
 

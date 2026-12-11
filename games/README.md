@@ -5,16 +5,18 @@ Subfolders contain original images and patches
 
 - [Download Battle Chess (D80)](battle_chess.d80?raw=true) - both sides in one image, TCBM2SD sector fastloader and saves. [Details](battle_chess/)
 - [Download Spy Collection (D80)](spy_collection.d80?raw=true) - Spy vs Spy, Arctic Antics and The Island Caper on one image with the original selector and TCBM2SD sector loading. [Details](spy_collection/)
-- [Download Grand Prix Circuit (D81)](grand_prix_circuit.d81?raw=true) - original car and circuit menus with TCBMFAST. [Details](grand_prix_circuit/)
-- [Download The Lands of Zador (D81)](lands_of_zador.d81?raw=true) - original intro and levels with TCBMFAST. [Details](lands_of_zador/)
-- [Download Laser Squad II (D81)](laser_squad_ii.d81?raw=true) - five scenarios with TCBMFAST and standard TCBM saves. [Details](laser_squad_ii/)
-- [Download The Goonies (D81)](goonies.d81?raw=true) - original intro and rooms with TCBMFAST. [Details](goonies/)
+- [Download Grand Prix Circuit (D80)](grand_prix_circuit.d80?raw=true) - original car and circuit menus with TCBMFAST. [Details](grand_prix_circuit/)
+- [Download The Lands of Zador (D80)](lands_of_zador.d80?raw=true) - original intro and levels with TCBMFAST. [Details](lands_of_zador/)
+- [Download Laser Squad II (D80)](laser_squad_ii.d80?raw=true) - five scenarios with TCBMFAST and standard TCBM saves. [Details](laser_squad_ii/)
+- [Download The Goonies (D80)](goonies.d80?raw=true) - original intro and rooms with TCBMFAST. [Details](goonies/)
 - [Download Dragon Wars (D82)](dragon_wars.d82?raw=true) - all five sides and an in-game paragraph reader, Plus/4 64 KB + TCBM2SD. [Details](dragon_wars_d82/)
 - [Download Bard's Tale III (D82)](bards_tale_iii.d82?raw=true) - all four disks on one image with automatic disk selection and TCBM2SD fast loading and saving on Plus/4. [Startup and tests](bards_tale_iii_d82/)
 - [Download Dragon Wars (5 D64s, TCBM2SD)](Dragon_Wars-tcbmfast.zip?raw=true) - sector fastloader and corrected Plus/4 ending. [Details](dragon_wars/)
 - Original Dragon Wars Plus/4 correction: [Dragon Wars fixed ending (1551), 5 D64s](dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true). [Details](dragon_wars/#plus4-ending-fix)
 
 ## Preparing new patches
+
+Use D80 containers, or D82 when the data needs more space, for TCBM2SD releases.
 
 Use Exomizer for compression. Consider repacking old packers' output with Exomizer when it frees RAM for the loader or simplifies startup.
 

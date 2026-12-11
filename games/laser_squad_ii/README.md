@@ -1,13 +1,13 @@
 # Laser Squad II · TCBM2SD
 
-Mount the D81 on device 8 on a PAL Plus/4. [Download Laser Squad II (D81)](../laser_squad_ii.d81?raw=true)
+Mount the D80 in TCBM2SD on device 8 on a PAL Plus/4. [Download Laser Squad II (D80)](../laser_squad_ii.d80?raw=true)
 
 ```basic
 LOAD"LASER SQUAD II",8
 RUN
 ```
 
-The boot opens the original scenario menu after initializing the unpacked game from the 1992 disk. All five scenarios are on the D81. The disk startup screens are skipped.
+The boot opens the original scenario menu after initializing the unpacked game from the 1992 disk. All five scenarios are on the D80. The disk startup screens are skipped.
 
 Mission and save-slot reads use TCBMFAST. Saving uses the KERNAL's standard TCBM protocol. Saved games use the one-character slot names the game requests when loading. The directory reserves seven slots before the credits.
 
