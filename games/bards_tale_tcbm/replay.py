@@ -104,6 +104,17 @@ class Replay:
         if not any(ram[offset] for offset in range(0, len(ram), 0x80)):
             raise RuntimeError("The campaign replay requires a loaded party")
         self.assisted = True
+        in_battle = self.state()["battle_flag"]
+        delay = 0x1a62 if self.game == 1 else 0x1d5f
+        if not getattr(self, "short_test_waits", False):
+            code = self.session.memory(delay, 5)
+            if code not in (bytes.fromhex("a2 00 ca d0 fd"), bytes.fromhex("a2 00 a0 00 60")):
+                raise RuntimeError("Unexpected native animation delay")
+            self.session.command("bank ram")
+            self.session.command(f"> {delay:04x} a2 00 a0 00 60")
+            self.session.command(f"> {delay + 0x1f:04x} 01")
+            self.session.command("bank default")
+            self.short_test_waits = True
         self.session.command("bank ram")
         try:
             for offset in range(0, len(ram), 0x80):
@@ -122,9 +133,18 @@ class Replay:
                 self.session.command(f"> {address + 0x30:04x} 03 e7 03 e7")
                 self.session.command(f"> {address + 0x3e:04x} 00")
                 self.session.command(f"> {address + 0x4e:04x} 00")
+                if self.game == 2:
+                    # The native damage loop uses +$4F as attacks minus one.
+                    self.session.command(f"> {address + 0x4f:04x} 07")
+                    if in_battle:
+                        # Native combat adds this per-actor bonus to both
+                        # the hit roll and damage. Only boost player slots.
+                        self.session.command(f"> {0x0287 + offset // 0x80:04x} 1f")
                 self.session.command(f"> {address + 0x3f:04x} 14")
                 if ram[offset + 0x38] == 8:
                     self.session.command(f"> {address + 0x48:04x} ff")
+                if ram[offset + 0x38] == 6:
+                    self.session.command(f"> {address + 0x49:04x} 40")
                 if ram[offset + 0x38] in (1, 2, 3, 4, 10):
                     self.session.command(f"> {address + 0x34:04x} 03 e7 03 e7")
                     self.session.command(f"> {address + 0x40:04x} 07 07 07 07")
@@ -159,13 +179,14 @@ class Replay:
                 return
             panel = self.panel_text()
             prompt = normalized_text(panel)
-            can_cast = any(name + " HAS THESE OPTIONS" in prompt for name in casters)
+            magic = getattr(self, "combat_magic", True)
+            can_cast = magic and any(name + " HAS THESE OPTIONS" in prompt for name in casters)
             party = self.session.memory(first, count * 0x80)
             hostile = next((i for i in range(count)
                             if party[i * 0x80] and party[i * 0x80 + 0x4e]), None)
             if "SPEII TO CAST" in prompt:
                 key = "zzgo=" if self.game == 2 else "mibl="
-            elif self.game == 2 and not flee and "(A)DVANCE" in prompt:
+            elif self.game == 2 and not magic and "(A)DVANCE" in prompt:
                 key = "a"
             elif "CHOOSE TO (F)IGHT" in prompt:
                 key = "r" if flee else "f"
@@ -189,12 +210,14 @@ class Replay:
                 key = " "
             else:
                 unknown += 1
-                if unknown == 8:
+                # Large group spells can print many individual damage
+                # messages before the next command menu appears.
+                if unknown == 64:
                     raise RuntimeError(f"Unrecognized combat prompt:\n{panel}")
                 self.settle(128)
                 continue
             unknown = 0
-            if key == "y" and getattr(self, "assisted", False):
+            if (key == "y" or (key == "a" and "(A)DVANCE" in prompt)) and getattr(self, "assisted", False):
                 self.prepare_party()
             self.send(key)
             if key == "r":
@@ -204,7 +227,7 @@ class Replay:
             self.settle(128)
         raise RuntimeError(f"Combat did not finish:\n{self.panel_text()}")
 
-    def walk(self, directions):
+    def walk(self, directions, flee=False):
         state = self.state()
         for direction in directions:
             facing = "NESW".index(direction)
@@ -212,7 +235,9 @@ class Replay:
             for attempt in range(64):
                 turn = (facing - state["facing"]) % 4
                 self.send(("=", "l", "l", "j")[turn])
-                self.fight(flee=attempt < 2)
+                # Only a navigator that replans after each step can recover
+                # the backward movement caused by fleeing.
+                self.fight(flee=flee and attempt < 2)
                 state = self.state()
                 if (state["north"], state["east"]) != origin:
                     break
@@ -228,20 +253,24 @@ class Replay:
             else:
                 raise RuntimeError(f"Cannot move {direction} from {origin}:\n{self.panel_text()}")
 
-    def navigate(self, target, portals=(), avoid=()):
+    def navigate(self, target, portals=(), avoid=(), flee=True, city=None):
         target = tuple(target)
         portals = {tuple(p[:2]): tuple(p[2:]) for p in portals}
         avoid = set(map(tuple, avoid))
+        size = city["size"] if city else 22
+        blocked = set(map(tuple, city["blocked"])) - {target} if city else set()
+        if city:
+            flee = False
         directions = ((1, 0), (0, 1), (-1, 0), (0, -1))
         for _ in range(600):
             state = self.state()
             start = state["north"], state["east"]
             if start == target:
                 return
-            if state["area"] != 1:
+            if state["area"] != (0 if city else 1):
                 raise RuntimeError(f"Dungeon navigation left its map: {state}")
             # Read again after each step: puzzle scripts can change walls.
-            board = self.session.memory(0x0400 if self.game == 1 else 0xc400, 484)
+            board = None if city else self.session.memory(0x0400 if self.game == 1 else 0xc400, 484)
             queue = deque([(start, "")])
             visited = {start}
             while queue:
@@ -249,8 +278,10 @@ class Replay:
                 if point == target:
                     break
                 for facing, ((dn, de), shift) in enumerate(zip(directions, (0, 4, 2, 6))):
-                    neighbor = (point[0] + dn) % 22, (point[1] + de) % 22
-                    wall = board[point[0] * 22 + point[1]] >> shift & 3
+                    neighbor = (point[0] + dn) % size, (point[1] + de) % size
+                    if city and (not 0 <= point[0] + dn < size or not 0 <= point[1] + de < size):
+                        continue
+                    wall = int(neighbor in blocked) if city else board[point[0] * size + point[1]] >> shift & 3
                     destination = neighbor if neighbor == target else portals.get(neighbor, neighbor)
                     if wall == 1 or neighbor in avoid or destination in visited:
                         continue
@@ -258,7 +289,7 @@ class Replay:
                     queue.append((destination, route + "NESW"[facing]))
             else:
                 raise RuntimeError(f"No dungeon path from {start} to {target}")
-            self.walk(route[0])
+            self.walk(route[0], flee=flee)
         raise RuntimeError(f"Dungeon navigation did not reach {target}: {self.state()}")
 
     def cast(self, keys):
@@ -270,6 +301,40 @@ class Replay:
                 self.send("c" + str(index + (self.game == 1)) + keys)
                 return
         raise RuntimeError("No party spellcaster is available")
+
+    def member_number(self, name):
+        first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
+        party = self.session.memory(first, count * 0x80)
+        for index in range(count):
+            record = party[index * 0x80:(index + 1) * 0x80]
+            actual = "".join(chr(byte & 0x7f) for byte in record[:16]
+                             if byte not in (0, 0xff))
+            if normalized_text(actual) == normalized_text(name):
+                return index + (self.game == 1)
+        raise RuntimeError(f"Party member {name!r} is missing")
+
+    def trade(self, item, to):
+        first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
+        destination = self.member_number(to) - (self.game == 1)
+        party = self.session.memory(first, count * 0x80)
+        for owner in range(count):
+            record = party[owner * 0x80:(owner + 1) * 0x80]
+            if not record[0]:
+                continue
+            for slot in range(8):
+                if record[0x51 + slot * 2] != item:
+                    continue
+                if owner == destination:
+                    return
+                for keys in (str(owner + (self.game == 1)), " ", f"t{slot + 1}",
+                             str(destination + (self.game == 1)), " "):
+                    self.send(keys)
+                    self.settle(512)
+                received = self.session.memory(first + destination * 0x80, 0x80)
+                if item not in received[0x51:0x60:2]:
+                    raise AssertionError(f"Item ${item:02x} was not traded to {to}")
+                return
+        raise RuntimeError(f"Cannot trade missing item ${item:02x}")
 
     def equip(self, item):
         first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
@@ -292,14 +357,20 @@ class Replay:
 
     def run(self, chapters, output):
         for index, chapter in enumerate(chapters, 1):
+            if "combat_magic" in chapter:
+                self.combat_magic = chapter["combat_magic"]
             keys = chapter.get("keys", "")
+            if "member" in chapter:
+                keys = keys.replace("@", str(self.member_number(chapter["member"])))
             stop_overlay = chapter.get("stop_overlay")
             if "equip_item" in chapter:
                 self.equip(chapter["equip_item"])
+            elif "trade_item" in chapter:
+                self.trade(**chapter["trade_item"])
             elif "cast" in chapter:
                 self.cast(chapter["cast"])
             elif "navigate" in chapter:
-                self.navigate(**chapter["navigate"])
+                self.navigate(**chapter["navigate"], flee=not chapter.get("fight", False))
             elif "directions" in chapter:
                 self.walk(chapter["directions"])
             elif chapter.get("flee") or stop_overlay is not None:

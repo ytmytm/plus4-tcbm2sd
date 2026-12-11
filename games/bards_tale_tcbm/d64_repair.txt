@@ -18,7 +18,9 @@ has a 52-byte final payload with link bytes $00 $34. The Plus/4 copy at
 Lord encounter, the princess text continuation and unused sector data.
 
 The recovered data was checked against the C64 disk. The TCBM2SD version
-passed a VICE replay through MANGAR and PASS to Dark Domain level 4.
+passed a VICE playthrough through MANGAR and PASS, the Dark Lord battle,
+rescue of the Princess and the Royal Magician's native quest-complete
+message after returning through the dungeon entrance.
 Full campaign completion and the recovered D64 set's original-loader
 gameplay have yet to be verified.
 

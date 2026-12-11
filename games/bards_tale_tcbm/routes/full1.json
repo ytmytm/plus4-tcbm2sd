@@ -903,7 +903,7 @@
   {
     "name": "Exit the Amber Tower",
     "state": {
-      "north": 26,
+      "north": 28,
       "east": 27,
       "area": 0
     },
@@ -913,7 +913,7 @@
   {
     "name": "Finish the Amber Tower exit",
     "state": {
-      "north": 26,
+      "north": 28,
       "east": 27,
       "area": 0
     },
@@ -927,7 +927,7 @@
       "east": 27,
       "area": 0
     },
-    "directions": "SSSSWWSSSSSSSSSSSEESSSSS",
+    "directions": "ESSWSSSSWWSSSSSSSSSSSEESSSSS",
     "wait_polls": 512
   },
   {

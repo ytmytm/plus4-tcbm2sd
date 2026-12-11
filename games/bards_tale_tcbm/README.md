@@ -157,12 +157,14 @@ A full route for I is available as `routes/full1.json`. It collects the Eye,
 Crystal Sword, three silver shapes and Onyx Key, solves both tower riddles,
 defeats Mangar, checks Kylearan’s native quest-complete message and receives
 the reward. Every section has been played on the final D80 from a fresh
-boot; debugging required chapter resumes. An uninterrupted cold replay is
-still being checked. The Plus/4 ending leaves the party in Mangar’s Tower
+boot, including a complete replay with chapter corrections and resumes.
+These runs are not claimed as uninterrupted single-pass replays. The Plus/4 ending leaves the party in Mangar’s Tower
 at N19 E10 after Kylear vanishes.
 
 The full-route fixture refreshes hit points, spell points and player conditions
-before combat rounds. Quest NPCs and Doppelgangers are excluded, and inventory,
+before combat rounds. In II it also gives player characters eight melee
+attacks, a hit/damage bonus and replenished Bard song uses. Busy waits are
+shortened in test RAM. Quest NPCs and Doppelgangers are excluded, and inventory,
 map changes and quest awards come from the game. The runner handles hostile
 Doppelgangers through native party attacks and ends possession encounters after
 curing player conditions. II’s level-7 Sorcerer fixture can cast the native
@@ -170,6 +172,17 @@ Dreamspell, which is available in the original 8-bit game when its code is known
 
 ```sh
 python3 replay.py /path/to/Pi1551-project 1 --route routes/full1.json
+```
+
+`routes/princess2.json` covers II’s complete optional Dark Domain quest:
+MANGAR and PASS, the Winged Creature, both chasms, Watchwood Melody,
+the Dark Lord, and the Princess’s return through the dungeon entrance.
+The final D82 produced the native Royal Magician quest-complete message;
+see `tests/evidence/bardstale2-princess-run.json`. Chapter corrections and
+a return-path checkpoint reload were used during this verification.
+
+```sh
+python3 replay.py /path/to/Pi1551-project 2 --route routes/princess2.json
 ```
 
 To play an onward segment and record it to a new route file:
