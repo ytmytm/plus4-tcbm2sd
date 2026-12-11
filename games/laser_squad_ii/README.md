@@ -1,0 +1,22 @@
+# Laser Squad II · TCBM2SD
+
+Mount the D81 on device 8 on a PAL Plus/4. [Download Laser Squad II (D81)](../laser_squad_ii.d81?raw=true)
+
+```basic
+LOAD"LASER SQUAD II",8
+RUN
+```
+
+The boot opens the original scenario menu after initializing the unpacked game from the 1992 disk. All five scenarios are on the D81. The disk startup screens are skipped.
+
+Mission and save-slot reads use TCBMFAST. Saving uses the KERNAL's standard TCBM protocol. Saved games use the one-character slot names the game requests when loading.
+
+VICE with the TCBM2SD backend verified loading The Assassins, reaching armour selection, and writing and reloading save slot 1.
+
+## Building
+
+Use Python 3, ACME, Exomizer and VICE's `c1541`. The builder verifies the SHA-256 of the original D64. `startup.bin.exo` holds the initialized original engine before a scenario is selected. It stores `$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in order.
+
+```sh
+python3 -B build.py /path/to/laser_squad_ii.d64
+```
