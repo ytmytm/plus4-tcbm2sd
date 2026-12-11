@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Exercise both loaders against the Pi1551 TCBM2SD backend in xplus4."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+from build import D80, offset
+
+ROOT = Path(__file__).resolve().parent
+
+
+def run_test(session, image, game, work):
+    name = "BARDS TALE" if game == 1 else "BARDS TALE II"
+    source = (ROOT.parent / "dragon_wars_d82/tests/boot.asm").read_text()
+    fixture = work / "boot.asm"
+    fixture.write_text(source.replace("CD:GAME.D82", f"CD:{image.name}")
+                              .replace('!text "GAME"', f'!text "{name}"'))
+    prg = work / "boot.prg"
+    label_file = work / "boot.labels"
+    subprocess.run(["acme", "-f", "cbm", "-l", label_file, "-o", prg, fixture], check=True)
+    from vice_session import read_symbols
+
+    session.command("g")
+    time.sleep(1)
+    session.command("r")
+    session.command(f'load "{prg}" 0')
+    session.run_until(0x800, [read_symbols(label_file)["finished"]], 45)
+    session.command("delete")
+    assert session.memory(0x6f0, 1) == b"\xa5", "KERNAL LOAD failed"
+    assert session.memory(0x1001, 12) == bytes.fromhex("0b 10 0a 00 9e 36 31 34 34 00 00 00")
+
+    intro, ready = (0x482b, 0xae25) if game == 1 else (0x0d1e, 0x639f)
+    session.run_until(0x1800, [intro], 60)
+    session.command("delete")
+    (work / "key.txt").write_text("1 7 4\n")
+    session.run_until(None, [ready], 90)
+    session.command("delete")
+    print(f"PASS {game}: KERNAL LOAD from the mounted image, intro and native character loading", flush=True)
+
+    def call(code):
+        # $0300 is scratch for these short monitor callers. Record status
+        # and stop before stepping back into the original keyboard loop.
+        address = 0x300
+        finished = address + len(code) + 1
+        payload = b"\x78" + code + b"\x4c" + finished.to_bytes(2, "little")
+        put(address, payload)
+        session.run_until(address, [finished], 20)
+        session.command("delete")
+
+    def put(address, data):
+        target = work / "fixture.prg"
+        target.write_bytes(address.to_bytes(2, "little") + data)
+        session.command(f'load "{target}" 0')
+
+    original = image.read_bytes()
+    if game == 1:
+        # Protected odd sector on the character side.
+        physical = offset(D80, 42, 3)
+        call(bytes.fromhex("a9 03 85 22 85 23 a9 00 85 0f a9 30 85 10 20 c1 b0"))
+        assert session.memory(0x3000, 256) == original[physical:physical + 256]
+        # The resident party writer writes the eight native character pages.
+        physical = offset(D80, 40, 0)
+        saved = original[physical:physical + 2048]
+        changed = bytes([saved[0] ^ 0x5a]) + saved[1:]
+        put(0xc000, changed)
+        call(bytes.fromhex("a9 00 85 2d 20 b4 7b"))
+    else:
+        for logical_id, physical_track in ((0x81, 78), (0x82, 113), (3, 113), (0x80, 40)):
+            call(bytes([0xa9, logical_id, 0x20, 0x9f, 0x63]))
+            physical = offset(D80 * 2, physical_track, 20)
+            assert session.memory(0xb500, 256) == original[physical:physical + 256]
+            if logical_id in (0x81, 0x82):
+                # Both dungeon disks have an overlay at 9/0 with different data.
+                call(bytes.fromhex("a9 e0 a2 00 a0 09 20 00 fb"))
+                first = offset(D80 * 2, physical_track + 8, 0)
+                assert session.memory(0xc400, 252) == bytes(
+                    value ^ 0xea for value in original[first + 4:first + 256]
+                )
+        physical = offset(D80 * 2, 41, 5)
+        saved = original[physical:physical + 256]
+        changed = bytes([saved[0] ^ 0x5a]) + saved[1:]
+        put(0x3000, changed)
+        call(bytes.fromhex("a9 00 a2 00 a0 30 20 00 fb a9 90 a2 05 a0 02 20 00 fb"))
+    assert image.read_bytes() == original[:physical] + changed + original[physical + len(changed):]
+    print(f"PASS {game}: mapped sector reads and writes restricted to character data", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("vice_project", type=Path, help="directory with tools/vice_session.py and build/vice-browser/xplus4")
+    parser.add_argument("--vice-data", type=Path, default=Path("/usr/local/share/vice"))
+    args = parser.parse_args()
+    project = args.vice_project.resolve()
+    sys.path.insert(0, str(project / "tools"))
+    from vice_session import Session
+
+    for game, extension in ((1, "d80"), (2, "d82")):
+        name = f"bardstale{game}-tcbmfast.{extension}"
+        with tempfile.TemporaryDirectory(prefix=f"bardstale{game}-vice-") as temp:
+            work = Path(temp)
+            card = work / "card"
+            card.mkdir()
+            image = card / name.upper()
+            shutil.copyfile(ROOT / name, image)
+            session = Session(project / "build/vice-browser/xplus4", args.vice_data,
+                              args.vice_data / "DRIVES/dos1551-318008-01.bin", work,
+                              env={"PI1551_TEST_ROOT": str(card),
+                                   "PI1551_TEST_KEY_FILE": str(work / "key.txt")})
+            try:
+                run_test(session, image, game, work)
+            except Exception:
+                print((work / "vice.log").read_text(), file=sys.stderr)
+                raise
+            finally:
+                session.close()
+
+
+if __name__ == "__main__":
+    main()
