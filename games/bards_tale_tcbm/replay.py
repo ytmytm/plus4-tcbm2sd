@@ -92,7 +92,7 @@ class Replay:
 
     def panel_text(self):
         left = 21 if self.game == 1 else 16
-        return "\n".join(line[left:39] for line in self.screen_text()[3:15])
+        return "\n".join(line[left:39] for line in self.screen_text()[3:16])
 
     def prepare_party(self):
         # Set up level-64 test characters on the disposable run. Keep their
@@ -113,6 +113,8 @@ class Replay:
                 self.session.command(f"> {address + 0x20:04x} 00 40 00 40")
                 self.session.command(f"> {address + 0x30:04x} 03 e7 03 e7")
                 self.session.command(f"> {address + 0x3f:04x} 14")
+                if ram[offset + 0x38] == 8:
+                    self.session.command(f"> {address + 0x48:04x} ff")
                 if ram[offset + 0x38] in (3, 4):
                     self.session.command(f"> {address + 0x34:04x} 03 e7 03 e7")
                     self.session.command(f"> {address + 0x40:04x} 07 07 07 07")
@@ -120,19 +122,33 @@ class Replay:
             self.session.command("bank default")
 
     def fight(self, flee=False):
+        if not self.state()["battle_flag"]:
+            prompt = normalized_text(self.panel_text())
+            if "PRESS A KEY" in prompt or "PRESS ANY KEY" in prompt:
+                self.send(" ")
+                self.settle(128)
         unknown = 0
-        for _ in range(120):
+        for _ in range(240):
             if not self.state()["battle_flag"]:
                 return
             panel = self.panel_text()
             prompt = normalized_text(panel)
-            if "CHOOSE TO (F)IGHT" in prompt:
+            if "SPEII TO CAST" in prompt:
+                key = "dest=" if self.game == 1 else "mibl="
+            elif self.game == 2 and not flee and "(A)DVANCE" in prompt:
+                key = "a"
+            elif "CHOOSE TO (F)IGHT" in prompt:
                 key = "r" if flee else "f"
+            elif "(I)EAVE CHEST" in prompt:
+                key = "l"
             elif "SEIECT AN OPTION" in prompt:
-                key = "a" if not flee and "TTACK FOES" in prompt else "d"
+                if not flee and "AST A SPEII" in prompt:
+                    key = "c"
+                else:
+                    key = "a" if not flee and "TTACK FOES" in prompt else "d"
             elif "USE THESE ATTACK COMMANDS?" in prompt or "USE THESE COMMANDS?" in prompt:
                 key = "y"
-            elif "WHICH GROUP" in prompt:
+            elif "WHICH GROUP" in prompt or "ATTACK GROUP" in prompt or "CAST AT MEMBER" in prompt:
                 key = "a"
             elif "PRESS A KEY" in prompt or "PRESS ANY KEY" in prompt:
                 key = " "
@@ -144,6 +160,10 @@ class Replay:
                 continue
             unknown = 0
             self.send(key)
+            if key == "r":
+                # Scripted encounters can refuse escape. Fight if the
+                # attempt leaves us in combat instead of defending forever.
+                flee = False
             self.settle(128)
         raise RuntimeError(f"Combat did not finish:\n{self.panel_text()}")
 
@@ -152,10 +172,10 @@ class Replay:
         for direction in directions:
             facing = "NESW".index(direction)
             origin = (state["north"], state["east"])
-            for _ in range(12):
+            for attempt in range(12):
                 turn = (facing - state["facing"]) % 4
                 self.send(("=", "l", "l", "j")[turn])
-                self.fight(flee=True)
+                self.fight(flee=attempt < 2)
                 state = self.state()
                 if (state["north"], state["east"]) != origin:
                     break
