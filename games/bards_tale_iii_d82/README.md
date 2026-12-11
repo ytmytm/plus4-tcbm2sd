@@ -66,3 +66,39 @@ the monitor transcript and `playthrough.mp4` under `tests/build/campaign-*/`.
 The MP4 uses the recorded screenshots as frames.
 The test bypasses random encounters through VICE monitor checkpoints while
 running the original game menus, movement and map scripts.
+
+## Full D82 campaign verification
+
+The full test started with a new party in the Refugee Camp and continued
+through every main quest, all six statue releases in Malefia, the final
+battles and Tarjan's epilogue. It used the released D82 in the patched
+TCBM2SD VICE build, with automatic disk selection throughout.
+
+The test boosted party stats and ordinary combat magic, replenished depleted
+spell points and bypassed random encounters. The game handled the quest
+items, puzzles, travel spells, scripted fights and ending. The same party
+resumed from recorded checkpoints after two emulator process interruptions.
+
+The local evidence under `tests/build/verified-full-campaign/` contains an
+accelerated MP4, the ending images and a recording archive with key logs,
+monitor commands, emulator snapshots and instructions for independent
+checkpoint replays. The VICE screenshots clip the lower part of the picture.
+The archive includes the full ending bitmap and frames with the scrolling
+speech rendered from VICE RAM. YAPE 1.3.0 also displayed the same bitmap
+with the lower part visible.
+
+From the games directory, check the extracted recording against the D82:
+
+```sh
+python3 bards_tale_iii_d82/tests/verify_campaign_recording.py \
+    /path/to/campaign-recording bards_tale_iii.d82 --finished
+```
+
+The audit verifies the event order and the mounted image. Withdrawing five
+relics from storage changed five bytes in the Character disk's storage
+sector. A separate replay reproduced the whole resulting D82 byte for byte.
+Separate checkpoint replays also covered the Gelidia lenses, the Tarmitia
+battlefields, the Malefia entrance through Hawkslayer's Strifespear and the
+epilogue after defeating Tarjan.
+
+The D64 release passed a separate boot, save and restore check.
