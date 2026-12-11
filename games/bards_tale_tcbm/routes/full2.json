@@ -1350,27 +1350,17 @@
     "keys": "n"
   },
   {
-    "name": "Approach Fanskar using native Apport Arcane",
+    "name": "Approach Fanskar\u2019s throne room",
     "state": {
       "north": 21,
       "east": 19,
       "area": 1
     },
     "wait_polls": 32,
-    "cast": "apar=+++++++++++++++++++++ +++++++++++++++++++  n"
-  },
-  {
-    "name": "Confront Fanskar",
-    "state": {
-      "north": 21,
-      "east": 20,
-      "area": 1
-    },
-    "wait_polls": 32,
     "navigate": {
       "target": [
         21,
-        20
+        19
       ],
       "portals": [
         [
@@ -1395,10 +1385,24 @@
       "avoid": [
         [
           21,
+          20
+        ],
+        [
+          21,
           21
         ]
       ]
+    }
+  },
+  {
+    "name": "Confront Fanskar",
+    "state": {
+      "north": 21,
+      "east": 20,
+      "area": 1
     },
+    "wait_polls": 32,
+    "directions": "E",
     "fight": true
   },
   {
