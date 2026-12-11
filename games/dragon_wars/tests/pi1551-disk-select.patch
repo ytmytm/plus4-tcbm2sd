@@ -1,0 +1,60 @@
+--- a/tests/vice/browser_backend.cpp
++++ b/tests/vice/browser_backend.cpp
+@@ -174,6 +174,20 @@
+ #else
+     const unsigned idleDelay=getenv("PI1551_TEST_IDLE_DELAY_US")?atoi(getenv("PI1551_TEST_IDLE_DELAY_US")):0;
+     for(;;) {
++        if(const char* selectFile=getenv("PI1551_TEST_MOUNT_FILE")) {
++            static std::string selected;
++            static uint64_t nextMountPoll=0;
++            if(ticks>=nextMountPoll && !commands.IsTransferActive()) {
++                nextMountPoll=ticks+1000;
++                std::ifstream request(selectFile);std::string path;std::getline(request,path);
++                if(!path.empty() && path!=selected) {
++                    commands.DeactivateCbmImageMode();
++                    commands.SetMountedDiskImagePath(path.c_str());
++                    if(!commands.ActivateCbmImageMode(path.c_str()))abort();
++                    selected=path;fprintf(stderr,"MOUNT %s\n",path.c_str());
++                }
++            }
++        }
+         commands.SimulateIECUpdate();
+         // Model the firmware's WFE between idle browser polls. Finishing a
+         // write must stay active until the host has sampled the final ACK.
+--- a/tools/vice_session.py
++++ b/tools/vice_session.py
+@@ -9,7 +9,7 @@
+     def __init__(self,exe,data,rom,work,env=None,second_drive=False,cart_rom=None):
+         self.work=Path(work);self.work.mkdir(parents=True,exist_ok=True);self.transcript=[]
+         with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
+-        cmd=[exe,'-default','-directory',data,'-console','+sound','-warp','+trapdevice8','-drive8type','1551','-drive8truedrive','-drive8ram8000','-dos1551',rom,'-remotemonitor','-remotemonitoraddress',f'ip4://127.0.0.1:{port}']
++        cmd=[exe,'-default','-nativemonitor','-directory',data,'-console','+sound','-warp','+trapdevice8','-drive8type','1551','-drive8truedrive','-drive8ram8000','-dos1551',rom,'-remotemonitor','-remotemonitoraddress',f'ip4://127.0.0.1:{port}']
+         if cart_rom:cmd+=['-burstcart','0','-c1',cart_rom,'-keybuf','3']
+         if second_drive:cmd+=['-drive9type','1551','-drive9truedrive']
+         self.log=(self.work/'vice.log').open('w');self.process=subprocess.Popen(list(map(str,cmd)),env=dict(os.environ,**(env or {})),stdout=self.log,stderr=subprocess.STDOUT)
+@@ -74,8 +74,24 @@
+                     status=marker.hex(),load_address=address)
+     def command(self,cmd):
+         assert '\n' not in cmd and '\r' not in cmd
++        if cmd=='r':
++            self.sock.sendall(b'r\n');data=b'';limit=time.monotonic()+30
++            while True:
++                if time.monotonic()>limit:raise RuntimeError('register timeout: '+repr(data[-200:]))
++                self.sock.settimeout(.5)
++                try:chunk=self.sock.recv(65536)
++                except socket.timeout:continue
++                if not chunk:raise RuntimeError('monitor disconnected')
++                data+=chunk
++                if re.search(rb'^.;[0-9a-f]{4}\s',data,re.M|re.I) and re.search(rb'\(C:\$[0-9a-f]{4}\) $',data,re.I):break
++            result=data.decode(errors='replace');(self.work/'last-registers.txt').write_text(result)
++            self.transcript.append(dict(command=cmd,output=result));return result
+         token=0x15510000+len(self.transcript);running=cmd=='g' or cmd.startswith('g ')
+-        self.sock.sendall((cmd+'\n'+('' if running else f'print ${token:x}\n')).encode());data=b''
++        self.sock.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
++        self.sock.sendall((cmd+'\n').encode());data=b''
++        if not running:
++            time.sleep(.02)
++            self.sock.sendall(f'print ${token:x}\n'.encode())
+         if not running:
+             limit=time.monotonic()+15
+             while True:
