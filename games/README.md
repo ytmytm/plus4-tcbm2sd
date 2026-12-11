@@ -45,3 +45,7 @@ the D81 format.
 - Laser Squad https://plus4world.powweb.com/software/Laser_Squad
 - Summer Events https://plus4world.powweb.com/software/Summer_Events
 - Winter Events https://plus4world.powweb.com/software/Winter_Events
+
+---
+
+all patches by Maciej 'YTM/Elysium' Witkowiak
