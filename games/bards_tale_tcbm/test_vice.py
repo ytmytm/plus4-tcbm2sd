@@ -88,7 +88,8 @@ def run_test(session, image, game, work):
             if logical_id == 0x81:
                 # The Dark Domain riddle's answer spans two sectors.
                 call(bytes.fromhex("a9 e0 a2 12 a0 16 20 00 fb"))
-                assert session.memory(0xa2fb, 6) == bytes(c | 0x80 for c in b"MANGAR")
+                expected = bytes(c | 0x80 for c in b"MANGARMagic Mouth\\") + b"\x00"
+                assert session.memory(0xa2fb, len(expected)) == expected
         physical = offset(D80 * 2, 41, 5)
         saved = original[physical:physical + 256]
         changed = bytes([saved[0] ^ 0x5a]) + saved[1:]

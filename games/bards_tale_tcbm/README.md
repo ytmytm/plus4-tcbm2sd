@@ -61,9 +61,9 @@ end-of-stream convention.
 
 One distributed Plus/4 copy of disk 3 has an unrelated block where
 the continuation of the Dark Domain level 3 riddle should be. The
-builder recognises that block and restores the five missing letters
-of its answer from another sector on the same disk. The VICE
-regression checks all six letters after loading the two linked sectors.
+builder recognises that block and restores the missing letters and the
+Magic Mouth caption from another sector on the same disk. The VICE
+regression checks the restored data after loading the two linked sectors.
 
 ## VICE regression test
 

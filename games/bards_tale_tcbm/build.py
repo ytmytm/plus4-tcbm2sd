@@ -105,8 +105,8 @@ def patch_game(disks, game, work):
             (0x639f, bytes.fromhex("8d b5 63"), jsr(loader["select_id"])),
         ])
         # The distributed Plus/4 disk 3 has an unrelated block at 23/0.
-        # The riddle at 22/18 ends with the first byte of MANGAR. Its
-        # five remaining bytes survive at the start of sector 23/4.
+        # The first block ends with the M in MANGAR. Sector 23/4 still
+        # contains the rest of the answer and the Magic Mouth caption.
         riddle = offset(D64, 22, 18)
         tail = offset(D64, 23, 0)
         donor = offset(D64, 23, 4) + 2
@@ -114,8 +114,9 @@ def patch_game(disks, game, work):
         if (disk[riddle:riddle + 4] == bytes.fromhex("17 00 ea 48")
                 and disk[riddle + 255] == (0xcd ^ 0xea)
                 and disk[tail:tail + 7] == bytes.fromhex("46 c7 ea 08 96 00 17")
-                and disk[donor:donor + 5] == bytes.fromhex("2b 24 2d 2b 38")):
-            disk[tail:tail + 7] = b"\x00\x05" + disk[donor:donor + 5]
+                and disk[donor:donor + 17] == bytes.fromhex(
+                    "2b 24 2d 2b 38 27 0b 0d 03 09 4a 27 05 1f 1e 02 36")):
+            disk[tail:tail + 20] = b"\x00\x12" + disk[donor:donor + 17] + b"\xea"
         return
 
     binary = work / "game_i.bin"
