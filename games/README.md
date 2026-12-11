@@ -15,36 +15,28 @@ the D81 format.
 
 ## Downloads
 
-### TCBM and TCBMFAST editions
-
-| Game | TCBM | TCBMFAST | Details |
+| Game | TCBM / original 1551 | TCBMFAST | Notes |
 | --- | --- | --- | --- |
-| Alpharay | [D81](alpharay-tcbm.d81?raw=true) | — | [Notes](alpharay/) |
-| Ghosts 'n Goblins Arcade | [D64](ghosts_n_goblins-tcbm.d64?raw=true) | — | [Notes](ghosts_n_goblins/) |
-| Giana Sisters | [D64](giana_sisters-tcbm.d64?raw=true) | [D64](giana_sisters-tcbmfast.d64?raw=true) | [Notes](giana_sisters/) |
-| Lemmings | [D64](lemmings-tcbm.d64?raw=true) | [D64](lemmings-tcbmfast.d64?raw=true) | [Notes](lemmings/) |
-| Lykia and Lykia Prologue | [ZIP with D81 images](lykia-ted-tcbm.zip?raw=true) | — | [Notes](lykia/sd2iec-ted/) |
-| Pets Rescue | [D81](petsrescue-tcbm.d81?raw=true) | — | [Notes](petsrescue/) |
-| Prince of Persia | [D81](prince-tcbm.d81?raw=true) | [D81](prince-tcbmfast.d81?raw=true) | [Notes](prince_of_persia/) |
-| Turbo Outrun | [D64](turbo_outrun-tcbm.d64?raw=true) | [D64](turbo_outrun-tcbmfast.d64?raw=true) | [Notes](turbo_outrun/) |
-
-### TCBM2SD/Pi1551 releases
-
-- [Download Battle Chess (D80)](battle_chess.d80?raw=true) - both sides in one image, TCBM2SD sector fastloader and saves. [Details](battle_chess/)
-- [Download Spy Collection (D80)](spy_collection.d80?raw=true) - Spy vs Spy, Arctic Antics and The Island Caper on one image with the original selector and TCBM2SD sector loading. [Details](spy_collection/)
-- [Download Grand Prix Circuit (D80)](grand_prix_circuit.d80?raw=true) - original car and circuit menus with TCBMFAST. [Details](grand_prix_circuit/)
-- [Download The Lands of Zador (D80)](lands_of_zador.d80?raw=true) - original intro and levels with TCBMFAST. [Details](lands_of_zador/)
-- [Download Laser Squad II (D80)](laser_squad_ii.d80?raw=true) - five scenarios with TCBMFAST and standard TCBM saves. [Details](laser_squad_ii/)
-- [Download The Goonies (D80)](goonies.d80?raw=true) - original intro and rooms with TCBMFAST. [Details](goonies/)
-- [Download Myth V6.4/C (D80)](myth.d80?raw=true) - TCBMFAST patch of the preview; original second-world bugs remain. [Details](myth/)
-- [Download Tass Times in Tonetown (D80)](tass_times_in_tonetown.d80?raw=true) - both sides, automatic disk selection, TCBMFAST loading and saving. [Details](tass_times_in_tonetown/)
-- [Download Ingrid's Back (D80)](ingrids_back.d80?raw=true) - all three parts and pictures, TCBMFAST loading and native disk saves. [Details](ingrids_back/)
-- [Download Gnome Ranger (D80)](gnome_ranger.d80?raw=true) - all three parts and pictures, TCBMFAST loading and native disk saves. [Details](gnome_ranger/)
-- [Download Dragon Wars (D82)](dragon_wars.d82?raw=true) - all five sides and an in-game paragraph reader, Plus/4 64 KB + TCBM2SD. [Details](dragon_wars_d82/)
-- [Download Bard's Tale III (D82)](bards_tale_iii.d82?raw=true) - all four disks on one image with automatic disk selection and TCBM2SD fast loading and saving on Plus/4. [Startup and tests](bards_tale_iii_d82/)
-- [Download Bard's Tale III (4 D64s, TCBMFAST)](Bards_Tale_III-tcbmfast.zip?raw=true) - Boot, Character, Dungeon A and Dungeon B as separate images. [Details](bards_tale_iii/)
-- [Download Dragon Wars (5 D64s, TCBM2SD)](Dragon_Wars-tcbmfast.zip?raw=true) - sector fastloader and corrected Plus/4 ending. [Details](dragon_wars/)
-- Original Dragon Wars Plus/4 correction: [Dragon Wars fixed ending (1551), 5 D64s](dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true). [Details](dragon_wars/#plus4-ending-fix)
+| [Alpharay](alpharay/) | [D81](alpharay-tcbm.d81?raw=true) | — | |
+| [Bard's Tale III](bards_tale_iii_d82/) | — | [D82](bards_tale_iii.d82?raw=true), [4 D64s (ZIP)](Bards_Tale_III-tcbmfast.zip?raw=true) | D82 combines all four disks with automatic selection and an optional codewheel trainer. [D64 details](bards_tale_iii/). |
+| [Battle Chess](battle_chess/) | — | [D80](battle_chess.d80?raw=true) | Both sides in one image, sector fastloader and saves. |
+| [Dragon Wars](dragon_wars_d82/) | [Original 1551, 5 D64s (ZIP)](dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true) | [D82](dragon_wars.d82?raw=true), [5 D64s (ZIP)](Dragon_Wars-tcbmfast.zip?raw=true) | Corrected Plus/4 ending. D82 combines all five sides and includes an in-game paragraph reader. [D64 and 1551 details](dragon_wars/#plus4-ending-fix). |
+| [Ghosts 'n Goblins Arcade](ghosts_n_goblins/) | [D64](ghosts_n_goblins-tcbm.d64?raw=true) | — | |
+| [Giana Sisters](giana_sisters/) | [D64](giana_sisters-tcbm.d64?raw=true) | [D64](giana_sisters-tcbmfast.d64?raw=true) | |
+| [Gnome Ranger](gnome_ranger/) | — | [D80](gnome_ranger.d80?raw=true) | All three parts and pictures, fast loading and native disk saves. |
+| [Grand Prix Circuit](grand_prix_circuit/) | — | [D80](grand_prix_circuit.d80?raw=true) | Original car and circuit menus. |
+| [Ingrid's Back](ingrids_back/) | — | [D80](ingrids_back.d80?raw=true) | All three parts and pictures, fast loading and native disk saves. |
+| [Laser Squad II](laser_squad_ii/) | — | [D80](laser_squad_ii.d80?raw=true) | Five scenarios, fast loading and standard TCBM saves. |
+| [Lemmings](lemmings/) | [D64](lemmings-tcbm.d64?raw=true) | [D64](lemmings-tcbmfast.d64?raw=true) | |
+| [Lykia and Lykia Prologue](lykia/sd2iec-ted/) | [D81 images (ZIP)](lykia-ted-tcbm.zip?raw=true) | — | |
+| [Myth V6.4/C](myth/) | — | [D80](myth.d80?raw=true) | Patch of the preview. Original second-world bugs remain. |
+| [Pets Rescue](petsrescue/) | [D81](petsrescue-tcbm.d81?raw=true) | — | |
+| [Prince of Persia](prince_of_persia/) | [D81](prince-tcbm.d81?raw=true) | [D81](prince-tcbmfast.d81?raw=true) | |
+| [Spy Collection](spy_collection/) | — | [D80](spy_collection.d80?raw=true) | Spy vs Spy, Arctic Antics and The Island Caper with the original selector and sector loading. |
+| [Tass Times in Tonetown](tass_times_in_tonetown/) | — | [D80](tass_times_in_tonetown.d80?raw=true) | Both sides, automatic disk selection, fast loading and saving. |
+| [The Goonies](goonies/) | — | [D80](goonies.d80?raw=true) | Original intro and rooms. |
+| [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | Original intro and levels. |
+| [Turbo Outrun](turbo_outrun/) | [D64](turbo_outrun-tcbm.d64?raw=true) | [D64](turbo_outrun-tcbmfast.d64?raw=true) | |
 
 ## Preparing new patches
 
