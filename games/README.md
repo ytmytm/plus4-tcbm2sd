@@ -10,7 +10,13 @@ Subfolders contain original images and patches
 - [Download Dragon Wars (5 D64s, TCBM2SD)](Dragon_Wars-tcbmfast.zip?raw=true) - sector fastloader and corrected Plus/4 ending. [Details](dragon_wars/)
 - Original Dragon Wars Plus/4 correction: [Dragon Wars fixed ending (1551), 5 D64s](dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true). [Details](dragon_wars/#plus4-ending-fix)
 
-There are also games that don't need fixing include:
+## Preparing new patches
+
+Use Exomizer for compression. Consider repacking old packers' output with Exomizer when it frees RAM for the loader or simplifies startup.
+
+Show `PATCHED FOR TCBM2SD BY YTM/ELYSIUM 2026` during decompression or in the disk directory. For directory art, use zero-block `DEL` entries and split the credit across filenames of up to 16 characters.
+
+## Games already compatible with TCBM2SD
 
 - Adventures In Time https://plus4world.powweb.com/software/Adventures_In_Time
 - Dizzy V https://plus4world.powweb.com/software/Dizzy_V_-_Spellbound_Dizzy

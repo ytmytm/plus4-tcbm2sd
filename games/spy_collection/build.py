@@ -6,11 +6,10 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import zlib
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from battle_chess.build import offset, sectors_d64, sectors_d80
+from battle_chess.build import add_d80_credit, offset, sectors_d64, sectors_d80
 
 SOURCE_SHA256 = "90ce811dcdb25e03b619973dd038ef24f07ec700985e3c29cea52ce153997a2c"
 
@@ -32,7 +31,12 @@ def build(source, output, work):
             image[bam] -= 1
             image[bam + 1 + sector // 8] &= ~(1 << (sector % 8))
 
-    selector = zlib.decompress((ROOT / "selector.bin.z").read_bytes())
+    selector_file = work / "selector.bin"
+    subprocess.run(
+        ["exomizer", "raw", "-d", "-q", "-o", selector_file, ROOT / "selector.bin.exo"],
+        check=True,
+    )
+    selector = selector_file.read_bytes()
     menu = bytearray(selector[0x200:0xee00])
     # After confirming a game, use the native disk setup without the Bag
     # transition effect. Both entry points keep the native stack setup.
@@ -57,14 +61,14 @@ def build(source, output, work):
         image[bam] -= 1
         image[bam + 1 + sector // 8] &= ~(1 << (sector % 8))
 
-    (work / "selector.bin").write_bytes(selector)
     target.write_bytes(image)
     subprocess.run(["acme", ROOT / "boot.asm"], cwd=work, check=True)
     subprocess.run(
         ["c1541", target, "-write", "spy-collection.prg", "spy collection"],
         cwd=work, check=True,
     )
-    packed = target.read_bytes()
+    packed = bytearray(target.read_bytes())
+    add_d80_credit(packed)
     for track in range(1, 36):
         length = sectors_d64(track) * 256
         start = offset(track, 0, sectors_d80)

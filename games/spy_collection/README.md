@@ -11,7 +11,7 @@ Use the cursor keys and Space or joystick 2 to select Spy vs Spy, Arctic Antics 
 
 ## Building
 
-Use Python 3, ACME and VICE's `c1541`.
+Use Python 3, ACME, Exomizer and VICE's `c1541`.
 
 ```sh
 python3 -B build.py /path/to/spy_collection.d64
@@ -19,7 +19,7 @@ python3 -B build.py /path/to/spy_collection.d64
 
 The build verifies the original Bag 1541/1551 D64 by SHA-256. It preserves all original sector addresses and bytes on tracks 1–35. The selector stream starts at track 40, sector 0. Pi1551 mounts the D80 in TCBM2SD DOS mode.
 
-`selector.bin.z` contains the original selector's RAM ranges `$0400–$05ff`, `$0800–$f3ff`, `$f900–$fcff` and `$ff40–$ffff` in that order. The capture was taken at `$4bbe` after the original unpacker finished and before the selector read its game index at sector 18/8. The boot redirects the sector reader at `$fb81` to the TCBM code at `$0600`, keeping the game reader's original buffer at `$f900`.
+`selector.bin.exo` contains the original selector's RAM ranges `$0400–$05ff`, `$0800–$f3ff`, `$f900–$fcff` and `$ff40–$ffff` in that order. The capture was taken at `$4bbe` after the original unpacker finished and before the selector read its game index at sector 18/8. The build unpacks the capture with Exomizer on the host. The boot redirects the sector reader at `$fb81` to the TCBM code at `$0600`, keeping the game reader's original buffer at `$f900`.
 
 ## Verification
 

@@ -25,6 +25,17 @@ def offset(track, sector, geometry):
     return (sum(geometry(t) for t in range(1, track)) + sector) * 256
 
 
+def add_d80_credit(image):
+    """Append closed, zero-block DEL entries after the single boot PRG."""
+    directory = offset(39, 1, sectors_d80)
+    assert image[directory:directory + 3] == b"\x00\xff\x82"
+    for index, name in enumerate((b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026"), 1):
+        entry = directory + 32 * index + 2
+        assert image[entry:entry + 30] == bytes(30)
+        image[entry] = 0x80  # Closed DEL, with no data blocks.
+        image[entry + 3:entry + 19] = name.ljust(16, b"\xa0")
+
+
 def run(*args, work):
     subprocess.run(args, cwd=work, check=True)
 
@@ -70,7 +81,8 @@ def build(sources, output, work):
 
     target.write_bytes(image)
     run("c1541", target, "-write", "battle-chess.prg", "battle chess", work=work)
-    packed = target.read_bytes()
+    packed = bytearray(target.read_bytes())
+    add_d80_credit(packed)
     for track_offset in (0, 39):
         for track in range(1, 36):
             length = sectors_d64(track) * 256
