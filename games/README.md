@@ -15,28 +15,28 @@ the D81 format.
 
 ## Downloads
 
-| Game | TCBM / original 1551 | TCBMFAST | Notes |
-| --- | --- | --- | --- |
-| [Alpharay](alpharay/) | [D81](alpharay-tcbm.d81?raw=true) | — | |
-| [Bard's Tale III](bards_tale_iii_d82/) | — | [D82](bards_tale_iii.d82?raw=true), [4 D64s (ZIP)](Bards_Tale_III-tcbmfast.zip?raw=true) | D82 combines all four disks with automatic selection and an optional codewheel trainer. [D64 details](bards_tale_iii/). |
-| [Battle Chess](battle_chess/) | — | [D80](battle_chess.d80?raw=true) | Both sides in one image, sector fastloader and saves. |
-| [Dragon Wars](dragon_wars_d82/) | [Original 1551, 5 D64s (ZIP)](dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true) | [D82](dragon_wars.d82?raw=true), [5 D64s (ZIP)](Dragon_Wars-tcbmfast.zip?raw=true) | Corrected Plus/4 ending. D82 combines all five sides and includes an in-game paragraph reader. [D64 and 1551 details](dragon_wars/#plus4-ending-fix). |
-| [Ghosts 'n Goblins Arcade](ghosts_n_goblins/) | [D64](ghosts_n_goblins-tcbm.d64?raw=true) | — | |
-| [Giana Sisters](giana_sisters/) | [D64](giana_sisters-tcbm.d64?raw=true) | [D64](giana_sisters-tcbmfast.d64?raw=true) | |
-| [Gnome Ranger](gnome_ranger/) | — | [D80](gnome_ranger.d80?raw=true) | All three parts and pictures, fast loading and native disk saves. |
-| [Grand Prix Circuit](grand_prix_circuit/) | — | [D80](grand_prix_circuit.d80?raw=true) | Original car and circuit menus. |
-| [Ingrid's Back](ingrids_back/) | — | [D80](ingrids_back.d80?raw=true) | All three parts and pictures, fast loading and native disk saves. |
-| [Laser Squad II](laser_squad_ii/) | — | [D80](laser_squad_ii.d80?raw=true) | Five scenarios, fast loading and standard TCBM saves. |
-| [Lemmings](lemmings/) | [D64](lemmings-tcbm.d64?raw=true) | [D64](lemmings-tcbmfast.d64?raw=true) | |
-| [Lykia and Lykia Prologue](lykia/sd2iec-ted/) | [D81 images (ZIP)](lykia-ted-tcbm.zip?raw=true) | — | |
-| [Myth V6.4/C](myth/) | — | [D80](myth.d80?raw=true) | Patch of the preview. Original second-world bugs remain. |
-| [Pets Rescue](petsrescue/) | [D81](petsrescue-tcbm.d81?raw=true) | — | |
-| [Prince of Persia](prince_of_persia/) | [D81](prince-tcbm.d81?raw=true) | [D81](prince-tcbmfast.d81?raw=true) | |
-| [Spy Collection](spy_collection/) | — | [D80](spy_collection.d80?raw=true) | Spy vs Spy, Arctic Antics and The Island Caper with the original selector and sector loading. |
-| [Tass Times in Tonetown](tass_times_in_tonetown/) | — | [D80](tass_times_in_tonetown.d80?raw=true) | Both sides, automatic disk selection, fast loading and saving. |
-| [The Goonies](goonies/) | — | [D80](goonies.d80?raw=true) | Original intro and rooms. |
-| [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | Original intro and levels. |
-| [Turbo Outrun](turbo_outrun/) | [D64](turbo_outrun-tcbm.d64?raw=true) | [D64](turbo_outrun-tcbmfast.d64?raw=true) | |
+| Game | TCBM / original 1551 | TCBMFAST | Plus/4 World | Notes |
+| --- | --- | --- | --- | --- |
+| [Alpharay](alpharay/) | [D81](alpharay-tcbm.d81?raw=true) | — | [Page](https://plus4world.powweb.com/software/Alpharay) | |
+| [Bard's Tale III](bards_tale_iii_d82/) | — | [D82](bards_tale_iii.d82?raw=true), [4 D64s (ZIP)](Bards_Tale_III-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale_III) | D82 combines all four disks with automatic selection and an optional codewheel trainer. [D64 details](bards_tale_iii/). |
+| [Battle Chess](battle_chess/) | — | [D80](battle_chess.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Battle_Chess_1551) | Both sides in one image, sector fastloader and saves. |
+| [Dragon Wars](dragon_wars_d82/) | [Original 1551, 5 D64s (ZIP)](dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true) | [D82](dragon_wars.d82?raw=true), [5 D64s (ZIP)](Dragon_Wars-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Dragon_Wars) | Corrected Plus/4 ending. D82 combines all five sides and includes an in-game paragraph reader. [D64 and 1551 details](dragon_wars/#plus4-ending-fix). |
+| [Ghosts 'n Goblins Arcade](ghosts_n_goblins/) | [D64](ghosts_n_goblins-tcbm.d64?raw=true) | — | [Page](https://plus4world.powweb.com/software/Ghosts_N_Goblins_Arcade_Version) | |
+| [Giana Sisters](giana_sisters/) | [D64](giana_sisters-tcbm.d64?raw=true) | [D64](giana_sisters-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Giana_Sisters) | |
+| [Gnome Ranger](gnome_ranger/) | — | [D80](gnome_ranger.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Gnome_Ranger) | All three parts and pictures, fast loading and native disk saves. |
+| [Grand Prix Circuit](grand_prix_circuit/) | — | [D80](grand_prix_circuit.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Grand_Prix_Circuit) | Original car and circuit menus. |
+| [Ingrid's Back](ingrids_back/) | — | [D80](ingrids_back.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Ingrids_Back) | All three parts and pictures, fast loading and native disk saves. |
+| [Laser Squad II](laser_squad_ii/) | — | [D80](laser_squad_ii.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Laser_Squad_II) | Five scenarios, fast loading and standard TCBM saves. |
+| [Lemmings](lemmings/) | [D64](lemmings-tcbm.d64?raw=true) | [D64](lemmings-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Lemmings) | |
+| [Lykia and Lykia Prologue](lykia/sd2iec-ted/) | [D81 images (ZIP)](lykia-ted-tcbm.zip?raw=true) | — | [Lykia](https://plus4world.powweb.com/software/Lykia), [Prologue](https://plus4world.powweb.com/software/Lykia_Prologue_-_Nathans_Journey) | |
+| [Myth V6.4/C](myth/) | — | [D80](myth.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Myth) | Patch of the preview. Original second-world bugs remain. |
+| [Pets Rescue](petsrescue/) | [D81](petsrescue-tcbm.d81?raw=true) | — | [Page](https://plus4world.powweb.com/software/Pets_Rescue) | |
+| [Prince of Persia](prince_of_persia/) | [D81](prince-tcbm.d81?raw=true) | [D81](prince-tcbmfast.d81?raw=true) | [Page](https://plus4world.powweb.com/software/Prince_of_Persia) | |
+| [Spy Collection](spy_collection/) | — | [D80](spy_collection.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Spy_Collection) | Spy vs Spy, Arctic Antics and The Island Caper with the original selector and sector loading. |
+| [Tass Times in Tonetown](tass_times_in_tonetown/) | — | [D80](tass_times_in_tonetown.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Tass_Times_In_Tonetown) | Both sides, automatic disk selection, fast loading and saving. |
+| [The Goonies](goonies/) | — | [D80](goonies.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Goonies) | Original intro and rooms. |
+| [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | [Page](https://plus4world.powweb.com/software/The_Lands_Of_Zador) | Original intro and levels. |
+| [Turbo Outrun](turbo_outrun/) | [D64](turbo_outrun-tcbm.d64?raw=true) | [D64](turbo_outrun-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Turbo_Outrun) | |
 
 ## Games already compatible with TCBM2SD
 
