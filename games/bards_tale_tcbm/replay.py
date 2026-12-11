@@ -124,7 +124,10 @@ class Replay:
     def fight(self, flee=False):
         if not self.state()["battle_flag"]:
             prompt = normalized_text(self.panel_text())
-            if "PRESS A KEY" in prompt or "PRESS ANY KEY" in prompt:
+            if "WANDERING CREATURE" in prompt and "EAVE IN PEACE" in prompt:
+                self.send("l")
+                self.settle(128)
+            elif "PRESS A KEY" in prompt or "PRESS ANY KEY" in prompt:
                 self.send(" ")
                 self.settle(128)
         unknown = 0
