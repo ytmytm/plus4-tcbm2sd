@@ -218,7 +218,7 @@ def build_image(disks, game, work, c64_dungeon_side1=None):
         entry = directory + 32 * slot + 2
         assert packed[entry:entry + 30] == bytes(30), "Credit needs an empty directory slot"
         packed[entry] = 0x80  # Closed DEL with no data blocks.
-        packed[entry + 3:entry + 19] = line.ljust(16, b"\xa0")
+        packed[entry + 3:entry + 19] = line.center(16, b" ")
     for disk, track_offset in zip(disks, SIDE_OFFSETS):
         for track, sectors in enumerate(D64, start=1):
             start = offset(D64, track, 0)
