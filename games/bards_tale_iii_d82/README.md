@@ -37,6 +37,15 @@ restoring the supplied party from Character into Dungeon B, and U0 writes
 to the Character disk. Run `tests/test_vice.py` with `--pi1551 /path/to/pi1551`
 to select another Pi1551 checkout.
 
+The trainer regression checks both Y and N, ignores an unrelated key at the
+startup question, and verifies reads from all four disk sides and writes to
+Character. It also checks that the codewheel patch preserves the sector
+loader's Y register. A separate VICE replay reached Malefia through the native
+EVIL travel spell with N selected and no codewheel input.
+
+The shared assembly still produces a byte-for-byte identical D64 boot program.
+The startup question and automatic codewheel answers are enabled for D82.
+
 ## Walkthrough and replay
 
 The Plus/4 guide covers the controls, quest order and puzzles through Malefia.
