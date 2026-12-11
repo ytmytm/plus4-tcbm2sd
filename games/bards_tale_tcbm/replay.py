@@ -9,7 +9,7 @@ from test_vice import ROOT, boot_game, mounted_game
 
 POLL = {1: 0x19a2, 2: 0x1c8e}
 BITMAP_TEXT = {1: (0x15ce, 0xc900), 2: (0x1839, 0xb600)}
-SPECIAL_KEYS = {" ": 0xa0, "=": 0x8d, "_": 0x9b, "*": 0xaa}
+SPECIAL_KEYS = {" ": 0xa0, "=": 0x8d, "_": 0x9b, "*": 0xaa, "+": 0x95, "-": 0x88}
 
 
 def key_code(key):
@@ -94,6 +94,26 @@ class Replay:
         left = 21 if self.game == 1 else 16
         return "\n".join(line[left:39] for line in self.screen_text()[3:15])
 
+    def prepare_party(self):
+        # Set up level-32 test characters on the disposable run. Keep their
+        # inventory, condition and all quest state as loaded by the game.
+        first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
+        ram = self.session.memory(first, count * 0x80)
+        if any(not ram[offset] for offset in range(0, len(ram), 0x80)):
+            raise RuntimeError("The campaign replay requires the complete starting party")
+        spell_levels = "07 07 07" if self.game == 1 else "07 07 07 07 07"
+        self.session.command("bank ram")
+        try:
+            for offset in range(0, len(ram), 0x80):
+                address = first + offset
+                self.session.command(f"> {address + 0x20:04x} 00 20 00 20")
+                self.session.command(f"> {address + 0x30:04x} 03 e7 03 e7")
+                if ram[offset + 0x38] in (3, 4):
+                    self.session.command(f"> {address + 0x34:04x} 03 e7 03 e7")
+                    self.session.command(f"> {address + 0x41:04x} {spell_levels}")
+        finally:
+            self.session.command("bank default")
+
     def fight(self, flee=False):
         unknown = 0
         for _ in range(120):
@@ -148,13 +168,16 @@ class Replay:
                 panel = self.panel_text()
                 if normalized_text(chapter["text"]) not in normalized_text(panel):
                     raise AssertionError((chapter["name"], chapter["text"], panel))
+            if chapter.get("prepare_party"):
+                self.prepare_party()
             print(f"{chapter['name']} {actual}", flush=True)
 
     def screenshot(self, path):
         self.session.command(f'screenshot "{path}" 2')
 
     def record(self, chapters, output):
-        print("Enter keys, using = for Return and _ for Escape. /512 waits for 512 polls. EOF saves the route.")
+        print("Enter keys, using = for Return, _ for Escape and +/- for spell offsets.")
+        print("/512 waits for 512 polls. EOF saves the route.")
         while True:
             try:
                 keys = input("keys> ")

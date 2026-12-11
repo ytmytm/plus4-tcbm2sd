@@ -102,6 +102,17 @@ The replay uses the game’s Run command for incidental encounters on the
 way through town and the Cellars. The Bard’s Tale II answers both Magic Mouths on Dark Domain
 level 3 and descends to level 4. Both routes are partial campaigns.
 
+Two additional replays cover the routes to Catacombs level 3 in I and
+The Tombs level 2 in II. They start with the on-disk parties and raise
+their character levels, hit points and spell mastery in the test
+session. They use the original spells, doors and quest prompts. These
+replays end before the final bosses.
+
+```sh
+python3 replay.py /path/to/Pi1551-project 1 --route routes/campaign1.json
+python3 replay.py /path/to/Pi1551-project 2 --route routes/campaign2.json
+```
+
 To play an onward segment and record it to a new route file:
 
 ```sh
@@ -111,8 +122,9 @@ python3 replay.py /path/to/Pi1551-project 2 \
 ```
 
 In record mode, enter batches of keys and name each checkpoint. Use
-`=` for Return, `_` for Escape and `/512` to let 512 keyboard scans
-elapse while the game prints a message. `/text` prints the current
+`=` for Return, `_` for Escape, `+` and `-` for the spell offset
+controls, and `/512` to let 512 keyboard scans elapse while the game
+prints a message. `/text` prints the current
 screen text to the terminal. Press Ctrl+D at the key prompt to save the replay. Omit `--route` to record from startup.
 
 Route references are the [Skara Brae map](https://bardstaleonline.com/bt1/maps/skara-brae)

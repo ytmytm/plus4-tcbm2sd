@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Enter Tangramayne with *A TEAM",
+    "keys": "sa*a team=e",
+    "state": {
+      "north": 8,
+      "east": 1,
+      "facing": 3,
+      "area": 0,
+      "overlay": 7
+    },
+    "prepare_party": true
+  },
+  {
+    "name": "Leave Tangramayne for the wilderness",
+    "keys": "==",
+    "state": {
+      "north": 23,
+      "east": 2,
+      "area": 0,
+      "overlay": 22
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Teleport to the Adventurer Guild in Ephesus",
+    "keys": "c6apar=++ n",
+    "state": {
+      "north": 14,
+      "east": 8,
+      "area": 0
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter the Temple of Darkness",
+    "keys": "e===j==l======l====l==l==j=",
+    "state": {
+      "north": 7,
+      "east": 8,
+      "area": 0
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter The Tombs, level 1",
+    "keys": "t",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "text": "There are stairs here",
+    "wait_polls": 512
+  },
+  {
+    "name": "Teleport across The Tombs, level 1",
+    "keys": "nc6apar=++++++++++++++++++++ ++++++++++++++++++  n",
+    "state": {
+      "north": 20,
+      "east": 18,
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter the portal to The Tombs, level 2",
+    "keys": "j=l=l=l=",
+    "state": {
+      "north": 20,
+      "east": 19,
+      "area": 1
+    },
+    "text": "Things change",
+    "wait_polls": 512
+  },
+  {
+    "name": "Arrive at The Tombs, level 2",
+    "keys": " ",
+    "state": {
+      "north": 20,
+      "east": 19,
+      "area": 1,
+      "dungeon_level": 2
+    },
+    "wait_polls": 512
+  }
+]
