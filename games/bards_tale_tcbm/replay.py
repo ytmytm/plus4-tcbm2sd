@@ -125,10 +125,14 @@ class Replay:
     def run(self, chapters, output):
         for index, chapter in enumerate(chapters, 1):
             keys = chapter.get("keys", "")
-            if chapter.get("flee"):
+            stop_overlay = chapter.get("stop_overlay")
+            if chapter.get("flee") or stop_overlay is not None:
                 for key in keys:
                     self.send(key)
-                    self.fight(flee=True)
+                    if chapter.get("flee"):
+                        self.fight(flee=True)
+                    if stop_overlay is not None and self.state()["overlay"] == stop_overlay:
+                        break
             else:
                 self.send(keys)
             self.settle(chapter.get("wait_polls", 0))

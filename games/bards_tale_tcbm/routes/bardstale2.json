@@ -209,7 +209,8 @@
       "dungeon_level": 3,
       "battle_flag": 0
     },
-    "text": "Master of the Mind?"
+    "text": "Master of the Mind?",
+    "stop_overlay": 110
   },
   {
     "name": "Answer the Magic Mouth with MANGAR",
