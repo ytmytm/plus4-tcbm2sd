@@ -6,6 +6,9 @@
     jmp draw
 init:
     sei
+    ; The victory pictures use all 25 rows; the game runs in 24-row mode.
+    lda #$3b
+    sta $ff06
     lda #<irq
     sta $fffe
     lda #>irq

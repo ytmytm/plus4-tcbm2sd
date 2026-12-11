@@ -9,7 +9,9 @@ Csory's version from https://plus4world.powweb.com/software/Dragon_Wars
 
 # Notes
 
-Only the boot disk required changes.
+Only the boot disk required changes. Its victory resource is also patched
+for native TED graphics and Plus/4 input, correcting the ending left as C64
+code in the original port. This correction is included in every standard build.
 
 This version is fixed to disk device #8.
 
@@ -23,7 +25,12 @@ c1541 (from VICE)
 
 ## Makefile
 
-`make` prepares everything and generates a new disk image `dragon_wars-tcbmfast.d64` and zips it together with the original disks 2-5.
+`make` prepares `dragon_wars-tcbmfast.d64` with the corrected ending and zips
+it together with the original disks 2-5 into `games/Dragon_Wars-tcbmfast.zip`.
+It also generates `games/dragon wars fixed ending (1551).zip`, containing
+`dragon_wars_1-fixed-ending.d64` with the original loader and the original
+disks 2-5, plus the optional `dragon_wars/ending-plus4.ips` patch.
+The ending patcher requires Python 3 and ACME.
 
 ## `boot2.s`
 

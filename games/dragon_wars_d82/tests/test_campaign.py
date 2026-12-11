@@ -103,9 +103,9 @@ class Replay:
             text = screen.lower().replace('·', ' ')
             if 'will the party:' in text:
                 key = 'a' if 'advance ahead' in text else 'q'
-            elif 'choose:' in text and 'attack' in text:
+            elif re.search(r'choose:\s+attack\b',text):
                 key = 'a'
-            elif 'choose:' in text and 'dodge enemies' in text:
+            elif re.search(r'choose:\s+dodge enemies\b',text):
                 key = 'd'
             elif 'target' in text:
                 key = 'a'
