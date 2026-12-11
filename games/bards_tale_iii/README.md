@@ -3,13 +3,15 @@ Bard's Tale III patched for TCBM protocol (YaPe and TCBM2SD) and TCBM2SD fastloa
 
 by Maciej 'YTM/Elysium' Witkowiak
 
+The [single-image D82 release](../bards_tale_iii_d82/) has its own build and tests.
+
 # Source
 
 Csory's version version from https://plus4world.powweb.com/software/Bards_Tale_III 
 
 # Notes
 
-Only boot disk required changes.
+In the four-D64 release, the TCBM2SD patch is on the Boot disk.
 
 This version is fixed to disk device #8.
 

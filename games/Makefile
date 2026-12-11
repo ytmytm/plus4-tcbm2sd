@@ -1,6 +1,7 @@
 
 DIRS := \
 	alpharay \
+	bards_tale_iii_d82/src \
 	dragon_wars/src \
 	dragon_wars_d82/src \
 	giana_sisters \

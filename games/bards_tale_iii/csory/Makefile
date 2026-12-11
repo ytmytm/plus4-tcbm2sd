@@ -16,7 +16,7 @@ BOOTDISK := Bard\'s\ Tale\ III\ -\ Csory\ version\ -\ disk\ 1.d64
 BINS := $(SOURCES:.asm=.prg)
 D64S := $(SOURCES:.asm=.d64)
 
-.PHONY: all clean test love disasm
+.PHONY: all clean test love disasm d82
 
 all: $(BINS) $(D64S)
 	zip ../../Bards_Tale_III-tcbmfast.zip bardstale3-tcbmfast.d64 Bard\*disk\ [234].d64
@@ -36,6 +36,9 @@ disasm: boot0.bin boot1.bin boot2.bin boot0.info boot1.info boot2.info
 
 %.prg: %.asm boot0.bin
 	$(JAVA) -jar $(KICKASS) $(KICKASSFLAGS) $< -o $@
+
+d82:
+	$(MAKE) -C ../../bards_tale_iii_d82/src
 
 %.d64: %.prg
 	$(EXOMIZER) $(EXOMIZERFLAGS) -o $*-exo.prg $<

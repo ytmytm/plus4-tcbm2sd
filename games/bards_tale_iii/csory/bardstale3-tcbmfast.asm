@@ -1,7 +1,10 @@
 
 .print "Assembling BARDSTALE3.PRG"
 // if TCBMLoadre and PatchProdos segments are removed from this command you get a boot PRG that you can load & run on an emulator
-.segmentdef Combined  [outPrg="bardstale3-tcbmfast.prg", segments="Base,Startup,TCBMLoader,PatchProdos", allowOverlap]
+.var d82 = cmdLineVars.get("d82") == "1"
+.var outputPrg = "bardstale3-tcbmfast.prg"
+.if (d82) { .eval outputPrg = "bardstale3-d82.prg" }
+.segmentdef Combined  [outPrg=outputPrg, segments="Base,Startup,TCBMLoader,PatchProdos,PatchD82", allowOverlap]
 
 .segment Base [start = $17a7, max=$ffff]
 // load loader proper (boot1.s)
@@ -215,7 +218,14 @@ TCBM2SD_ReadWriteCmd_End:
 
 TCBM2SD_SendParams:
 	sta TCBM2SD_ReadWriteCmd_Oper
+.if (d82) {
+	ldx MountedSide
+	lda Track
+	clc
+	adc SideTrackOffset,x
+} else {
 	lda Track 
+}
 	sta TCBM2SD_ReadWriteCmd_Track
 	lda Sector
 	sta TCBM2SD_ReadWriteCmd_Sector
@@ -332,6 +342,39 @@ WriteBlockLoopEnd:
 WriteBlockEnd:
 	rts
 
+MountedSide:
+.if (d82) { .byte 0 }
+SideTrackOffset:
+.if (d82) { .byte 0,39,74,109 }
+
+// The game sets $6AD8 before verifying the disk ID and loading its file table.
+SelectDisk:
+.if (d82) {
+	ldx $6ad8
+	stx MountedSide
+	ldx #0
+	ldy #0
+	rts
+}
+
+InstallD82:
+.if (d82) {
+	lda #$20
+	sta $67c7
+	lda #<SelectDisk
+	sta $67c8
+	lda #>SelectDisk
+	sta $67c9
+	lda #$ea
+	sta $67ca
+	jmp $0663
+}
+}
+
+.segment PatchD82 [min=$1ae9,max=$1aeb]
+.pc=$1ae9
+.if (d82) {
+	jmp InstallD82
 }
 
 .segment PatchProdos[min=$1D9C,max=$1D9E]
