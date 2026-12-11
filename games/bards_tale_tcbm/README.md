@@ -55,7 +55,9 @@ thread](https://plus4world.powweb.com/forum/24753).
 II keeps the `$0200` to `$FB00` loader ABI throughout. The original
 disk-ID check selects the embedded character or dungeon side before
 reading the ID sector. The original overlay table also identifies
-requests for the boot side.
+requests for the boot side. Some dungeon overlays finish with a track
+byte of `$28` or higher. The linked-sector reader preserves that
+end-of-stream convention.
 
 ## VICE regression test
 
@@ -66,3 +68,7 @@ copy through the emulated DOS, uses KERNAL LOAD, and exits each intro using
 the keyboard matrix. It checks I's recovered character-side data and
 the two distinct dungeon overlays in II. It also checks that writes
 change only the targeted character bytes.
+
+Both guilds were also tested through the keyboard using Disk Options
+and Save Party. On the disposable images, saving `*TEST` changed
+one sector on the embedded character side of each game.

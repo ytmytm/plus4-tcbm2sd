@@ -50,11 +50,12 @@ write:
 stream:
     ; Boot calls the original loader with $13/$17 after drive startup had
     ; already selected the first linked stream.
+!if GAME = 1 {
     cmp #$13
-    beq boot_stream
+} else {
     cmp #$17
+}
     bne start_stream
-boot_stream:
     ldx #BOOT_TRACK
     stx track
     ldx #BOOT_SECTOR
@@ -95,6 +96,8 @@ target:
     sta $ffff,y
     iny
     bne copy_stream
+    lda track
+    beq end_stream
     inc target+2
     jsr finish
     jmp next_stream
@@ -118,6 +121,15 @@ link:
     sta sector
     ldx track
     beq last_link
+!if GAME = 2 {
+    ; Destiny Knight also uses track >= $28 to terminate a stream.
+    cpx #$28
+    bcc normal_link
+    ldx #0
+    stx track
+    beq last_link
+normal_link:
+}
     lda #0
     beq set_limit
 last_link:
