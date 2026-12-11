@@ -40,10 +40,11 @@ disasm: boot0.bin boot1.bin boot2.bin boot0.info boot1.info boot2.info
 d82:
 	$(MAKE) -C ../../bards_tale_iii_d82/src
 
-%.d64: %.prg
+%.d64: %.prg bardstale3-tcbm-tpl.d64 add_credit.py
 	$(EXOMIZER) $(EXOMIZERFLAGS) -o $*-exo.prg $<
 	cp bardstale3-tcbm-tpl.d64 $@
 	c1541 -attach $@ 8 -delete bardstale3-tcbm -write $*-exo.prg bardstale3-tcbm
+	python3 add_credit.py $@
 
 clean:
 	-rm -f $(BINS) $(D64S) $(SOURCES:.asm=-exo.prg) *.sym

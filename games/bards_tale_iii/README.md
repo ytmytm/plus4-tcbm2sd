@@ -19,13 +19,27 @@ This version is fixed to disk device #8.
 
 KickAss
 
-Exomizer
+Exomizer compresses the patched boot PRG into a self-extracting Plus/4 loader.
+When updating a loader compressed with an older packer, unpack it before
+recompressing it with Exomizer.
 
 c1541 (from VICE)
 
+Python 3 adds the patch credit and its horizontal rules to the Boot disk
+directory as DEL entries. The text is centered in the 16-character name field.
+
+```text
+----------------
+  PATCHED FOR
+   TCBM2SD BY
+YTM/ELYSIUM 2026
+----------------
+```
+
 ## Makefile
 
-`make` prepares everything and generates new disk image `bardstale3-tcbm.d64` and zips it together with original disks 2-4 (Character, Dungeon A, Dungeon B).
+`make` builds `bardstale3-tcbmfast.d64` and zips it together with the original
+disks 2–4 (Character, Dungeon A and Dungeon B).
 
 ## `boot0.s`
 

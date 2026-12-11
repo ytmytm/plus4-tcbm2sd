@@ -17,7 +17,12 @@ Run `make -C bards_tale_iii_d82/src` from the games directory to build the
 image. The builder keeps the original sector numbers and adds 0, 39, 74 or 109
 to the track number, depending on the selected disk. It reserves all 2732
 original sectors in the D82 BAM and compares their contents after adding the
-boot program. The loader applies that offset to U0 reads and writes.
+boot program and patch credit. The loader applies that offset to U0 reads and
+writes.
+Exomizer compresses the patched boot PRG into a self-extracting Plus/4 loader.
+The D82 directory shows the patch credit `PATCHED FOR TCBM2SD BY YTM/ELYSIUM
+2026` centered in the 16-character name field between two dashed rules. All
+five lines are DEL entries.
 
 Run `make -C bards_tale_iii_d82/src test` to run the sector test and the replay
 against disposable images using the same `build/vice-browser/xplus4` backend as
@@ -45,8 +50,19 @@ checkpoints skip random encounters in this navigation test. VICE writes the
 move log, screenshots and monitor transcript under `tests/build/hiroshima-*/`.
 Pass `--pi1551 /path/to/pi1551` to use another build of the same backend.
 
-A full campaign needs a separate start at the Refugee Camp. The first
-chapter can check the route through Skara Brae to the Review Board and the
-Mad God's Temple. The later chapters can verify spell and item acquisition,
-map transitions and boss outcomes before carrying the same party into the
-next chapter.
+## Recorded campaign opening
+
+Run `make -C bards_tale_iii_d82/src campaign` from the games directory with the
+same VICE backend and FFmpeg. The test boots a fresh copy of the D82, declines
+the supplied save, assembles the party in the Refugee Camp and follows the
+walkthrough through the Wilderness, Skara Brae and the Review Board to the
+Mad God's Temple. The party gives the priest the walkthrough password, descends
+from the Catacombs into the Tunnels and reaches the clue for the next dungeon.
+The test checks the region, coordinates and facing after each move and verifies
+that the game selects Dungeon A on the D82.
+
+Each run writes `recording.jsonl` with the keys and map state, VICE screenshots,
+the monitor transcript and `playthrough.mp4` under `tests/build/campaign-*/`.
+The MP4 uses the recorded screenshots as frames.
+The test bypasses random encounters through VICE monitor checkpoints while
+running the original game menus, movement and map scripts.

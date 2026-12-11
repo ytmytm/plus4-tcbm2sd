@@ -53,8 +53,10 @@ def build(boot, output):
                     packed[bam] -= 1
                     src += 256
         image.write_bytes(packed)
-        subprocess.run(["c1541", "-attach", image, "-write", boot, "bards tale iii",
-                        "-list"], check=True)
+        subprocess.run(["c1541", "-attach", image, "-write", boot, "bards tale iii"],
+                       check=True)
+        subprocess.run(["python3", CSORY / "add_credit.py", image], check=True)
+        subprocess.run(["c1541", "-attach", image, "-list"], check=True)
         result = image.read_bytes()
         assert len(result) == 1066496
         assert len(payload) == 4 * 683

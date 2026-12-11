@@ -21,7 +21,7 @@ def hit(session, entry, *checkpoints):
     return reached
 
 
-def boot_and_restore(session, work, boot_end):
+def boot(session, work, boot_end):
     # With sound emulation disabled VICE reads $FF from TED's volume register,
     # so the original intro fade cannot see that the volume has reached zero.
     session.command('resset "SoundDeviceName" "dummy"')
@@ -63,6 +63,11 @@ def boot_and_restore(session, work, boot_end):
     hit(session, None, 0x0663)
     assert hit(session, None, 0x67f8, 0x67fb) == 0x67f8
     assert session.memory(0x6ad8, 1) == b"\x01"
+    return key_until
+
+
+def boot_and_restore(session, work, boot_end):
+    key_until = boot(session, work, boot_end)
     key_until(3, 1, 0x6620)  # Y restores the original party on Character.
     hit(session, None, 0x687a)  # Resources loaded and ready to enter the restored map.
     assert session.memory(0x09, 4) == bytes([7, 11, 1, 0])
