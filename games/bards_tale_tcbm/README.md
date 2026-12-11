@@ -58,6 +58,9 @@ fix. Its stair activation writes to `$FAC9` in the distributed game,
 although the Plus/4 map attribute is at `$06C9`. The builder fixes that
 operand. Answering the riddle now reveals the stairs at N9 E3; this was
 checked by walking there and receiving the native stair prompt in VICE.
+The geometric gate on level 5 has the same conversion problem: its check
+for the three silver shapes writes to `$F954` instead of `$0554`. That
+operand is corrected too, so the party can pass north from N15 E10.
 
 The protected G64 contains odd sectors with custom GCR headers on
 tracks 3 through 29, except track 18. The builder decodes those headers

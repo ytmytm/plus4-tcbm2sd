@@ -139,6 +139,10 @@ def patch_game(disks, game, work):
     if disks[1][stair:stair + 5] != bytes.fromhex("a9 02 8d c9 fa"):
         raise ValueError("Unexpected Mangar's Tower stair activation")
     disks[1][stair + 4] = 0x06
+    gate = offset(D64, 15, 3) + 0x26
+    if disks[1][gate:gate + 5] != bytes.fromhex("a9 52 8d 54 f9"):
+        raise ValueError("Unexpected Mangar's Tower geometric gate")
+    disks[1][gate + 4] = 0x05
     # The old Make Disk option expects a blank floppy. The merged image
     # already includes the character area used by ordinary saves.
     overlay = offset(D64, 2, 8)
