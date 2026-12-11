@@ -104,6 +104,18 @@ def patch_game(disks, game, work):
             (0x62a0, bytes.fromhex("bd 1a 64"), jsr(loader["select_overlay"])),
             (0x639f, bytes.fromhex("8d b5 63"), jsr(loader["select_id"])),
         ])
+        # The distributed Plus/4 disk 3 has an unrelated block at 23/0.
+        # The riddle at 22/18 ends with the first byte of MANGAR. Its
+        # five remaining bytes survive at the start of sector 23/4.
+        riddle = offset(D64, 22, 18)
+        tail = offset(D64, 23, 0)
+        donor = offset(D64, 23, 4) + 2
+        disk = disks[2]
+        if (disk[riddle:riddle + 4] == bytes.fromhex("17 00 ea 48")
+                and disk[riddle + 255] == (0xcd ^ 0xea)
+                and disk[tail:tail + 7] == bytes.fromhex("46 c7 ea 08 96 00 17")
+                and disk[donor:donor + 5] == bytes.fromhex("2b 24 2d 2b 38")):
+            disk[tail:tail + 7] = b"\x00\x05" + disk[donor:donor + 5]
         return
 
     binary = work / "game_i.bin"

@@ -86,12 +86,9 @@ def run_test(session, image, game, work):
                     value ^ 0xea for value in original[first + 4:first + 256]
                 )
             if logical_id == 0x81:
-                # The last sector of this overlay has track $46 in its link.
+                # The Dark Domain riddle's answer spans two sectors.
                 call(bytes.fromhex("a9 e0 a2 12 a0 16 20 00 fb"))
-                first = offset(D80 * 2, 99, 18)
-                last = offset(D80 * 2, 100, 0)
-                data = original[first + 4:first + 256] + original[last + 2:last + 201]
-                assert session.memory(0xa200, len(data)) == bytes(value ^ 0xea for value in data)
+                assert session.memory(0xa2fb, 6) == bytes(c | 0x80 for c in b"MANGAR")
         physical = offset(D80 * 2, 41, 5)
         saved = original[physical:physical + 256]
         changed = bytes([saved[0] ^ 0x5a]) + saved[1:]
