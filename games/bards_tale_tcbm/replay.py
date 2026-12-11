@@ -53,7 +53,7 @@ class Replay:
 
     def resume(self):
         self.session.sock.sendall(b"x\n")
-        self.session.sock.settimeout(90)
+        self.session.sock.settimeout(600)
         reply = bytearray()
         prompt = f"(C:${self.poll:04x}) ".encode()
         while not reply.endswith(prompt):
@@ -97,8 +97,7 @@ class Replay:
 
     def prepare_party(self):
         # Set up level-64 test characters on the disposable run. Keep their
-        # inventory and quest state. Leave quest NPCs, including the poisoned
-        # Old Warrior in II, untouched.
+        # inventory and quest state, including the Old Warrior’s poison in II.
         first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
         ram = self.session.memory(first, count * 0x80)
         if not any(ram[offset] for offset in range(0, len(ram), 0x80)):
@@ -117,8 +116,18 @@ class Replay:
             self.short_test_waits = True
         self.session.command("bank ram")
         try:
+            if self.game == 2:
+                # Native fastest text mode also scrolls eight pixel rows
+                # per pass, rather than animating each row separately.
+                self.session.command("> 88 0f")
             for offset in range(0, len(ram), 0x80):
-                if not ram[offset] or ram[offset + 0x38] >= 11 or ram[offset + 0x4d]:
+                if not ram[offset] or ram[offset + 0x4d]:
+                    continue
+                if ram[offset + 0x38] >= 11:
+                    # Preserve quest NPC conditions (the poisoned Old Warrior)
+                    # and identity; only keep friendly companions alive.
+                    if not ram[offset + 0x4e]:
+                        self.session.command(f"> {first + offset + 0x30:04x} 03 e7 03 e7")
                     continue
                 address = first + offset
                 # The five attributes are packed into four bytes. Set each
@@ -135,11 +144,11 @@ class Replay:
                 self.session.command(f"> {address + 0x4e:04x} 00")
                 if self.game == 2:
                     # The native damage loop uses +$4F as attacks minus one.
-                    self.session.command(f"> {address + 0x4f:04x} 07")
+                    self.session.command(f"> {address + 0x4f:04x} 1f")
                     if in_battle:
                         # Native combat adds this per-actor bonus to both
                         # the hit roll and damage. Only boost player slots.
-                        self.session.command(f"> {0x0287 + offset // 0x80:04x} 1f")
+                        self.session.command(f"> {0x0287 + offset // 0x80:04x} 7f")
                 self.session.command(f"> {address + 0x3f:04x} 14")
                 if ram[offset + 0x38] == 8:
                     self.session.command(f"> {address + 0x48:04x} ff")
@@ -148,7 +157,7 @@ class Replay:
                 if ram[offset + 0x38] in (1, 2, 3, 4, 10):
                     self.session.command(f"> {address + 0x34:04x} 03 e7 03 e7")
                     self.session.command(f"> {address + 0x40:04x} 07 07 07 07")
-                    if self.game == 2 and ram[offset + 0x38] == 10:
+                    if self.game == 2:
                         self.session.command(f"> {address + 0x44:04x} 07")
         finally:
             self.session.command("bank default")
@@ -186,7 +195,7 @@ class Replay:
                             if party[i * 0x80] and party[i * 0x80 + 0x4e]), None)
             if "SPEII TO CAST" in prompt:
                 key = "zzgo=" if self.game == 2 else "mibl="
-            elif self.game == 2 and not magic and "(A)DVANCE" in prompt:
+            elif self.game == 2 and not flee and "(A)DVANCE" in prompt:
                 key = "a"
             elif "CHOOSE TO (F)IGHT" in prompt:
                 key = "r" if flee else "f"
@@ -214,6 +223,9 @@ class Replay:
                 # messages before the next command menu appears.
                 if unknown == 64:
                     raise RuntimeError(f"Unrecognized combat prompt:\n{panel}")
+                # A full combat text window can wait for a key without
+                # showing the usual Press-a-key label.
+                self.send(" ")
                 self.settle(128)
                 continue
             unknown = 0
@@ -292,6 +304,33 @@ class Replay:
             self.walk(route[0], flee=flee)
         raise RuntimeError(f"Dungeon navigation did not reach {target}: {self.state()}")
 
+    def visit(self, target, portals=(), avoid=()):
+        # Some scripted rooms immediately push the party back. Enter once;
+        # navigating until the coordinates match would repeat their events.
+        board = self.session.memory(0x0400 if self.game == 1 else 0xc400, 484)
+        for facing, ((dn, de), shift) in enumerate(zip(
+                ((1, 0), (0, 1), (-1, 0), (0, -1)), (0, 4, 2, 6))):
+            near = ((target[0] - dn) % 22, (target[1] - de) % 22)
+            if board[near[0] * 22 + near[1]] >> shift & 3 == 1:
+                continue
+            try:
+                self.navigate(near, portals, [*avoid, target])
+            except RuntimeError as error:
+                if "No dungeon path" in str(error):
+                    continue
+                raise
+            for _ in range(64):
+                turn = (facing - self.state()["facing"]) % 4
+                if not turn:
+                    self.send("=")
+                    self.settle(32)
+                    self.fight()
+                    return
+                self.send("j" if turn == 3 else "l")
+                self.fight()
+            raise RuntimeError(f"Cannot face scripted room {target}")
+        raise RuntimeError(f"No approach to scripted room {target}")
+
     def cast(self, keys):
         first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
         party = self.session.memory(first, count * 0x80)
@@ -369,6 +408,8 @@ class Replay:
                 self.trade(**chapter["trade_item"])
             elif "cast" in chapter:
                 self.cast(chapter["cast"])
+            elif "visit" in chapter:
+                self.visit(**chapter["visit"])
             elif "navigate" in chapter:
                 self.navigate(**chapter["navigate"], flee=not chapter.get("fight", False))
             elif "directions" in chapter:

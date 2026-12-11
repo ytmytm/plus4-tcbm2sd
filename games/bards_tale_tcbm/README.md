@@ -101,7 +101,8 @@ bytes in the shared combat dispatcher ($9964–$99E9). Its intact copies
 on disks 2 and 3 are identical. The builder restores that sector too;
 the original data crashes at $99CD when selecting Defend in Oscon’s Fortress.
 It includes the repair description, source hashes and output SHA-256 sums.
-Original-loader gameplay and full campaign completion still require verification.
+The TCBM2SD development campaign reached its native ending. Original-loader
+gameplay on the repaired D64s still requires verification.
 To reproduce the archive, run the following command from this directory.
 
 ```sh
@@ -162,16 +163,28 @@ These runs are not claimed as uninterrupted single-pass replays. The Plus/4 endi
 at N19 E10 after Kylear vanishes.
 
 The full-route fixture refreshes hit points, spell points and player conditions
-before combat rounds. In II it also gives player characters eight melee
-attacks, a hit/damage bonus and replenished Bard song uses. Busy waits are
-shortened in test RAM. Quest NPCs and Doppelgangers are excluded, and inventory,
-map changes and quest awards come from the game. The runner handles hostile
+before combat rounds. In II it also gives player characters 32 melee
+attacks, a maximum positive hit/damage bonus and replenished Bard song uses. Busy waits are
+shortened in test RAM. Friendly quest NPCs receive hit points only, preserving
+the Old Warrior’s poison and all quest conditions. Doppelgangers are excluded.
+Inventory, map changes and quest awards come from the game. The runner handles hostile
 Doppelgangers through native party attacks and ends possession encounters after
-curing player conditions. II’s level-7 Sorcerer fixture can cast the native
-Dreamspell, which is available in the original 8-bit game when its code is known.
+curing player conditions. II’s test spellcasters have all five schools at level 7 and use the native
+Dreamspell. The runner selects the game’s fastest text mode for the test session.
 
 ```sh
 python3 replay.py /path/to/Pi1551-project 1 --route routes/full1.json
+```
+
+`routes/full2.json` records II’s seven-fragment campaign, including the native
+Narn transformation, the battle against Lagoth Zanta and 60 Balder Guards,
+the King’s quest-complete ending and return to the Guild. A development run
+has reached that ending; its source-disk repairs and driver corrections
+required checkpoint/chapter resumes. See `tests/evidence/bardstale2-discovery-run.json`.
+The separate fresh-final-D82 replay is still being continued to the ending.
+
+```sh
+python3 replay.py /path/to/Pi1551-project 2 --route routes/full2.json
 ```
 
 `routes/princess2.json` covers II’s complete optional Dark Domain quest:

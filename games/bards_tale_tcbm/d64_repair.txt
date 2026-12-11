@@ -21,8 +21,11 @@ The recovered data was checked against the C64 disk. The TCBM2SD version
 passed a VICE playthrough through MANGAR and PASS, the Dark Lord battle,
 rescue of the Princess and the Royal Magician's native quest-complete
 message after returning through the dungeon entrance.
-Full campaign completion and the recovered D64 set's original-loader
-gameplay have yet to be verified.
+The TCBM2SD development campaign also collected all seven Wand segments,
+reforged the Scepter at Narn, defeated Lagoth Zanta and reached the King's
+native quest-complete ending and return to the Guild. These runs used
+test party stats and checkpoint/chapter resumes. Original-loader gameplay
+on the recovered D64 set remains unverified.
 
 The FANSKAR TCBM2SD combat-overlay routing fix is implemented separately
 in the TCBM2SD loader. FANSKAR's source event sectors 18/12 and 18/13
