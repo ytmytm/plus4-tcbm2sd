@@ -8867,6 +8867,24 @@
     "keys": "l"
   },
   {
+    "name": "Free Gandalf inventory space by discarding $3C",
+    "state": {},
+    "wait_polls": 32,
+    "discard_item": {
+      "item": 60,
+      "member": "GANDALF"
+    }
+  },
+  {
+    "name": "Free Gandalf inventory space by discarding $46",
+    "state": {},
+    "wait_polls": 32,
+    "discard_item": {
+      "item": 70,
+      "member": "GANDALF"
+    }
+  },
+  {
     "name": "Give fragment 1/7 to Archmage Gandalf",
     "state": {},
     "wait_polls": 32,

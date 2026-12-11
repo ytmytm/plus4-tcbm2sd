@@ -414,6 +414,20 @@ class Replay:
                 return
         raise RuntimeError(f"Cannot trade missing item ${item:02x}")
 
+    def discard(self, item, member):
+        first = 0xcb80 if self.game == 1 else 0xb800
+        number = self.member_number(member)
+        address = first + (number - (self.game == 1)) * 0x80
+        record = self.session.memory(address, 0x80)
+        slot = next((i for i in range(8) if record[0x51 + i * 2] == item), None)
+        if slot is None:
+            raise RuntimeError(f"{member} does not carry item ${item:02x}")
+        for keys in (str(number), " ", f"d{slot + 1}", " "):
+            self.send(keys)
+            self.settle(512)
+        if item in self.session.memory(address, 0x80)[0x51:0x60:2]:
+            raise AssertionError(f"Item ${item:02x} was not discarded by {member}")
+
     def equip(self, item):
         first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
         party = self.session.memory(first, count * 0x80)
@@ -445,6 +459,8 @@ class Replay:
                 self.equip(chapter["equip_item"])
             elif "trade_item" in chapter:
                 self.trade(**chapter["trade_item"])
+            elif "discard_item" in chapter:
+                self.discard(**chapter["discard_item"])
             elif "cast" in chapter:
                 self.cast(chapter["cast"])
             elif "visit" in chapter:
