@@ -33,6 +33,58 @@
       "area": 0,
       "overlay": 12,
       "battle_flag": 1
+    },
+    "text": "1 Samurai"
+  },
+  {
+    "name": "Defeat the Samurai",
+    "fight": true,
+    "state": {
+      "north": 6,
+      "east": 27,
+      "facing": 2,
+      "area": 0,
+      "overlay": 12,
+      "battle_flag": 0
     }
+  },
+  {
+    "name": "Enter the Scarlet Bard",
+    "keys": "=j=",
+    "wait_polls": 512,
+    "state": {
+      "north": 5,
+      "east": 28,
+      "area": 0,
+      "overlay": 2,
+      "battle_flag": 0
+    },
+    "text": "(E)xit the tavern"
+  },
+  {
+    "name": "Choose a drink at the Scarlet Bard",
+    "keys": "o3",
+    "wait_polls": 256,
+    "state": {
+      "north": 5,
+      "east": 28,
+      "area": 0,
+      "overlay": 2
+    },
+    "text": "(W)ine"
+  },
+  {
+    "name": "Take the wine order down to the Cellars",
+    "keys": "w",
+    "wait_polls": 512,
+    "state": {
+      "north": 0,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "overlay": 0,
+      "battle_flag": 0
+    },
+    "text": "There are stairs here"
   }
 ]

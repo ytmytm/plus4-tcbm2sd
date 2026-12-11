@@ -8,6 +8,7 @@ import tempfile
 from test_vice import ROOT, boot_game, mounted_game
 
 POLL = {1: 0x19a2, 2: 0x1c8e}
+BITMAP_TEXT = {1: (0x15ce, 0xc900), 2: (0x1839, 0xb600)}
 SPECIAL_KEYS = {" ": 0xa0, "=": 0x8d, "_": 0x9b, "*": 0xaa}
 
 
@@ -19,17 +20,39 @@ def key_code(key):
     raise ValueError(f"Unknown key {key!r}")
 
 
+def bitmap_text(ram, game):
+    font, rows = BITMAP_TEXT[game]
+    glyphs = {}
+    for code in range(32, 128):
+        start = font + (code - 32) * 8
+        bitmap = ram[start:start + 8]
+        glyphs.setdefault(bitmap, chr(code))
+        glyphs.setdefault(bytes(bit ^ 0xff for bit in bitmap), chr(code))
+    lines = []
+    for row in range(0, 25 * 8, 8):
+        start = ram[rows + row] | ram[rows + 0x100 + row] << 8
+        lines.append("".join(glyphs.get(ram[cell:cell + 8], "?")
+                             for cell in range(start, start + 40 * 8, 8)))
+    return lines
+
+
+def normalized_text(text):
+    # The original fonts use identical bitmaps for I, l, and 1 written with the same strokes.
+    return " ".join(text.upper().translate(str.maketrans("L10", "IIO")).split())
+
+
 class Replay:
     def __init__(self, session, work, game):
         self.session = session
         self.work = work
+        self.game = game
         self.poll = POLL[game]
         (work / "key.txt").unlink()
         session.run_until(None, [self.poll], 90)
 
     def resume(self):
         self.session.sock.sendall(b"x\n")
-        self.session.sock.settimeout(45)
+        self.session.sock.settimeout(90)
         reply = bytearray()
         prompt = f"(C:${self.poll:04x}) ".encode()
         while not reply.endswith(prompt):
@@ -52,7 +75,7 @@ class Replay:
 
     def state(self):
         ram = self.session.memory(0, 0xe1)
-        return {
+        state = {
             "north": ram[0x28],
             "east": ram[0x29],
             "facing": ram[0x24],
@@ -60,17 +83,61 @@ class Replay:
             "overlay": ram[0xe0],
             "battle_flag": ram[0x27],
         }
+        if self.game == 2 and state["area"] == 1:
+            state["dungeon_level"] = ram[0x1e] + 1
+        return state
+
+    def screen_text(self):
+        return bitmap_text(self.session.memory(0, 0x10000), self.game)
+
+    def panel_text(self):
+        left = 21 if self.game == 1 else 16
+        return "\n".join(line[left:39] for line in self.screen_text()[3:15])
+
+    def fight(self):
+        unknown = 0
+        for _ in range(120):
+            if not self.state()["battle_flag"]:
+                return
+            panel = self.panel_text()
+            prompt = normalized_text(panel)
+            if "CHOOSE TO (F)IGHT" in prompt:
+                key = "f"
+            elif "SEIECT AN OPTION" in prompt:
+                key = "a" if "TTACK FOES" in prompt else "d"
+            elif "USE THESE ATTACK COMMANDS?" in prompt:
+                key = "y"
+            elif "WHICH GROUP" in prompt:
+                key = "a"
+            elif "PRESS A KEY" in prompt or "PRESS ANY KEY" in prompt:
+                key = " "
+            else:
+                unknown += 1
+                if unknown == 8:
+                    raise RuntimeError(f"Unrecognized combat prompt:\n{panel}")
+                self.settle(128)
+                continue
+            unknown = 0
+            self.send(key)
+            self.settle(128)
+        raise RuntimeError(f"Combat did not finish:\n{self.panel_text()}")
 
     def run(self, chapters, output):
         for index, chapter in enumerate(chapters, 1):
-            self.send(chapter["keys"])
+            self.send(chapter.get("keys", ""))
             self.settle(chapter.get("wait_polls", 0))
+            if chapter.get("fight"):
+                self.fight()
             actual = self.state()
             if output:
                 self.screenshot(output / f"{index:03d}.png")
             expected = chapter["state"]
             if any(actual[field] != value for field, value in expected.items()):
                 raise AssertionError((chapter["name"], expected, actual))
+            if "text" in chapter:
+                panel = self.panel_text()
+                if normalized_text(chapter["text"]) not in normalized_text(panel):
+                    raise AssertionError((chapter["name"], chapter["text"], panel))
             print(f"{chapter['name']} {actual}", flush=True)
 
     def screenshot(self, path):
@@ -83,6 +150,9 @@ class Replay:
                 keys = input("keys> ")
             except EOFError:
                 return
+            if keys == "/text":
+                print("\n".join(self.screen_text()))
+                continue
             chapter = {"keys": keys}
             if keys.startswith("/"):
                 chapter = {"keys": "", "wait_polls": int(keys[1:])}

@@ -42,7 +42,8 @@
       "east": 0,
       "facing": 0,
       "area": 1,
-      "overlay": 0
+      "overlay": 0,
+      "dungeon_level": 1
     }
   },
   {
@@ -54,7 +55,8 @@
       "east": 0,
       "facing": 0,
       "area": 1,
-      "overlay": 0
+      "overlay": 0,
+      "dungeon_level": 1
     }
   },
   {
@@ -66,7 +68,8 @@
       "east": 0,
       "facing": 0,
       "area": 1,
-      "overlay": 106
+      "overlay": 106,
+      "dungeon_level": 1
     }
   },
   {
@@ -77,7 +80,8 @@
       "east": 0,
       "facing": 0,
       "area": 1,
-      "overlay": 30
+      "overlay": 30,
+      "dungeon_level": 1
     }
   },
   {
@@ -88,7 +92,8 @@
       "east": 10,
       "facing": 1,
       "area": 1,
-      "overlay": 30
+      "overlay": 30,
+      "dungeon_level": 1
     }
   },
   {
@@ -99,7 +104,8 @@
       "east": 14,
       "facing": 1,
       "area": 1,
-      "overlay": 0
+      "overlay": 0,
+      "dungeon_level": 1
     }
   },
   {
@@ -110,7 +116,8 @@
       "east": 14,
       "facing": 1,
       "area": 1,
-      "overlay": 0
+      "overlay": 0,
+      "dungeon_level": 1
     }
   },
   {
@@ -122,7 +129,8 @@
       "east": 14,
       "facing": 0,
       "area": 1,
-      "overlay": 0
+      "overlay": 0,
+      "dungeon_level": 1
     }
   },
   {
@@ -134,7 +142,93 @@
       "east": 14,
       "facing": 0,
       "area": 1,
-      "overlay": 1
+      "overlay": 1,
+      "dungeon_level": 2
+    },
+    "text": "Do you wish to take them?"
+  },
+  {
+    "name": "Reach the portal to Dark Domain level 3",
+    "keys": "nl===l=j===l=j=j==",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 21,
+      "facing": 0,
+      "area": 1,
+      "overlay": 1,
+      "battle_flag": 0,
+      "dungeon_level": 2
     }
+  },
+  {
+    "name": "Descend through the portal to Dark Domain level 3",
+    "keys": "w",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 21,
+      "facing": 0,
+      "area": 1,
+      "overlay": 2,
+      "battle_flag": 0,
+      "dungeon_level": 3
+    }
+  },
+  {
+    "name": "Take the teleporter into the level 3 maze",
+    "keys": "j=",
+    "wait_polls": 512,
+    "state": {
+      "north": 10,
+      "east": 10,
+      "facing": 3,
+      "area": 1,
+      "overlay": 2,
+      "battle_flag": 0,
+      "dungeon_level": 3
+    }
+  },
+  {
+    "name": "Read the clue in the level 3 corridor",
+    "keys": "ll=l=j=j=l=====ll=l=j===j=l====",
+    "wait_polls": 256,
+    "state": {
+      "north": 10,
+      "east": 16,
+      "facing": 1,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Seek the four cornered letters"
+  },
+  {
+    "name": "Reach the first level 3 Magic Mouth",
+    "keys": "=j=l=j=j=l=========j=l===j=======l==l=====l=ll=j======l==l=====l=l=l=j====l=j====l==l========l=",
+    "wait_polls": 512,
+    "state": {
+      "north": 3,
+      "east": 14,
+      "facing": 2,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Master of the Mind?"
+  },
+  {
+    "name": "Answer the Magic Mouth with MANGAR",
+    "keys": "mangar=",
+    "wait_polls": 512,
+    "state": {
+      "north": 3,
+      "east": 14,
+      "facing": 2,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Well done! Your exit is granted"
   }
 ]
