@@ -5,6 +5,7 @@ Subfolders contain original images and patches
 
 - [Download Battle Chess (D80)](battle_chess.d80?raw=true) - both sides in one image, TCBM2SD sector fastloader and saves. [Details](battle_chess/)
 - [Download Spy Collection (D80)](spy_collection.d80?raw=true) - Spy vs Spy, Arctic Antics and The Island Caper on one image with the original selector and TCBM2SD sector loading. [Details](spy_collection/)
+- [Download The Goonies (D81)](goonies.d81?raw=true) - original intro and rooms with TCBMFAST. [Details](goonies/)
 - [Download Dragon Wars (D82)](dragon_wars.d82?raw=true) - all five sides and an in-game paragraph reader, Plus/4 64 KB + TCBM2SD. [Details](dragon_wars_d82/)
 - [Download Bard's Tale III (D82)](bards_tale_iii.d82?raw=true) - all four disks on one image with automatic disk selection and TCBM2SD fast loading and saving on Plus/4. [Startup and tests](bards_tale_iii_d82/)
 - [Download Dragon Wars (5 D64s, TCBM2SD)](Dragon_Wars-tcbmfast.zip?raw=true) - sector fastloader and corrected Plus/4 ending. [Details](dragon_wars/)
