@@ -34,5 +34,7 @@ fail:
     jmp finished
 mount: !text "CD:GAME.D82"
 mount_end:
-name: !text "DRAGON WARS"
+; Direct core entry for sector/paragraph regressions. The startup/editor
+; integration test exercises the public DRAGON WARS entry separately.
+name: !text "GAME"
 name_end:

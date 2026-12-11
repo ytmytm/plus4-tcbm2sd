@@ -3,13 +3,14 @@
 `dragon_wars-tcbmfast.asm` is the active source, derived from the copied TCBM2SD
 version. It retains the TED intro and patches the sector mapper. Tools: Java,
 KickAss (`../../../loader/tools/KickAss.jar`), Exomizer, c1541, ACME, ca65, ld65 and Python 3.
-The mapping test also requires py65.
+The editor build and mapping test also require py65.
 
 `make` produces `dragon_wars-d82.prg`, its SFX executable, and
 `dragon_wars.d82`, copied to `games/dragon_wars.d82` for download. `build_d82.py` reads the five original D64s without
 modifying them, translates the separate victory resource for TED, formats the D82,
 allocates native data in its BAM, and adds the
-SFX as the first and only directory file, `DRAGON WARS`. It verifies every
+startup as the first directory file, `DRAGON WARS`, followed by the compressed
+`GAME` and `EDIT` programs. It verifies every
 native sector again after c1541 writes that file. Do not DOS-validate the image:
 native game sectors are deliberately allocated without directory entries.
 
@@ -93,3 +94,48 @@ panels to TED bitmap colors. Its original scene order and timed falling
 animation call a Plus/4 bitmap renderer and TED keyboard interrupt. The
 ending runs silently. The replay checks four distinct 8000-byte screen images,
 up to “And may that time never pass....”, followed by the separate “The End” screen.
+
+
+## Startup and current-save editor
+
+The public loader is a small BASIC-launchable program showing the underlined
+game title and YTM/Elysium credits. S loads `GAME`; E loads `EDIT`, using KERNAL LOAD
+from the same mounted D82. A handoff at `$7000` allows the compressed
+programs to replace the loader before execution.
+
+The editor's three header rows retain the SJ/Amok copyright and show
+"Patched by YTM/Elysium". Menu redraws and confirmation messages preserve
+all three rows.
+
+The editor build depacks the supplied SJ/Amok program, preserving its original
+character, skill, spell, gold, experience and item editing logic. The build
+adapts its text output, numeric formatting, cursor positioning and keyboard
+input for TED. Its screen and color RAM occupy `$6400` and `$6000`. The wrapper
+runs at `$A000`, characters at `$8000..$88FF`, and the bundled item library at
+`$4000`. IRQs remain masked while the UI owns its original zero-page variables.
+
+Opening the editor reads side 0 blocks `$CD..$D5` through TCBM2SD U0. S asks
+for confirmation and writes only those nine character sectors, then reads them
+back for verification. R asks before discarding edits and rereading the current
+save. Q asks before returning to startup, where S and native Continue
+resume the saved game. A KERNAL workspace snapshot restores ordinary disk I/O
+for this handoff. The item library is bundled with the executable.
+
+The finished image has 148 free DOS blocks. Two additional complete saves of
+65 sectors each would fit with 18 blocks left. The editor currently operates
+on the game's existing save area.
+
+Run the public-entry regression from the game directory with
+
+```sh
+python3 tests/test_startup_editor.py --pi1551 tests/build/pi1551
+```
+
+This test uses physical TED matrix input for startup and the original editor
+UI, checks cancelled writes, compares the complete D82 after an edit, rereads
+the save, discards an unsaved edit and returns through startup to the game.
+It checks the built-in item browser and assignment, edits skills, spells and
+32-bit gold without saving them, and checks the edited 42/43 attributes in
+the native game overview after Continue. It captures each editor page under
+`tests/build/startup-editor/`. Run `tests/test_vice.py` for the native Save,
+cold Continue, paragraph reader and sector-boundary regressions.
