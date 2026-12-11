@@ -187,7 +187,17 @@ Narn transformation, the battle against Lagoth Zanta and 60 Balder Guards,
 the King’s quest-complete ending and return to the Guild. A development run
 has reached that ending; its source-disk repairs and driver corrections
 required checkpoint/chapter resumes. See `tests/evidence/bardstale2-discovery-run.json`.
-The separate fresh-final-D82 replay is still being continued to the ending.
+The separate replay from a fresh boot of the final D82 has also completed
+all seven quests, Narn, Zanta, the King's quest-complete ending and return
+to the Guild. The winning party was saved and reloaded through the native
+Guild UI; only the embedded character side changed. See
+[`bardstale2-final-image-run.json`](tests/evidence/bardstale2-final-image-run.json)
+for the captured endings, input log and checkpoint log. This run used driver
+chapter corrections and native recovery after an early defeat; no emulator
+snapshot was loaded or quest item directly awarded. A redundant final combat
+check acknowledged the first King page before its assertion; the native
+thanks and quest-complete pages were verified and captured. The route now
+omits that duplicate check.
 
 ```sh
 python3 replay.py /path/to/Pi1551-project 2 --route routes/full2.json

@@ -2,7 +2,7 @@
   "game": 2,
   "result": "Native Lagoth Zanta and two groups of 30 Balder Guards defeated; King victory message asserted",
   "run": "Discovery campaign with driver corrections and checkpoint resumes",
-  "limitations": "Source disk corruption was repaired on the mounted image and in the resident combat dispatcher during this run. The separate fresh-final-D82 campaign is still in progress.",
+  "limitations": "Source disk corruption was repaired on the mounted image and in the resident combat dispatcher during this discovery run. A separate fresh-final-D82 campaign has now completed the native ending and save/reload; see bardstale2-final-image-run.json.",
   "quest_integrity": "All seven fragments, Scepter and the Destiny Knight transformation were awarded by native game code; no direct quest/item awards",
   "assistance": "Level 64, attributes18, HP/SP999, spell schools7, Hunter critical255, Bard64songuses; attack/hit/damage test boosts; shortened busy waits and native fastest text mode. Some combat message pauses were temporarily shortened during diagnosis and then restored.",
   "state": {
