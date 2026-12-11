@@ -14,7 +14,7 @@ Subfolders contain original images and patches
 
 Use Exomizer for compression. Consider repacking old packers' output with Exomizer when it frees RAM for the loader or simplifies startup.
 
-Show `PATCHED FOR TCBM2SD BY YTM/ELYSIUM 2026` during decompression or in the disk directory. For directory art, use zero-block `DEL` entries and split the credit across filenames of up to 16 characters.
+Show `PATCHED FOR TCBM2SD BY YTM/ELYSIUM 2026` during decompression or in the disk directory. For directory art, center the credit in the 16-character filename fields and add a line of hyphens above and below. Use zero-block `DEL` entries throughout.
 
 ## Games already compatible with TCBM2SD
 

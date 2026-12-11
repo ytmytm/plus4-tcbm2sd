@@ -29,11 +29,13 @@ def add_d80_credit(image):
     """Append closed, zero-block DEL entries after the single boot PRG."""
     directory = offset(39, 1, sectors_d80)
     assert image[directory:directory + 3] == b"\x00\xff\x82"
-    for index, name in enumerate((b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026"), 1):
+    border = b"-" * 16
+    credit = (border, b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026", border)
+    for index, name in enumerate(credit, 1):
         entry = directory + 32 * index + 2
         assert image[entry:entry + 30] == bytes(30)
         image[entry] = 0x80  # Closed DEL, with no data blocks.
-        image[entry + 3:entry + 19] = name.ljust(16, b"\xa0")
+        image[entry + 3:entry + 19] = name.center(16)
 
 
 def run(*args, work):
