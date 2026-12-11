@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 D64 = [21] * 17 + [19] * 7 + [18] * 6 + [17] * 5
 D80 = [29] * 39 + [27] * 14 + [25] * 11 + [23] * 13
 SIDE_OFFSETS = (0, 39, 77, 112)
+DIR_CREDIT = (b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026")
 
 
 def offset(geometry, track, sector):
@@ -54,10 +55,11 @@ def build_boot(disks, game, work):
     payload = loader.read_bytes().ljust(512, b"\0")
     assert sources[1] == sources[0] + 256
     boot[address:address + len(payload)] = payload
-    # BASIC line 10 SYS6144, followed by the resident installer at $1800.
-    stub = bytes.fromhex("0b 10 0a 00 9e 36 31 34 34 00 00 00")
+    unpacked = work / "boot-unpacked.prg"
+    unpacked.write_bytes(b"\x00\x18" + boot)
     program = work / "boot.prg"
-    program.write_bytes(b"\x01\x10" + stub.ljust(0x1800 - 0x1001, b"\0") + boot)
+    subprocess.run(["exomizer", "sfx", "6144", "-t", "4", "-n",
+                    "-o", str(program), str(unpacked)], check=True)
     return program
 
 
@@ -186,13 +188,21 @@ def build_image(disks, game, work):
                 image[bam] -= 1
     target.write_bytes(image)
     subprocess.run(["c1541", "-attach", str(target), "-write", str(program), name], check=True)
-    packed = target.read_bytes()
+    packed = bytearray(target.read_bytes())
+    # The boot PRG occupies the first slot of the new directory on track 39.
+    directory = offset(geometry, 39, 1)
+    for slot, line in enumerate(DIR_CREDIT, start=1):
+        entry = directory + 32 * slot + 2
+        assert packed[entry:entry + 30] == bytes(30), "Credit needs an empty directory slot"
+        packed[entry] = 0x80  # Closed DEL with no data blocks.
+        packed[entry + 3:entry + 19] = line.ljust(16, b"\xa0")
     for disk, track_offset in zip(disks, SIDE_OFFSETS):
         for track, sectors in enumerate(D64, start=1):
             start = offset(D64, track, 0)
             dest = offset(geometry, track + track_offset, 0)
             size = sectors * 256
             assert packed[dest:dest + size] == disk[start:start + size], (track, track_offset)
+    target.write_bytes(packed)
     return target
 
 

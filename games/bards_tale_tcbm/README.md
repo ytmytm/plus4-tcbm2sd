@@ -11,11 +11,14 @@ RUN
 For The Destiny Knight, enter `LOAD"BARDS TALE II",8,1` instead. Space
 leaves the introductory sequence. Press S at Utilities to start the game.
 Use the guild's usual character and party commands to save to the mounted image.
+Both directories show the credit `PATCHED FOR TCBM2SD BY YTM/ELYSIUM 2026`
+across three zero-block DEL entries following the game file.
 
 ## Build
 
-Run from this directory with Python 3, ACME and VICE's `c1541`. The inputs
-are the original Plus/4 releases. For I, use the boot D64 and the protected
+Run from this directory with Python 3, ACME, Exomizer and VICE's `c1541`.
+Exomizer packs the BASIC launcher for Plus/4. The inputs are the original
+Plus/4 releases. For I, use the boot D64 and the protected
 character G64 from the 2025 recovery. For II, pass the four D64s in order.
 
 ```sh
@@ -70,8 +73,8 @@ regression checks the restored data after loading the two linked sectors.
 Build both images, then run `python3 test_vice.py /path/to/Pi1551-project`.
 The argument is the directory containing `tools/vice_session.py` and the
 TCBM2SD-enabled `build/vice-browser/xplus4`. The test mounts a disposable
-copy through the emulated DOS, uses KERNAL LOAD, and exits each intro using
-the keyboard matrix. It checks I's recovered character-side data and
+copy through the emulated DOS, uses KERNAL LOAD and BASIC RUN, and exits
+each intro using the keyboard matrix. It checks I's recovered character-side data and
 the two distinct dungeon overlays in II. It also checks that writes
 change only the targeted character bytes.
 

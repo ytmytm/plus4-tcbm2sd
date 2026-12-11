@@ -32,10 +32,14 @@ def boot_game(session, image, game, work):
     session.run_until(0x800, [read_symbols(label_file)["finished"]], 45)
     session.command("delete")
     assert session.memory(0x6f0, 1) == b"\xa5", "KERNAL LOAD failed"
-    assert session.memory(0x1001, 12) == bytes.fromhex("0b 10 0a 00 9e 36 31 34 34 00 00 00")
-
     intro, ready = (0x482b, 0xae25) if game == 1 else (0x0d1e, 0x639f)
-    session.run_until(0x1800, [intro], 60)
+    # Return to the BASIC prompt after the machine-code LOAD fixture and
+    # run the launcher through its BASIC SYS line and Exomizer depacker.
+    session.run_until(0x8003, [0xd90a], 15)
+    session.command("delete")
+    session.command("> 0527 52 55 4e 0d")  # RUN and Return in the KERNAL keyboard buffer.
+    session.command("> ef 04")
+    session.run_until(None, [intro], 60)
     session.command("delete")
     (work / "key.txt").write_text("1 7 4\n")
     session.run_until(None, [ready], 90)
