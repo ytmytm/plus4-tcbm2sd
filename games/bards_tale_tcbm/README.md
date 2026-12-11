@@ -1,5 +1,7 @@
 # The Bard's Tale I and II for Plus/4 and TCBM2SD
 
+[Download the tested Bard I D80 package](../Bards_Tale_I-tcbmfast.zip?raw=true).
+
 Each game has one writable disk image. The Bard's Tale uses D80 and The
 Destiny Knight uses D82. Mount the image on TCBM2SD device 8, then run:
 
