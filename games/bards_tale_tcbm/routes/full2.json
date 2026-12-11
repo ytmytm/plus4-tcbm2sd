@@ -3061,10 +3061,10 @@
       "area": 1
     },
     "wait_polls": 32,
-    "navigate": {
+    "visit": {
       "target": [
         19,
-        10
+        7
       ],
       "portals": [
         [
@@ -3092,7 +3092,18 @@
     "name": "Enter the fourth segment chamber",
     "state": {},
     "wait_polls": 32,
-    "directions": "NN",
+    "visit": {
+      "target": [
+        20,
+        10
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ]
+      ]
+    },
     "items": [
       119,
       120,
@@ -3107,6 +3118,45 @@
     "keys": " "
   },
   {
+    "name": "Leave the fourth fragment ward",
+    "state": {
+      "north": 18,
+      "east": 10
+    },
+    "wait_polls": 32,
+    "directions": "S"
+  },
+  {
+    "name": "Return to the Maze entrance",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=------------------ ---------- -- n"
+  },
+  {
+    "name": "Leave the Maze dungeon",
+    "state": {
+      "north": 14,
+      "east": 11,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Dismiss the Maze entrance riddle",
+    "state": {
+      "north": 13,
+      "east": 11,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": "unknown=e"
+  },
+  {
     "name": "Return from the Maze to the Guild",
     "state": {
       "north": 8,
@@ -3114,7 +3164,7 @@
       "area": 0
     },
     "wait_polls": 32,
-    "cast": "sasp="
+    "cast": "apar=+ n"
   },
   {
     "name": "Leave the Tangramayne Guild for Kazdek",
