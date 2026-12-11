@@ -9,7 +9,7 @@ RUN
 
 The boot opens the original scenario menu after initializing the unpacked game from the 1992 disk. All five scenarios are on the D81. The disk startup screens are skipped.
 
-Mission and save-slot reads use TCBMFAST. Saving uses the KERNAL's standard TCBM protocol. Saved games use the one-character slot names the game requests when loading.
+Mission and save-slot reads use TCBMFAST. Saving uses the KERNAL's standard TCBM protocol. Saved games use the one-character slot names the game requests when loading. The directory reserves seven slots before the credits.
 
 VICE with the TCBM2SD backend verified loading The Assassins, reaching armour selection, and writing and reloading save slot 1.
 

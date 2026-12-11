@@ -50,16 +50,6 @@ def build(source, output, work):
     target = work / "laser-squad-ii.d81"
     subprocess.run(["c1541", "-format", "laser squad ii,ls", "d81", target], check=True)
     subprocess.run(["c1541", target, "-write", "laser-squad.prg", "laser squad ii"], cwd=work, check=True)
-    image = bytearray(target.read_bytes())
-    directory = (39 * 40 + 3) * 256
-    assert image[directory:directory + 3] == b"\x00\xff\x82"
-    border = b"-" * 16
-    for i, name in enumerate((border, b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026", border), 1):
-        entry = directory + i * 32 + 2
-        image[entry] = 0x80
-        image[entry + 3:entry + 19] = name.center(16)
-    target.write_bytes(image)
-
     command = ["c1541", target, "-write", "startup-core.bin", "b"]
     for name, track, sector in MISSIONS:
         contents = bytearray()
@@ -71,7 +61,40 @@ def build(source, output, work):
         path.write_bytes(contents)
         command.extend(("-write", str(path), name))
     subprocess.run(command, cwd=work, check=True)
-    output.write_bytes(target.read_bytes())
+    image = bytearray(target.read_bytes())
+    directory = (39 * 40 + 3) * 256
+    second = directory + 256
+    third = second + 256
+    assert image[directory:directory + 2] == b"\x00\xff"
+    entries = [
+        bytes(image[directory + slot * 32 + 2:directory + slot * 32 + 32])
+        for slot in range(8)
+        if image[directory + slot * 32 + 2] == 0x82
+    ]
+    assert len(entries) == 7
+
+    # Seven free directory slots before the credits accommodate all seven saves.
+    image[directory + 32:third + 256] = bytes(third + 256 - directory - 32)
+    image[directory:directory + 2] = bytes((40, 4))
+    image[second:second + 2] = bytes((40, 5))
+    image[third:third + 2] = b"\x00\xff"
+    for index, entry in enumerate(entries[1:]):
+        start = second + index * 32 + 2
+        image[start:start + 30] = entry
+
+    bam = (39 * 40 + 1) * 256 + 16 + 39 * 6
+    extra_directory_sectors = (1 << 4) | (1 << 5)
+    assert image[bam + 1] & extra_directory_sectors == extra_directory_sectors
+    image[bam] -= 2
+    image[bam + 1] &= ~extra_directory_sectors
+
+    border = b"-" * 16
+    for i, name in enumerate((border, b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026", border)):
+        entry = third + i * 32 + 2
+        image[entry] = 0x80
+        image[entry + 3:entry + 19] = name.center(16)
+    output.write_bytes(image)
+
 
 
 if __name__ == "__main__":
