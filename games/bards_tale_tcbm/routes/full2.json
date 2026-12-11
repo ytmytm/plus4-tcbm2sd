@@ -1403,7 +1403,8 @@
     },
     "wait_polls": 32,
     "directions": "E",
-    "fight": true
+    "fight": true,
+    "combat_magic": true
   },
   {
     "name": "Enter the second Death Snare",
@@ -2094,14 +2095,22 @@
     "keys": "n"
   },
   {
-    "name": "Approach the third-floor Maze teleporter",
+    "name": "Reach the Maze elevator",
     "state": {
-      "north": 8,
-      "east": 16,
+      "north": 1,
+      "east": 21,
       "area": 1
     },
     "wait_polls": 32,
-    "cast": "apar=++++++++ ++++++++++++++++ ++ n"
+    "cast": "apar=+ +++++++++++++++++++++  n"
+  },
+  {
+    "name": "Ride the native elevator to Maze 3",
+    "state": {
+      "dungeon_level": 3
+    },
+    "wait_polls": 32,
+    "keys": "3e"
   },
   {
     "name": "Enter the fourth Death Snare",
