@@ -82,5 +82,12 @@
     "Congratulations, your quest is over",
     "Returned to the Adventurers Guild in Tangramayne"
   ],
-  "ending_finished": true
+  "ending_finished": true,
+  "native_save_reload": {
+    "party": "*TCBM2SD",
+    "characters": 6,
+    "scepter_on_gandalf": true,
+    "changed_bytes": 180,
+    "writes_restricted_to_embedded_character_side": true
+  }
 }

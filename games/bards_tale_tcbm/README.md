@@ -165,9 +165,11 @@ at N19 E10 after Kylear vanishes.
 The full-route fixture refreshes hit points, spell points and player conditions
 before combat rounds. In II it also gives player characters 32 melee
 attacks, a maximum positive hit/damage bonus and replenished Bard song uses. Busy waits are
-shortened in test RAM. Friendly quest NPCs receive hit points only, preserving
-the Old Warrior’s poison and all quest conditions. Doppelgangers are excluded.
-Inventory, map changes and quest awards come from the game. The runner handles hostile
+shortened in test RAM. Friendly quest NPC hit points are refreshed while their
+existing quest conditions, including the Old Warrior’s poison, are preserved.
+Combat damage and harmful effects on party targets are blocked in test RAM.
+Damage to monsters and all quest awards run through the game. Doppelgangers
+are excluded from the stat refresh. Inventory and map changes come from the game. The runner handles hostile
 Doppelgangers through native party attacks and ends possession encounters after
 curing player conditions. II’s test spellcasters have all five schools at level 7 and use the native
 Dreamspell. The runner selects the game’s fastest text mode for the test session.

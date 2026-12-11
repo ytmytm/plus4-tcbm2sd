@@ -114,8 +114,20 @@ class Replay:
             self.session.command(f"> {delay + 0x1f:04x} 01")
             self.session.command("bank default")
             self.short_test_waits = True
+        if self.game == 2 and in_battle:
+            # Combat dispatches monster targets through $9EE4 and party
+            # targets through this JMP. Send harmful party effects to the
+            # existing alive-return path: the test party is invulnerable.
+            dispatch = self.session.memory(0x9edd, 9)
+            if dispatch not in (bytes.fromhex("c9 80 b0 03 4c d0 9f 29 7f"),
+                                bytes.fromhex("c9 80 b0 03 4c 56 a0 29 7f")):
+                raise RuntimeError("Unexpected native combat damage dispatch")
+            if self.session.memory(0xa056, 6) != bytes.fromhex("a9 00 85 c8 18 60"):
+                raise RuntimeError("Unexpected native combat alive-return path")
         self.session.command("bank ram")
         try:
+            if self.game == 2 and in_battle:
+                self.session.command("> 9ee1 4c 56 a0")
             if self.game == 2:
                 # Native fastest text mode also scrolls eight pixel rows
                 # per pass, rather than animating each row separately.
@@ -173,6 +185,8 @@ class Replay:
                 self.settle(128)
             if not self.state()["battle_flag"]:
                 return
+        if getattr(self, "assisted", False):
+            self.prepare_party()
         first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
         party = self.session.memory(first, count * 0x80)
         casters = []
