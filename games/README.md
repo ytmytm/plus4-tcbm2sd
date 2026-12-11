@@ -15,7 +15,7 @@ the D81 format.
 
 ## Downloads
 
-| Game | TCBM2SD / YAPE | TCBM2SD / Pi1551 | Plus/4 World | Notes |
+| Game | TCBM2SD / Pi1551 + YAPE | TCBM2SD / Pi1551 only | Plus/4 World | Notes |
 | --- | --- | --- | --- | --- |
 | [Alpharay](alpharay/) | [D81](alpharay-tcbm.d81?raw=true) | — | [Page](https://plus4world.powweb.com/software/Alpharay) | |
 | [Bard's Tale III](bards_tale_iii_d82/) | — | [D82](bards_tale_iii.d82?raw=true), [4 D64s (ZIP)](Bards_Tale_III-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale_III) | D82 combines all four disks with automatic selection and an optional codewheel trainer. [D64 details](bards_tale_iii/). |
