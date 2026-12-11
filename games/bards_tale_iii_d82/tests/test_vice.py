@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Verify the D82 through the same Pi1551 TCBM2SD backend as Dragon Wars."""
+
+from vice_fixture import boot_and_restore, hit, run_test
+from build_d82 import TRACK_OFFSETS, d64_sectors, offset, source_disk
+
+
+def verify(session, work, disk, boot_end):
+    """Verify native disk selection and TCBM2SD reads and writes."""
+    boot_and_restore(session, work, boot_end)
+
+    def poke(address, values):
+        session.command(f"> ${address:04x} " + bytes(values).hex(" "))
+
+    def call(code, *failures):
+        end = 0x300 + len(code)
+        poke(0x300, bytes(code) + bytes([0x4c, end & 255, end >> 8]))
+        assert hit(session, 0x300, end, *failures) == end
+
+    def sector(track, index, data=None):
+        poke(0xc99a, (track, index))
+        poke(0x42, (2 if data is not None else 1,))
+        poke(0x44, (0, 0x58))
+        if data is not None:
+            path = work / "sector.prg"
+            path.write_bytes(b"\x00\x58" + data)
+            session.command(f'load "{path}" 0')
+        # SEI and enable RAM before calling the native T/S entry under BASIC ROM.
+        call((0x78, 0x8d, 0x3f, 0xff, 0x20, 0x9c, 0xc9))
+        assert session.memory(0xc99a, 2) == bytes([track, index])
+        return session.memory(0x5800, 256)
+
+    for side in range(4):
+        # Use the native disk request, including the ID check and file table load.
+        call((0x78, 0xa9, side ^ 255, 0x20, 0xb9, 0x67), 0x67fb)
+        original = source_disk(side).read_bytes()
+        for track, index in ((1, 0), (1, 11), (3, 5), (18, 2), (35, 16)):
+            start = (sum(d64_sectors(t) for t in range(1, track)) + index) * 256
+            assert sector(track, index) == original[start:start + 256], (side, track, index)
+    print("PASS: native disk selection and exact U0 reads on all four disks", flush=True)
+
+    call((0x78, 0xa9, 1 ^ 255, 0x20, 0xb9, 0x67), 0x67fb)
+    before = disk.read_bytes()
+    track, index = 3, 5
+    start = offset(TRACK_OFFSETS[1] + track, index)
+    original = sector(track, index)
+    for tail in range(0x81, 0x85):
+        updated = bytes(value ^ 0x5a for value in original[:-1]) + bytes([tail])
+        sector(track, index, updated)
+        assert sector(track, index) == updated
+        assert disk.read_bytes() == before[:start] + updated + before[start + 256:]
+    sector(track, index, original)
+    assert disk.read_bytes() == before
+    print("PASS: U0 writes affect exactly one sector on Character disk", flush=True)
+
+
+if __name__ == "__main__":
+    run_test(verify, "sectors")
