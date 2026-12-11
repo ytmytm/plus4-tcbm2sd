@@ -106,6 +106,19 @@ def patch_stream(disk, track, sector, patches):
             disk[pos] = byte ^ 0xea
 
 
+def fix_mangar(side):
+    # Mangar's seven-word riddle retained the old map address. The Plus/4
+    # map attributes live at $0600; otherwise its stairs never appear.
+    stair = offset(D64, 14, 14) + 0x5f
+    if side[stair:stair + 5] != bytes.fromhex("a9 02 8d c9 fa"):
+        raise ValueError("Unexpected Mangar's Tower stair activation")
+    side[stair + 4] = 0x06
+    gate = offset(D64, 15, 3) + 0x26
+    if side[gate:gate + 5] != bytes.fromhex("a9 52 8d 54 f9"):
+        raise ValueError("Unexpected Mangar's Tower geometric gate")
+    side[gate + 4] = 0x05
+
+
 def patch_game(disks, game, work):
     if game == 2:
         loader = labels(work / "loader.labels")
@@ -133,16 +146,7 @@ def patch_game(disks, game, work):
         (0x08d6, bytes.fromhex("20 41 c5"), b"\xea" * 3),
         (0x0990, bytes.fromhex("20 99 f8 20 92 19"), b"\xea" * 6),
     ])
-    # Mangar's seven-word riddle retained the old map address. The Plus/4
-    # map attributes live at $0600; otherwise its stairs never appear.
-    stair = offset(D64, 14, 14) + 0x5f
-    if disks[1][stair:stair + 5] != bytes.fromhex("a9 02 8d c9 fa"):
-        raise ValueError("Unexpected Mangar's Tower stair activation")
-    disks[1][stair + 4] = 0x06
-    gate = offset(D64, 15, 3) + 0x26
-    if disks[1][gate:gate + 5] != bytes.fromhex("a9 52 8d 54 f9"):
-        raise ValueError("Unexpected Mangar's Tower geometric gate")
-    disks[1][gate + 4] = 0x05
+    fix_mangar(disks[1])
     # The old Make Disk option expects a blank floppy. The merged image
     # already includes the character area used by ordinary saves.
     overlay = offset(D64, 2, 8)

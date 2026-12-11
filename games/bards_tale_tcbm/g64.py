@@ -36,7 +36,7 @@ def sector_number(header, track, sectors):
     return None
 
 
-def recover_side(image, geometry):
+def recover_side(image, geometry, data_bits=None):
     if image[:9] != b"GCR-1541\0" or image[9] < 2 * len(geometry) - 1:
         raise ValueError("Expected the protected Bard's Tale I side B G64")
     result = bytearray()
@@ -62,6 +62,8 @@ def recover_side(image, geometry):
                 raise ValueError(f"Bad GCR data block at {track}/{sector}")
             if sector in found and found[sector] != data[1:257]:
                 raise ValueError(f"Conflicting GCR data blocks at {track}/{sector}")
+            if data_bits is not None:
+                data_bits[track, sector] = (offset + 2) * 8 + next_start % len(bits)
             found[sector] = data[1:257]
         missing = sorted(set(range(sectors)) - found.keys())
         if missing:

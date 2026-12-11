@@ -71,6 +71,18 @@ and verifies the data checksums for all 683 sectors. The ordinary D64
 copies of that side are missing data. See the [Plus/4 World recovery
 thread](https://plus4world.powweb.com/forum/24753).
 
+[Bards_Tale_I-fixed-g64.zip](../Bards_Tale_I-fixed-g64.zip?raw=true) contains
+the original boot D64 and a corrected character G64. Both Mangar's Tower
+fixes above are included. Only the two operand bytes and their GCR checksums
+changed. The original loader, protected headers and Make Disk utility are
+intact. Use a writable copy of side B. Both corrected sectors match the
+completed D80 campaign image. The original-loader edition has not had a
+full playthrough. To rebuild from the extracted 2025 `bards_tale(fixed).zip`:
+
+```sh
+python3 repair_g64.py /path/to/plus4-disks Bards_Tale_I-fixed-g64.zip
+```
+
 II keeps the `$0200` to `$FB00` loader ABI throughout. The original
 disk-ID check selects the embedded character or dungeon side before
 reading the ID sector. Requests that skip the disk-ID check, including the
