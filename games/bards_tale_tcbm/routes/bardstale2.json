@@ -18,7 +18,7 @@
       "east": 14,
       "facing": 1,
       "area": 0,
-      "overlay": 7
+      "battle_flag": 0
     }
   },
   {
@@ -42,7 +42,6 @@
       "east": 0,
       "facing": 0,
       "area": 1,
-      "overlay": 0,
       "dungeon_level": 1
     }
   },
@@ -55,7 +54,6 @@
       "east": 0,
       "facing": 0,
       "area": 1,
-      "overlay": 0,
       "dungeon_level": 1
     }
   },
@@ -80,8 +78,8 @@
       "east": 0,
       "facing": 0,
       "area": 1,
-      "overlay": 30,
-      "dungeon_level": 1
+      "dungeon_level": 1,
+      "battle_flag": 0
     }
   },
   {
@@ -92,8 +90,8 @@
       "east": 10,
       "facing": 1,
       "area": 1,
-      "overlay": 30,
-      "dungeon_level": 1
+      "dungeon_level": 1,
+      "battle_flag": 0
     }
   },
   {
@@ -104,8 +102,8 @@
       "east": 14,
       "facing": 1,
       "area": 1,
-      "overlay": 0,
-      "dungeon_level": 1
+      "dungeon_level": 1,
+      "battle_flag": 0
     }
   },
   {
@@ -116,8 +114,8 @@
       "east": 14,
       "facing": 1,
       "area": 1,
-      "overlay": 0,
-      "dungeon_level": 1
+      "dungeon_level": 1,
+      "battle_flag": 0
     }
   },
   {
@@ -129,8 +127,8 @@
       "east": 14,
       "facing": 0,
       "area": 1,
-      "overlay": 0,
-      "dungeon_level": 1
+      "dungeon_level": 1,
+      "battle_flag": 0
     }
   },
   {
@@ -142,7 +140,6 @@
       "east": 14,
       "facing": 0,
       "area": 1,
-      "overlay": 1,
       "dungeon_level": 2
     },
     "text": "Do you wish to take them?"
@@ -156,7 +153,6 @@
       "east": 21,
       "facing": 0,
       "area": 1,
-      "overlay": 1,
       "battle_flag": 0,
       "dungeon_level": 2
     }
@@ -170,7 +166,6 @@
       "east": 21,
       "facing": 0,
       "area": 1,
-      "overlay": 2,
       "battle_flag": 0,
       "dungeon_level": 3
     }
@@ -184,7 +179,6 @@
       "east": 10,
       "facing": 3,
       "area": 1,
-      "overlay": 2,
       "battle_flag": 0,
       "dungeon_level": 3
     }

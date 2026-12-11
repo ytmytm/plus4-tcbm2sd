@@ -13,6 +13,7 @@
   {
     "name": "Reach the Samurai guardian",
     "keys": "l====j==l=====",
+    "flee": true,
     "wait_polls": 512,
     "state": {
       "north": 6,
@@ -51,6 +52,7 @@
   {
     "name": "Enter the Scarlet Bard",
     "keys": "=j=",
+    "flee": true,
     "wait_polls": 512,
     "state": {
       "north": 5,

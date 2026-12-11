@@ -93,13 +93,12 @@ python3 replay.py /path/to/Pi1551-project 2 --screenshots /tmp/bt2-replay
 
 The runner mounts a disposable copy of the image, starts the original
 game and injects keys into its pending-key byte after the keyboard scan.
-Each route asserts the game coordinates, facing, area and loaded overlay
-at its checkpoints. Some checkpoints also compare text decoded from the
-game’s bitmap. Both routes use the parties already on the images. The
+The checkpoints verify coordinates and can also check facing, area,
+dungeon level, loaded overlays and text decoded from the game’s bitmap. Both routes use the parties already on the images. The
 Bard’s Tale I plays the Samurai battle through the original combat menu,
 orders wine at the Scarlet Bard, and crosses the Cellars to the Sewers.
-The replay uses the game’s Run command when it meets encounters in the
-Cellars. The Bard’s Tale II answers both Magic Mouths on Dark Domain
+The replay uses the game’s Run command for incidental encounters on the
+way through town and the Cellars. The Bard’s Tale II answers both Magic Mouths on Dark Domain
 level 3 and descends to level 4. Both routes are partial campaigns.
 
 To play an onward segment and record it to a new route file:
