@@ -103,10 +103,10 @@ way through town and the Cellars. The Bard’s Tale II answers both Magic Mouths
 level 3 and descends to level 4. Both routes are partial campaigns.
 
 Two additional replays cover the routes to Catacombs level 3 in I and
-The Tombs level 2 in II. They start with the on-disk parties and raise
-their character levels, hit points and spell mastery in the test
-session. They use the original spells, doors and quest prompts. These
-replays end before the final bosses.
+The Tombs level 2 in II. They start with the on-disk parties and prepare
+them at level 64 with maximum attributes, 999 hit points and advanced
+spells in the test session. They use the original spells, doors and
+quest prompts. These replays end before the final bosses.
 
 ```sh
 python3 replay.py /path/to/Pi1551-project 1 --route routes/campaign1.json

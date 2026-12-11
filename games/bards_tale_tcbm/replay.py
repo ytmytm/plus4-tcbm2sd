@@ -95,22 +95,27 @@ class Replay:
         return "\n".join(line[left:39] for line in self.screen_text()[3:15])
 
     def prepare_party(self):
-        # Set up level-32 test characters on the disposable run. Keep their
+        # Set up level-64 test characters on the disposable run. Keep their
         # inventory, condition and all quest state as loaded by the game.
         first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
         ram = self.session.memory(first, count * 0x80)
         if any(not ram[offset] for offset in range(0, len(ram), 0x80)):
             raise RuntimeError("The campaign replay requires the complete starting party")
-        spell_levels = "07 07 07" if self.game == 1 else "07 07 07 07 07"
         self.session.command("bank ram")
         try:
             for offset in range(0, len(ram), 0x80):
                 address = first + offset
-                self.session.command(f"> {address + 0x20:04x} 00 20 00 20")
+                # The five attributes are packed into four bytes. Set each
+                # to 18 and preserve the bits outside the attribute fields.
+                attributes = bytes((0x94, 0x92 | (ram[offset + 0x11] & 0x20),
+                                    0x94, 0x80 | (ram[offset + 0x13] & 0x3f)))
+                self.session.command(f"> {address + 0x10:04x} {attributes.hex(' ')}")
+                self.session.command(f"> {address + 0x20:04x} 00 40 00 40")
                 self.session.command(f"> {address + 0x30:04x} 03 e7 03 e7")
+                self.session.command(f"> {address + 0x3f:04x} 14")
                 if ram[offset + 0x38] in (3, 4):
                     self.session.command(f"> {address + 0x34:04x} 03 e7 03 e7")
-                    self.session.command(f"> {address + 0x41:04x} {spell_levels}")
+                    self.session.command(f"> {address + 0x40:04x} 07 07 07 07")
         finally:
             self.session.command("bank default")
 
