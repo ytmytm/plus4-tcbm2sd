@@ -130,8 +130,12 @@ class Replay:
         try:
             if self.game == 2 and in_battle:
                 self.session.command("> 9ee1 4c d0 9f")
-                self.session.command("> 9fe4 4c 56 a0")
-                self.combat_protected = True
+                # A hostile Doppelganger fights from inside the party.
+                # Keep native damage in this encounter so it can be killed.
+                hostile_illusion = any(ram[i] and ram[i + 0x4d] and ram[i + 0x4e]
+                                       for i in range(0, len(ram), 0x80))
+                self.session.command("> 9fe4 a0 3e b1" if hostile_illusion else "> 9fe4 4c 56 a0")
+                self.combat_protected = not hostile_illusion
             if self.game == 2:
                 # Native fastest text mode also scrolls eight pixel rows
                 # per pass, rather than animating each row separately.
@@ -210,6 +214,7 @@ class Replay:
                                if byte not in (0, 0xff))
                 casters.append(normalized_text(name))
         unknown = 0
+        try_magic = True
         for _ in range(240):
             if not self.state()["battle_flag"]:
                 self.restore_combat_damage()
@@ -223,10 +228,16 @@ class Replay:
                             if party[i * 0x80] and party[i * 0x80 + 0x4e]), None)
             if "SPEII TO CAST" in prompt:
                 key = "zzgo=" if self.game == 2 else "mibl="
-            elif self.game == 2 and not flee and "(A)DVANCE" in prompt:
+            elif (self.game == 2 and not flee and "(A)DVANCE" in prompt
+                  and (not magic or not casters or not try_magic)):
                 key = "a"
+                try_magic = True
             elif "CHOOSE TO (F)IGHT" in prompt:
                 key = "r" if flee else "f"
+                if key == "f":
+                    # Try the native ranged spells before spending a round
+                    # approaching. Close the distance if enemies survive.
+                    try_magic = False
             elif "(I)EAVE CHEST" in prompt:
                 key = "l"
             elif "SEIECT AN OPTION" in prompt:

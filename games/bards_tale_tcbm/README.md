@@ -169,6 +169,9 @@ attacks, a maximum positive hit/damage bonus and replenished Bard song uses. Bus
 shortened in test RAM. Friendly quest NPC hit points are refreshed while their
 existing quest conditions, including the Old Warrior’s poison, are preserved.
 Combat damage and harmful effects on party targets are blocked in test RAM.
+During encounters with a hostile Doppelganger, native party damage is restored
+so the illusion can be killed; the fixture still heals the real characters
+between rounds.
 Damage to monsters and all quest awards run through the game. Doppelgangers
 are excluded from the stat refresh. Inventory and map changes come from the game. The runner handles hostile
 Doppelgangers through native party attacks and ends possession encounters after
