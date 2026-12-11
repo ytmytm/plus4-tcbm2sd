@@ -13,6 +13,16 @@ Mission and save-slot reads use TCBMFAST. Saving uses the KERNAL's standard TCBM
 
 VICE with the TCBM2SD backend verified loading The Assassins, reaching armour selection, and writing and reloading save slot 1.
 
+## Source and credits
+
+Original and trained versions: [Laser Squad II](https://plus4world.powweb.com/software/Laser_Squad_II).
+
+TCBM2SD patch by Maciej 'YTM/Elysium' Witkowiak.
+
+The earlier patch notes reported a 6502 compatibility problem. The D80 release
+targets a PAL Plus/4 with its 7501/8501 CPU. The old loader addresses and build
+instructions refer to the earlier implementation.
+
 ## Building
 
 Use Python 3, ACME, Exomizer and VICE's `c1541`. The builder verifies the SHA-256 of the original D64. `startup.bin.exo` holds the initialized original engine before a scenario is selected. It stores `$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in order.

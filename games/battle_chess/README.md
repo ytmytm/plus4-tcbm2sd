@@ -9,6 +9,12 @@ RUN
 
 Spacja przewija dwa ekrany wprowadzenia. Gra automatycznie wybiera strony A i B i zapisuje partie w tym samym D80. Kopiarka dyskietek została pominięta przy starcie, ponieważ obie strony są już w obrazie.
 
+## Źródło i autorstwo
+
+Wersja 1551 Ceekaya: [Battle Chess 1551](https://plus4world.powweb.com/software/Battle_Chess_1551).
+
+Patch TCBM2SD: Maciej „YTM/Elysium” Witkowiak.
+
 ## Budowanie
 
 Wymaga Pythona 3, ACME i `c1541` z VICE. Użyj obu obrazów 1551 z wersji Ceekaya. Skrypt sprawdza ich sumy SHA-256 i zachowuje wejściowe D64.
