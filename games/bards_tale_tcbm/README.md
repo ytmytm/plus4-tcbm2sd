@@ -151,6 +151,25 @@ python3 replay.py /path/to/Pi1551-project 1 --route routes/campaign1.json
 python3 replay.py /path/to/Pi1551-project 2 --route routes/campaign2.json
 ```
 
+A full route for I is available as `routes/full1.json`. It collects the Eye,
+Crystal Sword, three silver shapes and Onyx Key, solves both tower riddles,
+defeats Mangar, checks Kylearan’s native quest-complete message and receives
+the reward. Every section has been played on the final D80 from a fresh
+boot; debugging required chapter resumes. An uninterrupted cold replay is
+still being checked. The Plus/4 ending leaves the party in Mangar’s Tower
+at N19 E10 after Kylear vanishes.
+
+The full-route fixture refreshes hit points, spell points and player conditions
+before combat rounds. Quest NPCs and Doppelgangers are excluded, and inventory,
+map changes and quest awards come from the game. The runner handles hostile
+Doppelgangers through native party attacks and ends possession encounters after
+curing player conditions. II’s level-7 Sorcerer fixture can cast the native
+Dreamspell, which is available in the original 8-bit game when its code is known.
+
+```sh
+python3 replay.py /path/to/Pi1551-project 1 --route routes/full1.json
+```
+
 To play an onward segment and record it to a new route file:
 
 ```sh

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay or record Plus/4 gameplay keys at the native keyboard poll."""
 import argparse
+from collections import deque
 import json
 from pathlib import Path
 import tempfile
@@ -83,7 +84,7 @@ class Replay:
             "overlay": ram[0xe0],
             "battle_flag": ram[0x27],
         }
-        if self.game == 2 and state["area"] == 1:
+        if state["area"] == 1:
             state["dungeon_level"] = ram[0x1e] + 1
         return state
 
@@ -96,14 +97,18 @@ class Replay:
 
     def prepare_party(self):
         # Set up level-64 test characters on the disposable run. Keep their
-        # inventory, condition and all quest state as loaded by the game.
+        # inventory and quest state. Leave quest NPCs, including the poisoned
+        # Old Warrior in II, untouched.
         first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
         ram = self.session.memory(first, count * 0x80)
-        if any(not ram[offset] for offset in range(0, len(ram), 0x80)):
-            raise RuntimeError("The campaign replay requires the complete starting party")
+        if not any(ram[offset] for offset in range(0, len(ram), 0x80)):
+            raise RuntimeError("The campaign replay requires a loaded party")
+        self.assisted = True
         self.session.command("bank ram")
         try:
             for offset in range(0, len(ram), 0x80):
+                if not ram[offset] or ram[offset + 0x38] >= 11 or ram[offset + 0x4d]:
+                    continue
                 address = first + offset
                 # The five attributes are packed into four bytes. Set each
                 # to 18 and preserve the bits outside the attribute fields.
@@ -111,13 +116,20 @@ class Replay:
                                     0x94, 0x80 | (ram[offset + 0x13] & 0x3f)))
                 self.session.command(f"> {address + 0x10:04x} {attributes.hex(' ')}")
                 self.session.command(f"> {address + 0x20:04x} 00 40 00 40")
+                if self.game == 2 and offset == 0:
+                    # Enough for the native 50,000-gold Masterkey purchase.
+                    self.session.command(f"> {address + 0x24:04x} 00 00 00 00 00 00 01 00 00 00 00 00")
                 self.session.command(f"> {address + 0x30:04x} 03 e7 03 e7")
+                self.session.command(f"> {address + 0x3e:04x} 00")
+                self.session.command(f"> {address + 0x4e:04x} 00")
                 self.session.command(f"> {address + 0x3f:04x} 14")
                 if ram[offset + 0x38] == 8:
                     self.session.command(f"> {address + 0x48:04x} ff")
-                if ram[offset + 0x38] in (3, 4):
+                if ram[offset + 0x38] in (1, 2, 3, 4, 10):
                     self.session.command(f"> {address + 0x34:04x} 03 e7 03 e7")
                     self.session.command(f"> {address + 0x40:04x} 07 07 07 07")
+                    if self.game == 2 and ram[offset + 0x38] == 10:
+                        self.session.command(f"> {address + 0x44:04x} 07")
         finally:
             self.session.command("bank default")
 
@@ -130,14 +142,29 @@ class Replay:
             elif "PRESS A KEY" in prompt or "PRESS ANY KEY" in prompt:
                 self.send(" ")
                 self.settle(128)
+            if not self.state()["battle_flag"]:
+                return
+        first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
+        party = self.session.memory(first, count * 0x80)
+        casters = []
+        for offset in range(0, len(party), 0x80):
+            record = party[offset:offset + 0x80]
+            if record[0] and record[0x40] >= 7:
+                name = "".join(chr(byte & 0x7f) for byte in record[:16]
+                               if byte not in (0, 0xff))
+                casters.append(normalized_text(name))
         unknown = 0
         for _ in range(240):
             if not self.state()["battle_flag"]:
                 return
             panel = self.panel_text()
             prompt = normalized_text(panel)
+            can_cast = any(name + " HAS THESE OPTIONS" in prompt for name in casters)
+            party = self.session.memory(first, count * 0x80)
+            hostile = next((i for i in range(count)
+                            if party[i * 0x80] and party[i * 0x80 + 0x4e]), None)
             if "SPEII TO CAST" in prompt:
-                key = "dest=" if self.game == 1 else "mibl="
+                key = "zzgo=" if self.game == 2 else "mibl="
             elif self.game == 2 and not flee and "(A)DVANCE" in prompt:
                 key = "a"
             elif "CHOOSE TO (F)IGHT" in prompt:
@@ -145,12 +172,17 @@ class Replay:
             elif "(I)EAVE CHEST" in prompt:
                 key = "l"
             elif "SEIECT AN OPTION" in prompt:
-                if not flee and "AST A SPEII" in prompt:
+                if hostile is not None and "TTACK FOES" not in prompt and "(P)ARTY ATTACK" in prompt:
+                    # A revealed Doppelganger fights from inside the party.
+                    key = "p" + str(hostile + (self.game == 1))
+                elif not flee and can_cast and "AST A SPEII" in prompt:
                     key = "c"
                 else:
                     key = "a" if not flee and "TTACK FOES" in prompt else "d"
             elif "USE THESE ATTACK COMMANDS?" in prompt or "USE THESE COMMANDS?" in prompt:
                 key = "y"
+            elif "DO YOU WISH TO CONTINUE?" in prompt:
+                key = "n"
             elif "WHICH GROUP" in prompt or "ATTACK GROUP" in prompt or "CAST AT MEMBER" in prompt:
                 key = "a"
             elif "PRESS A KEY" in prompt or "PRESS ANY KEY" in prompt:
@@ -162,10 +194,12 @@ class Replay:
                 self.settle(128)
                 continue
             unknown = 0
+            if key == "y" and getattr(self, "assisted", False):
+                self.prepare_party()
             self.send(key)
             if key == "r":
-                # Scripted encounters can refuse escape. Fight if the
-                # attempt leaves us in combat instead of defending forever.
+                # If Run fails, finish the encounter instead of repeatedly
+                # defending through rounds against an unavoidable guard.
                 flee = False
             self.settle(128)
         raise RuntimeError(f"Combat did not finish:\n{self.panel_text()}")
@@ -175,24 +209,98 @@ class Replay:
         for direction in directions:
             facing = "NESW".index(direction)
             origin = (state["north"], state["east"])
-            for attempt in range(12):
+            for attempt in range(64):
                 turn = (facing - state["facing"]) % 4
                 self.send(("=", "l", "l", "j")[turn])
                 self.fight(flee=attempt < 2)
                 state = self.state()
                 if (state["north"], state["east"]) != origin:
                     break
-                if turn == 0:
+                if "(A)TTACK IT" in normalized_text(self.panel_text()):
+                    self.send("a")
+                    self.settle(128)
+                    self.fight()
+                    self.settle(96)
+                    state = self.state()
+                elif turn == 0:
                     self.settle(96)
                     state = self.state()
             else:
                 raise RuntimeError(f"Cannot move {direction} from {origin}:\n{self.panel_text()}")
 
+    def navigate(self, target, portals=(), avoid=()):
+        target = tuple(target)
+        portals = {tuple(p[:2]): tuple(p[2:]) for p in portals}
+        avoid = set(map(tuple, avoid))
+        directions = ((1, 0), (0, 1), (-1, 0), (0, -1))
+        for _ in range(600):
+            state = self.state()
+            start = state["north"], state["east"]
+            if start == target:
+                return
+            if state["area"] != 1:
+                raise RuntimeError(f"Dungeon navigation left its map: {state}")
+            # Read again after each step: puzzle scripts can change walls.
+            board = self.session.memory(0x0400 if self.game == 1 else 0xc400, 484)
+            queue = deque([(start, "")])
+            visited = {start}
+            while queue:
+                point, route = queue.popleft()
+                if point == target:
+                    break
+                for facing, ((dn, de), shift) in enumerate(zip(directions, (0, 4, 2, 6))):
+                    neighbor = (point[0] + dn) % 22, (point[1] + de) % 22
+                    wall = board[point[0] * 22 + point[1]] >> shift & 3
+                    destination = neighbor if neighbor == target else portals.get(neighbor, neighbor)
+                    if wall == 1 or neighbor in avoid or destination in visited:
+                        continue
+                    visited.add(destination)
+                    queue.append((destination, route + "NESW"[facing]))
+            else:
+                raise RuntimeError(f"No dungeon path from {start} to {target}")
+            self.walk(route[0])
+        raise RuntimeError(f"Dungeon navigation did not reach {target}: {self.state()}")
+
+    def cast(self, keys):
+        first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
+        party = self.session.memory(first, count * 0x80)
+        for index in range(count):
+            record = party[index * 0x80:(index + 1) * 0x80]
+            if record[0] and record[0x38] in (1, 2, 3, 4, 10) and not record[0x4d]:
+                self.send("c" + str(index + (self.game == 1)) + keys)
+                return
+        raise RuntimeError("No party spellcaster is available")
+
+    def equip(self, item):
+        first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
+        party = self.session.memory(first, count * 0x80)
+        for character in range(count):
+            record = party[character * 0x80:(character + 1) * 0x80]
+            if not record[0]:
+                continue
+            for slot in range(8):
+                if record[0x51 + slot * 2] != item:
+                    continue
+                for keys in (str(character + (self.game == 1)), " ", f"e{slot + 1}", " "):
+                    self.send(keys)
+                    self.settle(512)
+                status = self.session.memory(first + character * 0x80 + 0x50 + slot * 2, 1)[0]
+                if status != 1:
+                    raise AssertionError(f"Item ${item:02x} was not equipped")
+                return
+        raise RuntimeError(f"Cannot equip missing item ${item:02x}")
+
     def run(self, chapters, output):
         for index, chapter in enumerate(chapters, 1):
             keys = chapter.get("keys", "")
             stop_overlay = chapter.get("stop_overlay")
-            if "directions" in chapter:
+            if "equip_item" in chapter:
+                self.equip(chapter["equip_item"])
+            elif "cast" in chapter:
+                self.cast(chapter["cast"])
+            elif "navigate" in chapter:
+                self.navigate(**chapter["navigate"])
+            elif "directions" in chapter:
                 self.walk(chapter["directions"])
             elif chapter.get("flee") or stop_overlay is not None:
                 for key in keys:
@@ -218,6 +326,13 @@ class Replay:
                     raise AssertionError((chapter["name"], chapter["text"], panel))
             if chapter.get("prepare_party"):
                 self.prepare_party()
+            if "items" in chapter:
+                first, count = (0xcb80, 6) if self.game == 1 else (0xb800, 7)
+                party = self.session.memory(first, count * 0x80)
+                inventory = {party[offset + item] for offset in range(0, len(party), 0x80)
+                             for item in range(0x51, 0x60, 2) if party[offset]}
+                if not set(chapter["items"]).issubset(inventory):
+                    raise AssertionError((chapter["name"], chapter["items"], inventory))
             print(f"{chapter['name']} {actual}", flush=True)
 
     def screenshot(self, path):

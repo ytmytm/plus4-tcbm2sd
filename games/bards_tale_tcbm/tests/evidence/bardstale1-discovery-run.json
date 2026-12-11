@@ -1,0 +1,143 @@
+{
+  "game": 1,
+  "native_victory": true,
+  "ending_pages": [
+    {
+      "page": 0,
+      "state": {
+        "north": 20,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "KyIearan, the     \ngood Archmage,    \nappears before    \nyou in a fIash of \nIight. \"WeII      \ndone!\" he cries,  \nbeaming. \"Your    \nquest in Skara    \nBrae is now       \nfinished!\"        \n                  \n(Press a key)     \n??????????????????"
+    },
+    {
+      "page": 1,
+      "state": {
+        "north": 20,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "Brae is now       \nfinished!\"        \n                  \n(Press a key)     \n                  \n\"The eviI one is  \nnow defeated, and \nhis speII of      \nwinter wiII soon  \nend.\"             \n                  \n(Press a key)     \n??????????????????"
+    },
+    {
+      "page": 2,
+      "state": {
+        "north": 20,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "(Press a key)     \n                  \n\"You wiII aII, as \na symboI of my    \ngratitude,        \nreceive a goId    \nand experience    \nbonus of 300,000  \nunits. Fare weII  \nand Iive Iong!\"   \n                  \n(Press a key)     \n??????????????????"
+    },
+    {
+      "page": 3,
+      "state": {
+        "north": 19,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "\"You wiII aII, as \na symboI of my    \ngratitude,        \nreceive a goId    \nand experience    \nbonus of 300,000  \nunits. Fare weII  \nand Iive Iong!\"   \n                  \n(Press a key)     \n                  \nKyIear vanishes.  \n??????????????????"
+    },
+    {
+      "page": 4,
+      "state": {
+        "north": 19,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "\"You wiII aII, as \na symboI of my    \ngratitude,        \nreceive a goId    \nand experience    \nbonus of 300,000  \nunits. Fare weII  \nand Iive Iong!\"   \n                  \n(Press a key)     \n                  \nKyIear vanishes.  \n??????????????????"
+    },
+    {
+      "page": 5,
+      "state": {
+        "north": 19,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "\"You wiII aII, as \na symboI of my    \ngratitude,        \nreceive a goId    \nand experience    \nbonus of 300,000  \nunits. Fare weII  \nand Iive Iong!\"   \n                  \n(Press a key)     \n                  \nKyIear vanishes.  \n??????????????????"
+    },
+    {
+      "page": 6,
+      "state": {
+        "north": 19,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "\"You wiII aII, as \na symboI of my    \ngratitude,        \nreceive a goId    \nand experience    \nbonus of 300,000  \nunits. Fare weII  \nand Iive Iong!\"   \n                  \n(Press a key)     \n                  \nKyIear vanishes.  \n??????????????????"
+    },
+    {
+      "page": 7,
+      "state": {
+        "north": 19,
+        "east": 10,
+        "facing": 0,
+        "area": 1,
+        "overlay": 58,
+        "battle_flag": 0
+      },
+      "text": "\"You wiII aII, as \na symboI of my    \ngratitude,        \nreceive a goId    \nand experience    \nbonus of 300,000  \nunits. Fare weII  \nand Iive Iong!\"   \n                  \n(Press a key)     \n                  \nKyIear vanishes.  \n??????????????????"
+    }
+  ],
+  "party": [
+    {
+      "name": "KING OF ELVES",
+      "experience": 10304181,
+      "gold": 301735
+    },
+    {
+      "name": "CHAOS FRIAR",
+      "experience": 308298,
+      "gold": 301735
+    },
+    {
+      "name": "HOOD BLOOD",
+      "experience": 3908232,
+      "gold": 301735
+    },
+    {
+      "name": "TALESMAN",
+      "experience": 308298,
+      "gold": 301735
+    },
+    {
+      "name": "WORLDNESS MAGE",
+      "experience": 308298,
+      "gold": 301735
+    },
+    {
+      "name": "DUNGEON MASTER",
+      "experience": 308298,
+      "gold": 302318
+    }
+  ],
+  "final_state": {
+    "north": 19,
+    "east": 10,
+    "facing": 0,
+    "area": 1,
+    "overlay": 58,
+    "battle_flag": 0
+  },
+  "note": "This Plus/4 ending leaves the party at N19 E10 in Mangars Tower after Kylear vanishes."
+}
