@@ -12,7 +12,13 @@ ROOT = Path(__file__).resolve().parent
 D64 = [21] * 17 + [19] * 7 + [18] * 6 + [17] * 5
 D80 = [29] * 39 + [27] * 14 + [25] * 11 + [23] * 13
 SIDE_OFFSETS = (0, 39, 77, 112)
-DIR_CREDIT = (b"PATCHED FOR", b"TCBM2SD BY", b"YTM/ELYSIUM 2026")
+DIR_CREDIT = (
+    b"----------------",
+    b"PATCHED FOR",
+    b"TCBM2SD BY",
+    b"YTM/ELYSIUM 2026",
+    b"----------------",
+)
 
 
 def offset(geometry, track, sector):

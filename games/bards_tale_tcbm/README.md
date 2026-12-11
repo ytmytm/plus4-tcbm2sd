@@ -12,7 +12,8 @@ For The Destiny Knight, enter `LOAD"BARDS TALE II",8,1` instead. Space
 leaves the introductory sequence. Press S at Utilities to start the game.
 Use the guild's usual character and party commands to save to the mounted image.
 Both directories show the credit `PATCHED FOR TCBM2SD BY YTM/ELYSIUM 2026`
-across three zero-block DEL entries following the game file.
+between two rows of hyphens. The five zero-block DEL entries follow the
+game file.
 
 ## Build
 
