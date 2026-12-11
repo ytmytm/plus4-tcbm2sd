@@ -82,6 +82,14 @@ def run_test(session, image, game, work):
             call(bytes([0xa9, logical_id, 0x20, 0x9f, 0x63]))
             physical = offset(D80 * 2, physical_track, 20)
             assert session.memory(0xb500, 256) == original[physical:physical + 256]
+            # The native battle request skips disk ID selection. Track 3,
+            # sector 0 holds the combat code on the currently selected side.
+            put(0x9000, bytes(252))
+            call(bytes.fromhex("a9 00 85 e0 20 9e 62"))
+            battle = offset(D80 * 2, physical_track + 2, 0)
+            assert session.memory(0x9000, 252) == bytes(
+                value ^ 0xea for value in original[battle + 4:battle + 256]
+            ), f"Combat overlay did not use the selected side for disk ID ${logical_id:02x}"
             if logical_id in (0x81, 0x82):
                 # Both dungeon disks have an overlay at 9/0 with different data.
                 call(bytes.fromhex("a9 e0 a2 00 a0 09 20 00 fb"))

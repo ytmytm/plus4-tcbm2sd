@@ -58,9 +58,9 @@ thread](https://plus4world.powweb.com/forum/24753).
 
 II keeps the `$0200` to `$FB00` loader ABI throughout. The original
 disk-ID check selects the embedded character or dungeon side before
-reading the ID sector. The original overlay table also identifies
-requests for the boot side. Some dungeon overlays finish with a track
-byte of `$28` or higher. The linked-sector reader preserves that
+reading the ID sector. Requests that skip the disk-ID check, including the
+combat overlay, use the selected side. Some dungeon overlays finish with
+a track byte of `$28` or higher. The linked-sector reader preserves that
 end-of-stream convention.
 
 One distributed Plus/4 copy of disk 3 has an unrelated block where

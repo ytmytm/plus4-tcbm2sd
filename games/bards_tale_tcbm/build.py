@@ -109,7 +109,6 @@ def patch_game(disks, game, work):
     if game == 2:
         loader = labels(work / "loader.labels")
         patch_stream(disks[0], 21, 0, [
-            (0x62a0, bytes.fromhex("bd 1a 64"), jsr(loader["select_overlay"])),
             (0x639f, bytes.fromhex("8d b5 63"), jsr(loader["select_id"])),
         ])
         # The distributed Plus/4 disk 3 has an unrelated block at 23/0.

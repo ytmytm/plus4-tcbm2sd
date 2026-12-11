@@ -176,11 +176,5 @@ exact_id:
     inx
     stx side
     rts
-
-select_overlay:
-    lda $641a,x
-    bne +
-    sta side
-+   rts
 }
 !if * > $fd00 { !error "Loader exceeds \$FB00-\$FCFF" }
