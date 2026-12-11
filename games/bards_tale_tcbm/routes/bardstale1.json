@@ -86,5 +86,48 @@
       "battle_flag": 0
     },
     "text": "There are stairs here"
+  },
+  {
+    "name": "Read the wine cellar inscription",
+    "keys": "n=l=",
+    "wait_polls": 512,
+    "state": {
+      "north": 1,
+      "east": 1,
+      "facing": 1,
+      "area": 1,
+      "overlay": 0,
+      "battle_flag": 0
+    },
+    "text": "This is the wine cellar of the Scarlet Bard"
+  },
+  {
+    "name": "Reach the stairs from the Cellars to the Sewers",
+    "keys": "j===========l===j=====l==l=j=j==",
+    "flee": true,
+    "wait_polls": 512,
+    "state": {
+      "north": 18,
+      "east": 7,
+      "facing": 0,
+      "area": 1,
+      "overlay": 0,
+      "battle_flag": 0
+    },
+    "text": "There are stairs here, going down"
+  },
+  {
+    "name": "Descend to the Sewers",
+    "keys": "y",
+    "wait_polls": 512,
+    "state": {
+      "north": 18,
+      "east": 7,
+      "facing": 0,
+      "area": 1,
+      "overlay": 1,
+      "battle_flag": 0
+    },
+    "text": "There are stairs here, going up"
   }
 ]

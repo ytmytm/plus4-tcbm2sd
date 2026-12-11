@@ -94,7 +94,7 @@ class Replay:
         left = 21 if self.game == 1 else 16
         return "\n".join(line[left:39] for line in self.screen_text()[3:15])
 
-    def fight(self):
+    def fight(self, flee=False):
         unknown = 0
         for _ in range(120):
             if not self.state()["battle_flag"]:
@@ -102,9 +102,9 @@ class Replay:
             panel = self.panel_text()
             prompt = normalized_text(panel)
             if "CHOOSE TO (F)IGHT" in prompt:
-                key = "f"
+                key = "r" if flee else "f"
             elif "SEIECT AN OPTION" in prompt:
-                key = "a" if "TTACK FOES" in prompt else "d"
+                key = "a" if not flee and "TTACK FOES" in prompt else "d"
             elif "USE THESE ATTACK COMMANDS?" in prompt:
                 key = "y"
             elif "WHICH GROUP" in prompt:
@@ -124,7 +124,13 @@ class Replay:
 
     def run(self, chapters, output):
         for index, chapter in enumerate(chapters, 1):
-            self.send(chapter.get("keys", ""))
+            keys = chapter.get("keys", "")
+            if chapter.get("flee"):
+                for key in keys:
+                    self.send(key)
+                    self.fight(flee=True)
+            else:
+                self.send(keys)
             self.settle(chapter.get("wait_polls", 0))
             if chapter.get("fight"):
                 self.fight()
