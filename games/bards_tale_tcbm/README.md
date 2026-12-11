@@ -74,8 +74,9 @@ restores the original link and payload, and the VICE regression checks all
 52 bytes through the loader. [C64 reference disk set](https://bardstale.brotherhood.de/talefiles/2/files/index.html)
 
 The archived Plus/4 G64 also has repeated sector headers and missing
-sector numbers on track 23. Its archive identifies it as an attempt to
-recover the protected disks. [Plus/4 archive](https://www.zimmers.net/anonftp/pub/cbm/plus4/Games/misc/b/Bards_Tale_II_d64.zip)
+sector numbers on track 23. Two physical blocks have sector ID 13 and
+the exact payload repeated across the damaged D64. The archive identifies
+this G64 as an attempt to recover the protected disks. [Plus/4 archive](https://www.zimmers.net/anonftp/pub/cbm/plus4/Games/misc/b/Bards_Tale_II_d64.zip)
 
 For the other damaged Dark Domain events, pass the C64 **Dungeon Disk
 side 1** D64 using `--c64-dungeon-side1`. The builder verifies the reference
@@ -111,9 +112,9 @@ The checkpoints verify coordinates and can also check facing, area,
 dungeon level, loaded overlays and text decoded from the game’s bitmap. Both routes use the parties already on the images. The
 Bard’s Tale I plays the Samurai battle through the original combat menu,
 orders wine at the Scarlet Bard, and crosses the Cellars to the Sewers.
-The replay uses the game’s Run command for incidental encounters on the
-way through town and the Cellars. The Bard’s Tale II answers both Magic Mouths on Dark Domain
-level 3 and descends to level 4. Both routes are partial campaigns.
+The Bard’s Tale II prepares a level-64 party, answers both Magic Mouths on
+Dark Domain level 3 and descends to level 4. Both replays use the game's
+Run command for incidental encounters. Both routes are partial campaigns.
 
 Two additional replays cover the routes to Catacombs level 3 in I and
 The Tombs level 2 in II. They start with the on-disk parties and prepare

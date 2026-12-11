@@ -130,7 +130,7 @@ class Replay:
                 key = "r" if flee else "f"
             elif "SEIECT AN OPTION" in prompt:
                 key = "a" if not flee and "TTACK FOES" in prompt else "d"
-            elif "USE THESE ATTACK COMMANDS?" in prompt:
+            elif "USE THESE ATTACK COMMANDS?" in prompt or "USE THESE COMMANDS?" in prompt:
                 key = "y"
             elif "WHICH GROUP" in prompt:
                 key = "a"
@@ -147,11 +147,31 @@ class Replay:
             self.settle(128)
         raise RuntimeError(f"Combat did not finish:\n{self.panel_text()}")
 
+    def walk(self, directions):
+        state = self.state()
+        for direction in directions:
+            facing = "NESW".index(direction)
+            origin = (state["north"], state["east"])
+            for _ in range(12):
+                turn = (facing - state["facing"]) % 4
+                self.send(("=", "l", "l", "j")[turn])
+                self.fight(flee=True)
+                state = self.state()
+                if (state["north"], state["east"]) != origin:
+                    break
+                if turn == 0:
+                    self.settle(96)
+                    state = self.state()
+            else:
+                raise RuntimeError(f"Cannot move {direction} from {origin}:\n{self.panel_text()}")
+
     def run(self, chapters, output):
         for index, chapter in enumerate(chapters, 1):
             keys = chapter.get("keys", "")
             stop_overlay = chapter.get("stop_overlay")
-            if chapter.get("flee") or stop_overlay is not None:
+            if "directions" in chapter:
+                self.walk(chapter["directions"])
+            elif chapter.get("flee") or stop_overlay is not None:
                 for key in keys:
                     self.send(key)
                     if chapter.get("flee"):
