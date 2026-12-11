@@ -100,7 +100,7 @@ quit
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("vice", type=lambda path: Path(path).resolve())
-    parser.add_argument("--image", type=Path, default=ROOT / "battle-chess.d80")
+    parser.add_argument("--image", type=Path, default=ROOT.parent / "battle_chess.d80")
     parser.add_argument("--vice-data", type=Path, default=Path("/usr/local/share/vice"))
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as directory:

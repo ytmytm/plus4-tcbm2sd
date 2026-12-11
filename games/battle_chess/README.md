@@ -1,6 +1,6 @@
 # Battle Chess 1551 · TCBM2SD
 
-[Battle Chess na jednym D80](battle-chess.d80?raw=true) zawiera obie strony wersji 1551 Ceekaya. Zamontuj obraz na urządzeniu 8 i uruchom:
+[Battle Chess na jednym D80](../battle_chess.d80?raw=true) zawiera obie strony wersji 1551 Ceekaya. Zamontuj obraz na urządzeniu 8 i uruchom:
 
 ```basic
 LOAD"BATTLE CHESS",8
@@ -14,7 +14,7 @@ Spacja przewija dwa ekrany wprowadzenia. Gra automatycznie wybiera strony A i B 
 Wymaga Pythona 3, ACME i `c1541` z VICE. Użyj obu obrazów 1551 z wersji Ceekaya. Skrypt sprawdza ich sumy SHA-256 i zachowuje wejściowe D64.
 
 ```sh
-python3 build.py /ścieżka/battle_chess_1551_a.d64 /ścieżka/battle_chess_1551_b.d64 battle-chess.d80
+python3 build.py /ścieżka/battle_chess_1551_a.d64 /ścieżka/battle_chess_1551_b.d64 ../battle_chess.d80
 ```
 
 ## Dostęp do dysku
