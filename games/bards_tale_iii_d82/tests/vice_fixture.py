@@ -1,6 +1,7 @@
 """Boot the Plus/4 through the Pi1551 TCBM2SD test backend."""
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -21,7 +22,7 @@ def hit(session, entry, *checkpoints):
     return reached
 
 
-def boot(session, work, boot_end):
+def boot(session, work, boot_end, codewheel="Y"):
     # With sound emulation disabled VICE reads $FF from TED's volume register,
     # so the original intro fade cannot see that the volume has reached zero.
     session.command('resset "SoundDeviceName" "dummy"')
@@ -34,7 +35,19 @@ def boot(session, work, boot_end):
     assert session.memory(0x6f0, 1) == b"\xa5", "KERNAL LOAD failed"
     boot = (SRC / "bardstale3-d82-exo.prg").read_bytes()
     assert session.memory(0x1001, len(boot) - 2) == boot[2:]
-    hit(session, 0x100d, 0x4059)
+    trainer = read_trainer_symbols()
+    hit(session, 0x100d, trainer["CodewheelKey"])
+    session.command("step 10000")
+    session.command(f'screenshot "{work / "codewheel-choice.png"}" 2')
+    key_path = work / "key.txt"
+    key_path.write_text("1 7 4\n")  # Space must leave the trainer waiting.
+    session.command("step 10000")
+    hit(session, None, trainer["CodewheelKey"])
+    row, column = (3, 1) if codewheel == "Y" else (4, 7)
+    key_path.write_text(f"2 {row} {column}\n")
+    hit(session, None, 0x4059)
+    key_path.unlink(missing_ok=True)
+    assert session.memory(trainer["CodewheelEnabled"], 1) == bytes([codewheel == "Y"])
     print("PASS: KERNAL LOAD from D82 and original title screen", flush=True)
 
     key_path = work / "key.txt"
@@ -64,6 +77,12 @@ def boot(session, work, boot_end):
     assert hit(session, None, 0x67f8, 0x67fb) == 0x67f8
     assert session.memory(0x6ad8, 1) == b"\x01"
     return key_until
+
+
+def read_trainer_symbols():
+    return {name: int(address, 16) for name, address in re.findall(
+        r"\.label (\w+)=\$([0-9a-f]+)",
+        (SRC / "bardstale3-tcbmfast.sym").read_text())}
 
 
 def boot_and_restore(session, work, boot_end):

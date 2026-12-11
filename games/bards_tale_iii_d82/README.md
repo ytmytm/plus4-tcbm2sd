@@ -8,6 +8,12 @@ LOAD"BARDS TALE III",8,1
 RUN
 ```
 
+At startup, the D82 asks `DO YOU WANT TO USE CODEWHEEL (Y/N)?` in white
+on a black screen. Press Y to keep the original codewheel challenges or N
+to skip them. Other keys leave the question on screen. The choice applies
+until the next restart. With N, the trainer supplies the correct answer
+automatically using the game's own codewheel calculation.
+
 The image contains the Boot, Character, Dungeon A and Dungeon B disks. The game
 selects the requested disk automatically. Character and game writes go to the
 mounted image through TCBM2SD. Use the original D64 set for the title screen's
@@ -69,7 +75,9 @@ running the original game menus, movement and map scripts.
 
 ## Full D82 campaign verification
 
-The full test started with a new party in the Refugee Camp and continued
+The full test used the pre-trainer image from commit `e641c35`, with SHA-256
+`536425cd8e79a3001ea2e7f4577060999a755ed3b817f4fd11782f42934c9976`.
+It started with a new party in the Refugee Camp and continued
 through every main quest, all six statue releases in Malefia, the final
 battles and Tarjan's epilogue. It used the released D82 in the patched
 TCBM2SD VICE build, with automatic disk selection throughout.
@@ -91,7 +99,7 @@ From the games directory, check the extracted recording against the D82:
 
 ```sh
 python3 bards_tale_iii_d82/tests/verify_campaign_recording.py \
-    /path/to/campaign-recording bards_tale_iii.d82 --finished
+    /path/to/campaign-recording /path/to/e641c35-bards_tale_iii.d82 --finished
 ```
 
 The audit verifies the event order and the mounted image. Withdrawing five

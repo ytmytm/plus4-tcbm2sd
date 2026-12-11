@@ -23,6 +23,7 @@ bards_tale_iii.d82: bardstale3-d82-exo.prg build_d82.py $(CSORY)/add_credit.py $
 
 test: all
 	python3 ../tests/test_vice.py
+	python3 ../tests/test_trainer.py
 	python3 ../tests/test_playthrough.py
 
 campaign: all

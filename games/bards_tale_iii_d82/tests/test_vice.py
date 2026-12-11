@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Verify the D82 through the same Pi1551 TCBM2SD backend as Dragon Wars."""
 
-from vice_fixture import boot_and_restore, hit, run_test
+import re
+
+from vice_fixture import boot_and_restore, hit, read_trainer_symbols, run_test
 from build_d82 import TRACK_OFFSETS, d64_sectors, offset, source_disk
 
 
 def verify(session, work, disk, boot_end):
     """Verify native disk selection and TCBM2SD reads and writes."""
     boot_and_restore(session, work, boot_end)
+    trainer = read_trainer_symbols()
+    enabled = session.memory(trainer["CodewheelEnabled"], 1)[0]
 
     def poke(address, values):
         session.command(f"> ${address:04x} " + bytes(values).hex(" "))
@@ -27,6 +31,10 @@ def verify(session, work, disk, boot_end):
             session.command(f'load "{path}" 0')
         # SEI and enable RAM before calling the native T/S entry under BASIC ROM.
         call((0x78, 0x8d, 0x3f, 0xff, 0x20, 0x9c, 0xc9))
+        if (track, index) == (9, 14):
+            registers = session.command("r")
+            row = re.search(r"^\.;[0-9a-f]{4}\s+.*", registers, re.M | re.I)[0]
+            assert int(row.split()[3], 16) == 0, "Sector read must preserve Y"
         assert session.memory(0xc99a, 2) == bytes([track, index])
         return session.memory(0x5800, 256)
 
@@ -34,9 +42,14 @@ def verify(session, work, disk, boot_end):
         # Use the native disk request, including the ID check and file table load.
         call((0x78, 0xa9, side ^ 255, 0x20, 0xb9, 0x67), 0x67fb)
         original = source_disk(side).read_bytes()
-        for track, index in ((1, 0), (1, 11), (3, 5), (18, 2), (35, 16)):
+        for track, index in ((1, 0), (1, 11), (3, 5), (9, 14), (18, 2), (35, 16)):
             start = (sum(d64_sectors(t) for t in range(1, track)) + index) * 256
-            assert sector(track, index) == original[start:start + 256], (side, track, index)
+            expected = bytearray(original[start:start + 256])
+            if not enabled and (side, track, index) == (1, 9, 14):
+                assert expected[0x51:0x54] == bytes.fromhex("203e06")
+                assert expected[0xe3:0xe6] == bytes.fromhex("201a73")
+                expected[0xe4:0xe6] = trainer["AnswerCodewheel"].to_bytes(2, "little")
+            assert sector(track, index) == expected, (side, track, index)
     print("PASS: native disk selection and exact U0 reads on all four disks", flush=True)
 
     call((0x78, 0xa9, 1 ^ 255, 0x20, 0xb9, 0x67), 0x67fb)

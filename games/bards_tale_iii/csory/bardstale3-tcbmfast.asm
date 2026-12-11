@@ -4,7 +4,7 @@
 .var d82 = cmdLineVars.get("d82") == "1"
 .var outputPrg = "bardstale3-tcbmfast.prg"
 .if (d82) { .eval outputPrg = "bardstale3-d82.prg" }
-.segmentdef Combined  [outPrg=outputPrg, segments="Base,Startup,TCBMLoader,PatchProdos,PatchD82", allowOverlap]
+.segmentdef Combined  [outPrg=outputPrg, segments="Base,Startup,TCBMLoader,PatchProdos,PatchD82,Trainer", allowOverlap]
 
 .segment Base [start = $17a7, max=$ffff]
 // load loader proper (boot1.s)
@@ -13,6 +13,7 @@
 .segment Startup [start = $1700, max=$17a6]
 // this was done in the autostart loader (boot0.s)
 .pc = $1700
+.if (d82) { jsr AskCodewheel }
         ldy     #$FF
         sty     $FD16	// ?
         iny
@@ -109,6 +110,7 @@ L02E6:  ldy     #$00
 	cmp #2
 	beq !+
 	jsr ReadBlock
+.if (d82) { jsr PatchCodewheel }
 	lda #0
 	clc
 	rts
@@ -357,7 +359,120 @@ SelectDisk:
 	rts
 }
 
-InstallD82:
+// Character disk track 9 sector 14 contains the codewheel input call at +$e3.
+// Patch the read buffer so the choice applies to every load.
+CodewheelEnabled:
+.if (d82) { .byte 1 }
+PatchCodewheel:
+.if (d82) {
+	lda CodewheelEnabled
+	beq !+
+	rts
+!:	lda MountedSide
+	cmp #1
+	bne !+
+	lda Track
+	cmp #9
+	bne !+
+	lda Sector
+	cmp #14
+	bne !+
+	tya
+	pha
+	ldy #$e4
+	lda #<AnswerCodewheel
+	sta (r4),y
+	iny
+	lda #>AnswerCodewheel
+	sta (r4),y
+	pla
+	tay
+!:	rts
+}
+AnswerCodewheel:
+.if (d82) {
+	ldx $a9f1
+	ldy #0
+!:	lda $a9ea,x
+	sta $0200,y
+	inx
+	iny
+	cpx #7
+	bcc !-
+	clc
+	rts
+}
+}
+
+.segment Trainer [start=$2200,max=$23ff]
+AskCodewheel:
+.if (d82) {
+	sei
+	lda #$ff
+	sta $ff0c
+	sta $ff0d
+	lda #0
+	sta $ff15
+	sta $ff19
+	lda #$08
+	sta $ff07
+	sta $ff14
+	lda #$d0
+	sta $ff13
+	lda #$04
+	sta $ff12
+	ldx #0
+!:	lda #$71
+	sta $0800,x
+	sta $0900,x
+	sta $0a00,x
+	sta $0b00,x
+	lda #$20
+	sta $0c00,x
+	sta $0d00,x
+	sta $0e00,x
+	sta $0f00,x
+	inx
+	bne !-
+	lda #$1b
+	sta $ff06
+	ldx #0
+!:	lda CodewheelQuestion,x
+	beq CodewheelKey
+	and #$3f
+	sta $0de3,x
+	inx
+	bne !-
+CodewheelKey:
+	lda #$f7
+	sta $fd30
+	lda #$ff
+	sta $ff08
+	lda $ff08
+	and #2
+	beq CodewheelYes
+	lda #$ef
+	sta $fd30
+	lda #$ff
+	sta $ff08
+	lda $ff08
+	and #$80
+	bne CodewheelKey
+	lda #0
+	beq CodewheelChoice
+CodewheelYes:
+	lda #1
+CodewheelChoice:
+	sta $1c00 + CodewheelEnabled - $c800
+	lda #$ff
+	sta $fd30
+	rts
+CodewheelQuestion:
+	.text "DO YOU WANT TO USE CODEWHEEL (Y/N)?"
+	.byte 0
+}
+.pc=$17a7
+InstallD82Startup:
 .if (d82) {
 	lda #$20
 	sta $67c7
@@ -369,12 +484,11 @@ InstallD82:
 	sta $67ca
 	jmp $0663
 }
-}
 
 .segment PatchD82 [min=$1ae9,max=$1aeb]
 .pc=$1ae9
 .if (d82) {
-	jmp InstallD82
+	jmp InstallD82Startup
 }
 
 .segment PatchProdos[min=$1D9C,max=$1D9E]
