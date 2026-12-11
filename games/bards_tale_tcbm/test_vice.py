@@ -90,6 +90,11 @@ def run_test(session, image, game, work):
             assert session.memory(0x9000, 252) == bytes(
                 value ^ 0xea for value in original[battle + 4:battle + 256]
             ), f"Combat overlay did not use the selected side for disk ID ${logical_id:02x}"
+            intact = offset(D80 * 2, 42, 9)
+            assert session.memory(0x9964, 134) == bytes(
+                value ^ 0xea for value in original[intact + 0x7a:intact + 256]
+            ), f"Corrupt combat dispatcher for disk ID ${logical_id:02x}"
+            assert session.memory(0x99cd, 2) == b"\xc9\x03", "Defend dispatcher is corrupt"
             if logical_id in (0x81, 0x82):
                 # Both dungeon disks have an overlay at 9/0 with different data.
                 call(bytes.fromhex("a9 e0 a2 00 a0 09 20 00 fb"))

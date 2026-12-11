@@ -193,6 +193,22 @@ def recover_ii_dungeon_side(disk, reference):
         disk[pos:pos + 256] = recovered
 
 
+def recover_ii_combat(disks):
+    # Dungeon-B's shared combat code has a corrupt sector tail. The
+    # character disk and Dungeon-A contain identical, intact copies.
+    start = offset(D64, 3, 9)
+    copies = [disk[start:start + 256] for disk in disks[1:]]
+    good_hash = "20fdf7862e272a24eeba04c414f86df5f6cab6e6d8707d0356e3a91623f240cc"
+    bad_hash = "9f52783e09c6ef7f6d5dff95bf193fb67ac4f8162eab83313ea37e3a15b37d07"
+    if copies[0] != copies[1] or sha256(copies[0]).hexdigest() != good_hash:
+        raise ValueError("Unexpected Bard II combat recovery copies")
+    if copies[2] == copies[0]:
+        return
+    if sha256(copies[2]).hexdigest() != bad_hash:
+        raise ValueError("Unexpected Bard II Dungeon-B combat sector")
+    disks[3][start:start + 256] = copies[0]
+
+
 def build_image(disks, game, work, c64_dungeon_side1=None):
     geometry = D80 if game == 1 else D80 * 2
     kind = "d80" if game == 1 else "d82"
@@ -202,6 +218,7 @@ def build_image(disks, game, work, c64_dungeon_side1=None):
     patch_game(disks, game, work)
     if game == 2:
         recover_ii_dungeon_side(disks[2], c64_dungeon_side1)
+        recover_ii_combat(disks)
     target = work / f"bardstale{game}-tcbmfast.{kind}"
     subprocess.run(["c1541", "-format", name + ",bt", kind, str(target)], check=True)
     image = bytearray(target.read_bytes())

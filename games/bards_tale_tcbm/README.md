@@ -93,7 +93,11 @@ track and restores the exact sectors, including the Dark Lord and the
 continuation of the princess encounter. The source images are read only.
 
 [Bards_Tale_II-fixed-d64.zip](../Bards_Tale_II-fixed-d64.zip?raw=true) contains
-the four Plus/4 D64 images with those nine sectors recovered on disk 3.
+the four Plus/4 D64 images with nine sectors recovered on disk 3 and
+the combat sector repaired on disk 4. Sector 3/9 on disk 4 has 134 corrupt
+bytes in the shared combat dispatcher ($9964–$99E9). Its intact copies
+on disks 2 and 3 are identical. The builder restores that sector too;
+the original data crashes at $99CD when selecting Defend in Oscon’s Fortress.
 It includes the repair description, source hashes and output SHA-256 sums.
 Original-loader gameplay and full campaign completion still require verification.
 To reproduce the archive, run the following command from this directory.

@@ -7,7 +7,10 @@ Start from disk 1 and change disk sides when requested by the game.
 This package recovers nine sectors of disk 3, Dungeon Disk side 1,
 from the corresponding C64 disk. Each damaged sector contained the same
 unrelated block. The recovered sectors match the C64 reference exactly.
-The other three Plus/4 images are included byte for byte as supplied.
+Disk 4 also has 134 corrupt bytes at offsets $7A-$FF in sector 3/9.
+These overwrite the combat command dispatcher at $9964-$99E9 and crash
+when a character selects Defend. The identical sector on both disks 2
+and 3 supplies the repair. Disks 1 and 2 are included unchanged.
 
 The MANGAR riddle starts at 22/18 and continues at 23/0. C64 sector 23/0
 has a 52-byte final payload with link bytes $00 $34. The Plus/4 copy at
