@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-11",
+  "image": "myth.d80",
+  "image_sha256": "ae3b8db970c39a572289084c9dc2f1f0fd04de2903e24595e928325055624feb",
+  "format": "D80",
+  "protocol": "TCBMFAST",
+  "patched_emulator": "VICE Plus/4 with TCBM2SD browser backend",
+  "original_emulator": "YaPe, 1551 CPU compatibility mode",
+  "cold_boot": "passed",
+  "first_world": "Pandemon starts and displays the player and scene",
+  "next_world_entry": {
+    "entry": "$1600 (original next-level path)",
+    "file": "1.",
+    "payload_bytes": 24224,
+    "matches_original": true
+  },
+  "original_limitations": "V6.4/C is a preview; second world hangs after loading in the unpatched original (Plus/4 World documentation)",
+  "disk_structure": {
+    "files": 7,
+    "file_sectors": 440,
+    "directory_sectors": 2,
+    "bam_counts_valid": true,
+    "chains_allocated_and_disjoint": true,
+    "framed_centered_credit": true,
+    "original_level_and_auxiliary_files_unchanged": true
+  },
+  "vice_executable_sha256": "d23be147d95bdaa575b07d70be421d5e8efb1968be8bf089d03543d99e3f3425"
+}

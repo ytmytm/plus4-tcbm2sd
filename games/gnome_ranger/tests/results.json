@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-11",
+  "image": "gnome_ranger.d80",
+  "image_sha256": "a494d58c1013d8e2c7c1ac1ccd4edb46da267cf05971ede8d3db75cf3f790cac",
+  "format": "D80",
+  "protocol": "TCBMFAST",
+  "patched_emulator": "VICE Plus/4 with TCBM2SD browser backend",
+  "original_emulator": "YaPe, 1551 CPU compatibility mode",
+  "cold_boot": "passed",
+  "part_loads": {
+    "GAME1": "booted",
+    "GAME2": {
+      "load_address": "0x3f40",
+      "payload_bytes": 37056,
+      "payload_sha256": "2ea157016ec8a155e645026d398b86b1ec6e07aefb12aa699e099c7652409f14",
+      "matches_original": true
+    },
+    "GAME3": {
+      "load_address": "0x3f40",
+      "payload_bytes": 37056,
+      "payload_sha256": "779d6eb90e358a93be18d3c4e0d546b7f31d7655ab6c6c70a7a1dec8183a6bf4",
+      "matches_original": true
+    }
+  },
+  "picture_callback": "Original $13F3 callback displayed pictures 1 and 2 through TCBMFAST",
+  "save": "Native disk SAVE created a 9 block PRG on the mounted D80; DEL credits preserved",
+  "disk_structure": {
+    "files": 34,
+    "file_sectors": 1132,
+    "directory_sectors": 8,
+    "bam_counts_valid": true,
+    "chains_allocated_and_disjoint": true,
+    "framed_centered_credit": true,
+    "original_files_unchanged": [
+      "GAMEB",
+      "GAMEC",
+      "GAMEA",
+      "GAME2",
+      "GAMEI",
+      "GAME3",
+      "GAME1",
+      "14",
+      "17",
+      "18",
+      "15",
+      "4",
+      "3",
+      "28",
+      "16",
+      "2",
+      "11",
+      "19",
+      "1",
+      "22",
+      "20",
+      "21",
+      "12",
+      "5",
+      "27",
+      "8",
+      "26",
+      "7",
+      "6",
+      "9",
+      "23",
+      "10"
+    ]
+  },
+  "restore": "Native RESTORE, including the original diary prompt, read TEST0 and restored the stone-built shop after moving north to the stream road",
+  "save_protocol": "standard TCBM through KERNAL SAVE",
+  "restore_protocol": "TCBMFAST filename LOAD",
+  "vice_executable_sha256": "d23be147d95bdaa575b07d70be421d5e8efb1968be8bf089d03543d99e3f3425"
+}

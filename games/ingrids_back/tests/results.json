@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-11",
+  "image": "ingrids_back.d80",
+  "image_sha256": "996cf8dbfae44378bd7aeb4bcb950a3a4aa85b02f863ddf43876739ad1cb9f50",
+  "format": "D80",
+  "protocol": "TCBMFAST",
+  "patched_emulator": "VICE Plus/4 with TCBM2SD browser backend",
+  "original_emulator": "YaPe, 1551 CPU compatibility mode",
+  "cold_boot": "passed",
+  "part_loads": {
+    "GAME1": "booted",
+    "GAME2": {
+      "load_address": "0x3f40",
+      "payload_bytes": 37056,
+      "payload_sha256": "641c0a115c8ef156c2c967d229f2d823df0ccb33a93bef9f8a9eee9354d1c69f",
+      "matches_original": true
+    },
+    "GAME3": {
+      "load_address": "0x3f40",
+      "payload_bytes": 37056,
+      "payload_sha256": "241056c8bd63380957d7f9f97930d7829570f02a8ba68defbf5a4c968e5980ca",
+      "matches_original": true
+    }
+  },
+  "picture_callback": "Original $13F3 callback displayed disk pictures through TCBMFAST",
+  "save": "Native disk SAVE created a 9 block PRG on the mounted D80; DEL credits preserved",
+  "restore": "Native RESTORE read TEST0 and restored the village hall",
+  "disk_structure": {
+    "files": 34,
+    "file_sectors": 1161,
+    "directory_sectors": 8,
+    "bam_counts_valid": true,
+    "chains_allocated_and_disjoint": true,
+    "framed_centered_credit": true,
+    "original_files_unchanged": [
+      "GAMEB",
+      "GAMEC",
+      "GAMEA",
+      "GAME2",
+      "GAMEI",
+      "GAME3",
+      "GAME1",
+      "14",
+      "17",
+      "18",
+      "15",
+      "4",
+      "3",
+      "28",
+      "16",
+      "2",
+      "11",
+      "1",
+      "22",
+      "20",
+      "21",
+      "27",
+      "29",
+      "25",
+      "8",
+      "26",
+      "24",
+      "7",
+      "6",
+      "9",
+      "23",
+      "10"
+    ]
+  },
+  "save_protocol": "standard TCBM through KERNAL SAVE",
+  "restore_protocol": "TCBMFAST filename LOAD",
+  "vice_executable_sha256": "d23be147d95bdaa575b07d70be421d5e8efb1968be8bf089d03543d99e3f3425"
+}
