@@ -53,6 +53,12 @@ overlay from the character side and preserves the redirection from
 `$F800` to `$0400` during page copies. Party writes use the original
 character sector locations.
 
+The seven-word riddle on Mangar's Tower level 3 also needs a conversion
+fix. Its stair activation writes to `$FAC9` in the distributed game,
+although the Plus/4 map attribute is at `$06C9`. The builder fixes that
+operand. Answering the riddle now reveals the stairs at N9 E3; this was
+checked by walking there and receiving the native stair prompt in VICE.
+
 The protected G64 contains odd sectors with custom GCR headers on
 tracks 3 through 29, except track 18. The builder decodes those headers
 and verifies the data checksums for all 683 sectors. The ordinary D64
