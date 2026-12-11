@@ -9,3 +9,10 @@ __pycache__/
 paragraph-reader.o
 paragraph-reader.bin
 ending.bin
+
+editor.bin
+editor.labels
+editor-sectors.asm
+startup.labels
+!bins/editor-original.prg
+!bins/editor-items.prg

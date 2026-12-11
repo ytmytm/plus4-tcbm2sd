@@ -77,8 +77,11 @@ def build():
         image[byte] &= ~bit
         image[entry] -= 1
     target.write_bytes(image)
-    subprocess.run(['c1541', '-attach', str(target), '-write',
-                    str(ROOT / 'dragon_wars-d82-exo.prg'), 'dragon wars', '-list'], check=True)
+    for program, name in [('startup.prg','dragon wars'),
+                          ('dragon_wars-d82-exo.prg','game'), ('editor.prg','edit')]:
+        subprocess.run(['c1541', '-attach', str(target), '-write',
+                        str(ROOT / program), name], check=True)
+    subprocess.run(['c1541', '-attach', str(target), '-list'], check=True)
     # Check every byte after DOS has allocated the executable.
     packed = target.read_bytes()
     assert len(packed) == 1066496
