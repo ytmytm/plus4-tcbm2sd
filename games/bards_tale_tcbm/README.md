@@ -83,6 +83,17 @@ side 1** D64 using `--c64-dungeon-side1`. The builder verifies the reference
 track and restores the exact sectors, including the Dark Lord and the
 continuation of the princess encounter. The source images are read only.
 
+[Bards_Tale_II-fixed-d64.zip](../Bards_Tale_II-fixed-d64.zip?raw=true) contains
+the four Plus/4 D64 images with those nine sectors recovered on disk 3.
+It includes the repair description, source hashes and output SHA-256 sums.
+Original-loader gameplay and full campaign completion still require verification.
+To reproduce the archive, run the following command from this directory.
+
+```sh
+python3 repair_d64.py /path/to/plus4-disks \
+    "/path/to/Bard's Tale II (Dungeon Disk side 1).d64" /path/to/output.zip
+```
+
 ## VICE regression test
 
 Build both images, then run `python3 test_vice.py /path/to/Pi1551-project`.
