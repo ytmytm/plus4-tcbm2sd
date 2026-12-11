@@ -115,19 +115,23 @@ class Replay:
             self.session.command("bank default")
             self.short_test_waits = True
         if self.game == 2 and in_battle:
-            # Combat dispatches monster targets through $9EE4 and party
-            # targets through this JMP. Send harmful party effects to the
-            # existing alive-return path: the test party is invulnerable.
+            # Preserve the target/pointer setup and empty-slot check, then
+            # bypass harmful effects on party records in this test session.
             dispatch = self.session.memory(0x9edd, 9)
             if dispatch not in (bytes.fromhex("c9 80 b0 03 4c d0 9f 29 7f"),
                                 bytes.fromhex("c9 80 b0 03 4c 56 a0 29 7f")):
                 raise RuntimeError("Unexpected native combat damage dispatch")
+            target = self.session.memory(0x9fe4, 4)
+            if target not in (bytes.fromhex("a0 3e b1 58"), bytes.fromhex("4c 56 a0 58")):
+                raise RuntimeError("Unexpected native party damage handler")
             if self.session.memory(0xa056, 6) != bytes.fromhex("a9 00 85 c8 18 60"):
                 raise RuntimeError("Unexpected native combat alive-return path")
         self.session.command("bank ram")
         try:
             if self.game == 2 and in_battle:
-                self.session.command("> 9ee1 4c 56 a0")
+                self.session.command("> 9ee1 4c d0 9f")
+                self.session.command("> 9fe4 4c 56 a0")
+                self.combat_protected = True
             if self.game == 2:
                 # Native fastest text mode also scrolls eight pixel rows
                 # per pass, rather than animating each row separately.
@@ -174,6 +178,14 @@ class Replay:
         finally:
             self.session.command("bank default")
 
+    def restore_combat_damage(self):
+        if self.game == 2 and getattr(self, "combat_protected", False):
+            if self.session.memory(0x9fe4, 3) == bytes.fromhex("4c 56 a0"):
+                self.session.command("bank ram")
+                self.session.command("> 9fe4 a0 3e b1")
+                self.session.command("bank default")
+            self.combat_protected = False
+
     def fight(self, flee=False):
         if not self.state()["battle_flag"]:
             prompt = normalized_text(self.panel_text())
@@ -184,6 +196,7 @@ class Replay:
                 self.send(" ")
                 self.settle(128)
             if not self.state()["battle_flag"]:
+                self.restore_combat_damage()
                 return
         if getattr(self, "assisted", False):
             self.prepare_party()
@@ -199,6 +212,7 @@ class Replay:
         unknown = 0
         for _ in range(240):
             if not self.state()["battle_flag"]:
+                self.restore_combat_damage()
                 return
             panel = self.panel_text()
             prompt = normalized_text(panel)
