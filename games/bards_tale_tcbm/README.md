@@ -30,6 +30,9 @@ python3 build.py 2 /path/to/"Bard's Tale II - disk "{1,2,3,4}.d64 \
     -o bardstale2-tcbmfast.d82
 ```
 
+To recover all damaged Dark Domain events in II, add
+`--c64-dungeon-side1 "/path/to/Bard's Tale II (Dungeon Disk side 1).d64"`.
+
 The Make Disk path in I is disabled because it writes an entire floppy.
 The combined image already contains the writable character disk.
 
@@ -63,11 +66,21 @@ combat overlay, use the selected side. Some dungeon overlays finish with
 a track byte of `$28` or higher. The linked-sector reader preserves that
 end-of-stream convention.
 
-One distributed Plus/4 copy of disk 3 has an unrelated block where
-the continuation of the Dark Domain level 3 riddle should be. The
-builder recognises that block and restores the missing letters and the
-Magic Mouth caption from another sector on the same disk. The VICE
-regression checks the restored data after loading the two linked sectors.
+The distributed Plus/4 disk 3 repeats the same unrelated block in nine
+sectors on track 23. The Dark Domain level 3 riddle starts at 22/18 and
+links to 23/0 on both platforms. C64 sector 23/0 ends the stream with a
+52-byte payload. Plus/4 sector 23/4 preserves that payload. The builder
+restores the original link and payload, and the VICE regression checks all
+52 bytes through the loader. [C64 reference disk set](https://bardstale.brotherhood.de/talefiles/2/files/index.html)
+
+The archived Plus/4 G64 also has repeated sector headers and missing
+sector numbers on track 23. Its archive identifies it as an attempt to
+recover the protected disks. [Plus/4 archive](https://www.zimmers.net/anonftp/pub/cbm/plus4/Games/misc/b/Bards_Tale_II_d64.zip)
+
+For the other damaged Dark Domain events, pass the C64 **Dungeon Disk
+side 1** D64 using `--c64-dungeon-side1`. The builder verifies the reference
+track and restores the exact sectors, including the Dark Lord and the
+continuation of the princess encounter. The source images are read only.
 
 ## VICE regression test
 

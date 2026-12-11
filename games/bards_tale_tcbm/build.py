@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a TCBM2SD disk from the original Plus/4 disk sides."""
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import re
 import subprocess
@@ -111,19 +112,6 @@ def patch_game(disks, game, work):
         patch_stream(disks[0], 21, 0, [
             (0x639f, bytes.fromhex("8d b5 63"), jsr(loader["select_id"])),
         ])
-        # The distributed Plus/4 disk 3 has an unrelated block at 23/0.
-        # The first block ends with the M in MANGAR. Sector 23/4 still
-        # contains the rest of the answer and the Magic Mouth caption.
-        riddle = offset(D64, 22, 18)
-        tail = offset(D64, 23, 0)
-        donor = offset(D64, 23, 4) + 2
-        disk = disks[2]
-        if (disk[riddle:riddle + 4] == bytes.fromhex("17 00 ea 48")
-                and disk[riddle + 255] == (0xcd ^ 0xea)
-                and disk[tail:tail + 7] == bytes.fromhex("46 c7 ea 08 96 00 17")
-                and disk[donor:donor + 17] == bytes.fromhex(
-                    "2b 24 2d 2b 38 27 0b 0d 03 09 4a 27 05 1f 1e 02 36")):
-            disk[tail:tail + 20] = b"\x00\x12" + disk[donor:donor + 17] + b"\xea"
         return
 
     binary = work / "game_i.bin"
@@ -167,13 +155,43 @@ def patch_game(disks, game, work):
 
 
 
-def build_image(disks, game, work):
+def recover_ii_dungeon_side(disk, reference):
+    track = offset(D64, 23, 0)
+    end = offset(D64, 24, 0)
+    damaged_hash = "a2b28c78bd6d958f0be6bf4565d1c4bfd79a28d52ab33927ec23b2d2055809cb"
+    if reference is None:
+        # C64 23/0 and Plus/4 23/4 have the same payload. The C64
+        # sector has the original stream-ending link and byte count.
+        donor = track + 4 * 256
+        data = disk[donor + 2:donor + 256]
+        if (sha256(disk[track:track + 256]).hexdigest() == damaged_hash
+                and sha256(data).hexdigest() ==
+                "2a8f849f40420c137b00174328eac59f4c2cd43c24a717a0d7aa34dc52e3275f"):
+            disk[track:track + 256] = b"\x00\x34" + data
+        return
+
+    reference_hash = "f8d28129c71c1c2609aba0a05ece419a75fa671070904be7af589385d30f773e"
+    if sha256(reference[track:end]).hexdigest() != reference_hash:
+        raise ValueError("Expected the C64 Bard's Tale II Dungeon Disk side 1")
+    for pos in range(track, end, 256):
+        source = disk[pos:pos + 256]
+        recovered = reference[pos:pos + 256]
+        if source == recovered:
+            continue
+        if sha256(source).hexdigest() != damaged_hash:
+            raise ValueError(f"Unexpected data in Plus/4 disk 3 sector 23/{(pos - track) // 256}")
+        disk[pos:pos + 256] = recovered
+
+
+def build_image(disks, game, work, c64_dungeon_side1=None):
     geometry = D80 if game == 1 else D80 * 2
     kind = "d80" if game == 1 else "d82"
     name = "bards tale" if game == 1 else "bards tale ii"
     program = build_boot(disks, game, work)
     disks = [bytearray(disk) for disk in disks]
     patch_game(disks, game, work)
+    if game == 2:
+        recover_ii_dungeon_side(disks[2], c64_dungeon_side1)
     target = work / f"bardstale{game}-tcbmfast.{kind}"
     subprocess.run(["c1541", "-format", name + ",bt", kind, str(target)], check=True)
     image = bytearray(target.read_bytes())
@@ -215,9 +233,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=int, choices=(1, 2))
     parser.add_argument("disks", nargs="+", type=Path, help="I: boot D64 and protected G64; II: four original D64s")
+    parser.add_argument("--c64-dungeon-side1", type=Path,
+                        help="II: C64 Dungeon Disk side 1 for full track 23 recovery")
     parser.add_argument("-o", "--output", required=True, type=Path)
     args = parser.parse_args()
-    if args.output.resolve() in {path.resolve() for path in args.disks}:
+    sources = args.disks.copy()
+    if args.c64_dungeon_side1:
+        if args.game != 2:
+            parser.error("--c64-dungeon-side1 applies to The Bard's Tale II")
+        sources.append(args.c64_dungeon_side1)
+    if args.output.resolve() in {path.resolve() for path in sources}:
         parser.error("Choose an output path different from the source images")
     disks = [path.read_bytes() for path in args.disks]
     if len(disks) != (2 if args.game == 1 else 4):
@@ -226,8 +251,9 @@ def main():
         disks[1] = recover_side(disks[1], D64)
     if any(len(disk) != 174848 for disk in disks):
         parser.error("Expected 35-track source disks")
+    reference = args.c64_dungeon_side1.read_bytes() if args.c64_dungeon_side1 else None
     with tempfile.TemporaryDirectory() as temp:
-        target = build_image(disks, args.game, Path(temp))
+        target = build_image(disks, args.game, Path(temp), reference)
         args.output.write_bytes(target.read_bytes())
 
 
