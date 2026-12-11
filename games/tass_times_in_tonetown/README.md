@@ -1,38 +1,51 @@
-# Tass Times in Tonetown — TCBM2SD patch in progress
+# Tass Times in Tonetown for TCBM2SD
 
-Two original D64 sides are mapped to tracks 1–35 and 40–74 of a D80. Their sectors
-must be reserved in the D80 BAM. The boot file uses its original mid-LOAD entry;
-it is not a normal SYS program.
+[Download the D80 image](../tass_times_in_tonetown.d80?raw=true).
 
-`io.asm` implements TCBMFAST sector reads and writes. The original host's single
-sector callers and logical 512 byte adapter are redirected to `sector_io`.
-The DOS track table at `$C7E0` and keyboard code at `$C660–$C6FF` must be preserved.
-The new transfer code starts at `$C6B6`, preserving the keyboard routine's final
-`JMP $559B` at `$C6B3`, and ends before `$C7E0`. The public sector entry remains
-`$C79A`. Preserve the boot file length (3383 bytes).
+Both original sides fit on one D80. On a PAL Plus/4 with 64 KB RAM and TCBM2SD,
+device 8:
 
-Skip the old CPU 1551 server installation at boot file offset `$C87` by replacing
-`20 A9 ED` with `38 EA EA`. Set `$C605` to zero initially. The `$B9D8` call, stored
-at boot file offset `$BBD`, must call `switch_side` instead. This changes the
-track offset to 39 after the executable files have loaded, replacing the data
-disk swap. Other `JSR $C79A` sites use the preserved public trampoline.
+```basic
+LOAD"*",8
+RUN
+```
 
-The prototype has shown the animated intro and reached the main user interface
-in VICE with TCBM2SD. The first room has loaded its picture and text; save/restore remain under test;
-there is no released image yet. The builder is available as:
+The boot file starts during LOAD. Press a key to leave the animated intro.
+Executable and data disk selection is automatic. Sector reads and writes use
+TCBMFAST. Save through the original menu, F1 or `SAVE GAME`, and select a slot
+0–9; F2 types the original `LOAD A GAME.` command. Keep the D80 mounted for saves
+and restores. The original data side reserves its directory track for saved
+states, mapped to D80 track 57. TCBM2SD's directory and DEL credits use track 39.
+
+## Build
+
+Requires `acme` and `c1541`:
 
 ```sh
 python3 games/tass_times_in_tonetown/build.py TassTimes-1.d64 TassTimes-2.d64
 ```
 
-It requires `acme` and `c1541`. The initial routine must
-clear decimal mode for track arithmetic, then restore the caller's flags.
+Both source hashes are checked. Original tracks 1–35 are mapped to D80 tracks
+1–35 and 40–74 and reserved in the BAM. The original sector data remains intact;
+the patched boot file is allocated outside those sectors. Its mid-LOAD entry
+requires retaining the original boot layout rather than wrapping it in an SFX.
 
-Original source disk SHA-256:
+`io.asm` replaces the single sector routine at `$C79A`, also used by the logical
+512 byte adapter at `$C600`. The fast command sender begins at `$C6B6`, preserving
+the keyboard routine's final jump at `$C6B3`. The driver ends before the native
+track table at `$C7E0`. The old 1551 server upload is skipped. The call at `$B9D8`
+selects the second track region after the executable files have loaded, replacing
+the data disk swap. Decimal mode is cleared for track arithmetic and the caller's
+flags are restored.
 
-```
-118199ede1572bd5eefa9e3210434ee429a00844ae58d4b3c4dd39ed757dae37
-a63b3763f5a4b41f6756188534727465284711ab50b7e70a3d8bc344869317c5
-```
+## Verification
 
-Original: <https://plus4world.powweb.com/software/Tass_Times_In_Tonetown>
+The original boot and `$C79A` interface were inspected in YaPe with 1551 CPU
+emulation. Allow the drive CPU to finish its cold startup before issuing LOAD;
+the test used five seconds of warmup. The final D80 boots in VICE with TCBM2SD,
+displays the living room and kitchen pictures and descriptions, saves slot 0 in
+the living room, moves SOUTH to the kitchen and restores the living room. The
+framed DEL credits are preserved. This verifies loading and saving, not the full
+adventure. [Test results and screenshots](tests/).
+
+Original: [Plus/4 World](https://plus4world.com/software/Tass_Times_In_Tonetown).
