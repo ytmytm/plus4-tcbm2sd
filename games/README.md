@@ -38,14 +38,6 @@ the D81 format.
 | [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | Original intro and levels. |
 | [Turbo Outrun](turbo_outrun/) | [D64](turbo_outrun-tcbm.d64?raw=true) | [D64](turbo_outrun-tcbmfast.d64?raw=true) | |
 
-## Preparing new patches
-
-Use D80 containers, or D82 when the data needs more space, for TCBM2SD releases.
-
-Use Exomizer for compression. Consider repacking old packers' output with Exomizer when it frees RAM for the loader or simplifies startup.
-
-Show `PATCHED FOR TCBM2SD BY YTM/ELYSIUM 2026` during decompression or in the disk directory. For directory art, center the credit in the 16-character filename fields and add a line of hyphens above and below. Use zero-block `DEL` entries throughout.
-
 ## Games already compatible with TCBM2SD
 
 - Adventures In Time https://plus4world.powweb.com/software/Adventures_In_Time
