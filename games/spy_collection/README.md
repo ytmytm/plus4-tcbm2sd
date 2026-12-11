@@ -1,0 +1,32 @@
+# Spy Collection · TCBM2SD
+
+[Download Spy Collection (D80)](../spy_collection.d80?raw=true). Mount the image on device 8 on a PAL Plus/4 and run
+
+```basic
+LOAD"SPY COLLECTION",8
+RUN
+```
+
+Use the cursor keys and Space or joystick 2 to select Spy vs Spy, Arctic Antics or The Island Caper. The boot opens the original selector directly and skips the Bag loading animations. It reads linked sectors through TCBM2SD's U0 block command over standard TCBM.
+
+## Building
+
+Use Python 3, ACME and VICE's `c1541`.
+
+```sh
+python3 -B build.py /path/to/spy_collection.d64
+```
+
+The build verifies the original Bag 1541/1551 D64 by SHA-256. It preserves all original sector addresses and bytes on tracks 1–35. The selector stream starts at track 40, sector 0. Pi1551 mounts the D80 in TCBM2SD DOS mode.
+
+`selector.bin.z` contains the original selector's RAM ranges `$0400–$05ff`, `$0800–$f3ff`, `$f900–$fcff` and `$ff40–$ffff` in that order. The capture was taken at `$4bbe` after the original unpacker finished and before the selector read its game index at sector 18/8. The boot redirects the sector reader at `$fb81` to the TCBM code at `$0600`, keeping the game reader's original buffer at `$f900`.
+
+## Verification
+
+Run the integration test with the Pi1551 TCBM2SD build of VICE.
+
+```sh
+python3 -B tests/test_vice.py --vice /path/to/xplus4 --pi1551 /path/to/Pi1541
+```
+
+The test boots through KERNAL and drives the original selector with keyboard input. For each game it compares the transferred sector chain with the source disk, checks that execution reaches the game's entry point and verifies that the image is unchanged.
