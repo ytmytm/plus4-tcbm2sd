@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Enter Tangramayne with *A TEAM",
+    "keys": "sa*a team=e",
+    "state": {
+      "north": 8,
+      "east": 1,
+      "facing": 3,
+      "area": 0,
+      "overlay": 7
+    }
+  },
+  {
+    "name": "Follow the western and northern streets",
+    "keys": "l======l=============",
+    "state": {
+      "north": 14,
+      "east": 14,
+      "facing": 1,
+      "area": 0,
+      "overlay": 7
+    }
+  },
+  {
+    "name": "Enter the King's Magician's chamber",
+    "keys": "l======j=",
+    "wait_polls": 512,
+    "state": {
+      "north": 8,
+      "east": 15,
+      "facing": 1,
+      "area": 0,
+      "overlay": 95
+    }
+  },
+  {
+    "name": "Take the stairs into Dark Domain",
+    "keys": "t",
+    "wait_polls": 256,
+    "state": {
+      "north": 0,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "overlay": 0
+    }
+  },
+  {
+    "name": "Stay in Dark Domain",
+    "keys": "n",
+    "wait_polls": 512,
+    "state": {
+      "north": 0,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "overlay": 0
+    }
+  },
+  {
+    "name": "Read the Magic Mouth clue",
+    "keys": "==",
+    "wait_polls": 512,
+    "state": {
+      "north": 2,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "overlay": 106
+    }
+  },
+  {
+    "name": "Follow the north corridor",
+    "keys": " ======",
+    "state": {
+      "north": 8,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "overlay": 30
+    }
+  },
+  {
+    "name": "Cross the lower passage",
+    "keys": "l==========",
+    "state": {
+      "north": 8,
+      "east": 10,
+      "facing": 1,
+      "area": 1,
+      "overlay": 30
+    }
+  },
+  {
+    "name": "Reach the eastern corridor",
+    "keys": "j==l====",
+    "state": {
+      "north": 10,
+      "east": 14,
+      "facing": 1,
+      "area": 1,
+      "overlay": 0
+    }
+  },
+  {
+    "name": "Pass the alcove on the east wall",
+    "keys": "j=======l===",
+    "state": {
+      "north": 17,
+      "east": 14,
+      "facing": 1,
+      "area": 1,
+      "overlay": 0
+    }
+  },
+  {
+    "name": "Reach the stairs down",
+    "keys": "j====j===",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 14,
+      "facing": 0,
+      "area": 1,
+      "overlay": 0
+    }
+  },
+  {
+    "name": "Descend to Dark Domain level 2",
+    "keys": "y",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 14,
+      "facing": 0,
+      "area": 1,
+      "overlay": 1
+    }
+  }
+]

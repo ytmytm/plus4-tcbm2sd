@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise both loaders against the Pi1551 TCBM2SD backend in xplus4."""
 import argparse
+from contextlib import contextmanager
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,7 +14,7 @@ from build import D80, offset
 ROOT = Path(__file__).resolve().parent
 
 
-def run_test(session, image, game, work):
+def boot_game(session, image, game, work):
     name = "BARDS TALE" if game == 1 else "BARDS TALE II"
     source = (ROOT.parent / "dragon_wars_d82/tests/boot.asm").read_text()
     fixture = work / "boot.asm"
@@ -39,6 +40,10 @@ def run_test(session, image, game, work):
     (work / "key.txt").write_text("1 7 4\n")
     session.run_until(None, [ready], 90)
     session.command("delete")
+
+
+def run_test(session, image, game, work):
+    boot_game(session, image, game, work)
     print(f"PASS {game}: KERNAL LOAD from the mounted image, intro and native character loading", flush=True)
 
     def call(code):
@@ -96,34 +101,40 @@ def run_test(session, image, game, work):
     print(f"PASS {game}: mapped sector reads and writes restricted to character data", flush=True)
 
 
+@contextmanager
+def mounted_game(project, vice_data, image, work):
+    project = project.resolve()
+    sys.path.insert(0, str(project / "tools"))
+    from vice_session import Session
+
+    card = work / "card"
+    card.mkdir()
+    mounted = card / image.name.upper()
+    shutil.copyfile(image, mounted)
+    session = Session(project / "build/vice-browser/xplus4", vice_data,
+                      vice_data / "DRIVES/dos1551-318008-01.bin", work,
+                      env={"PI1551_TEST_ROOT": str(card),
+                           "PI1551_TEST_KEY_FILE": str(work / "key.txt")})
+    try:
+        yield session, mounted
+    except Exception:
+        print((work / "vice.log").read_text(), file=sys.stderr)
+        raise
+    finally:
+        session.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("vice_project", type=Path, help="directory with tools/vice_session.py and build/vice-browser/xplus4")
     parser.add_argument("--vice-data", type=Path, default=Path("/usr/local/share/vice"))
     args = parser.parse_args()
-    project = args.vice_project.resolve()
-    sys.path.insert(0, str(project / "tools"))
-    from vice_session import Session
-
     for game, extension in ((1, "d80"), (2, "d82")):
-        name = f"bardstale{game}-tcbmfast.{extension}"
+        image = ROOT / f"bardstale{game}-tcbmfast.{extension}"
         with tempfile.TemporaryDirectory(prefix=f"bardstale{game}-vice-") as temp:
             work = Path(temp)
-            card = work / "card"
-            card.mkdir()
-            image = card / name.upper()
-            shutil.copyfile(ROOT / name, image)
-            session = Session(project / "build/vice-browser/xplus4", args.vice_data,
-                              args.vice_data / "DRIVES/dos1551-318008-01.bin", work,
-                              env={"PI1551_TEST_ROOT": str(card),
-                                   "PI1551_TEST_KEY_FILE": str(work / "key.txt")})
-            try:
-                run_test(session, image, game, work)
-            except Exception:
-                print((work / "vice.log").read_text(), file=sys.stderr)
-                raise
-            finally:
-                session.close()
+            with mounted_game(args.vice_project, args.vice_data, image, work) as (session, mounted):
+                run_test(session, mounted, game, work)
 
 
 if __name__ == "__main__":

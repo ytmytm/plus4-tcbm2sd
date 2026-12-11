@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Enter Skara Brae with *YO",
+    "keys": "sa*yo=e",
+    "state": {
+      "north": 15,
+      "east": 25,
+      "facing": 1,
+      "area": 0,
+      "overlay": 1
+    }
+  },
+  {
+    "name": "Reach the Samurai guardian",
+    "keys": "l====j==l=====",
+    "wait_polls": 512,
+    "state": {
+      "north": 6,
+      "east": 27,
+      "facing": 2,
+      "area": 0,
+      "overlay": 12
+    }
+  },
+  {
+    "name": "Enter combat with the Samurai",
+    "keys": "a",
+    "wait_polls": 512,
+    "state": {
+      "north": 6,
+      "east": 27,
+      "facing": 2,
+      "area": 0,
+      "overlay": 12,
+      "battle_flag": 1
+    }
+  }
+]

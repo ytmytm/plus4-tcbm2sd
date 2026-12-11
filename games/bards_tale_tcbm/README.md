@@ -72,3 +72,39 @@ change only the targeted character bytes.
 Both guilds were also tested through the keyboard using Disk Options
 and Save Party. On the disposable images, saving `*TEST` changed
 one sector on the embedded character side of each game.
+
+## Gameplay replays
+
+Run the opening routes with the same VICE backend as the sector tests:
+
+```sh
+python3 replay.py /path/to/Pi1551-project 1
+python3 replay.py /path/to/Pi1551-project 2 --screenshots /tmp/bt2-replay
+```
+
+The runner mounts a disposable copy of the image, starts the original
+game and injects keys into its pending-key byte after the keyboard scan.
+Each route asserts the game coordinates, facing, area and loaded overlay
+at its checkpoints. It uses the character parties already on the images.
+I reaches combat with the Samurai in Skara Brae. II crosses the first
+level of Dark Domain and takes the stairs to level 2.
+
+To play an onward segment and record it to a new route file:
+
+```sh
+python3 replay.py /path/to/Pi1551-project 2 \
+    --route routes/bardstale2.json --record /tmp/bt2-extended.json \
+    --screenshots /tmp/bt2-extended
+```
+
+In record mode, enter batches of keys and name each checkpoint. Use
+`=` for Return, `_` for Escape and `/512` to let 512 keyboard scans
+elapse while the game prints a message. Press Ctrl+D at the key prompt
+to save the replay. Omit `--route` to record from startup.
+
+Route references are the [Skara Brae map](https://bardstaleonline.com/bt1/maps/skara-brae)
+and the [original C64 walkthrough](https://gamefaqs.gamespot.com/c64/564329-the-bards-tale-tales-of-the-unknown-volume-i/faqs/1557)
+for I, and the [Tangramayne map](https://bardstaleonline.com/bt2/maps/tangramayne)
+the [Dark Domain map](https://bardstaleonline.com/bt2/maps/dark-domain_1)
+and [Destiny Knight walkthrough](https://bardstale.brotherhood.de/talefiles/2/docs/BT2-Walkthrough.pdf)
+for II.
