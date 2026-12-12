@@ -34,7 +34,7 @@ the D81 format.
 | [Myth V6.4/C](myth/) | — | [D80](myth.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Myth) | Patch of the preview. Original second-world bugs remain. |
 | [Pets Rescue](petsrescue/) | [D81](petsrescue-tcbm.d81?raw=true) | — | [Page](https://plus4world.powweb.com/software/Pets_Rescue) | |
 | [Prince of Persia](prince_of_persia/) | [D81](prince-tcbm.d81?raw=true) | [D81](prince-tcbmfast.d81?raw=true) | [Page](https://plus4world.powweb.com/software/Prince_of_Persia) | |
-| [Spy Collection](spy_collection/) | — | [D80](spy_collection.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Spy_Collection) | Spy vs Spy, Arctic Antics and The Island Caper with the original selector and sector loading. |
+| [Spy Collection](spy_collection/) | — | [D80](spy_collection.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Spy_Collection) | Spy vs Spy, Arctic Antics and The Island Caper. In Spy vs Spy settings, press **F2** for keyboard controls (Q/A, Z/X, Space). |
 | [Tass Times in Tonetown](tass_times_in_tonetown/) | — | [D80](tass_times_in_tonetown.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Tass_Times_In_Tonetown) | **D80 — no disk swapping required.** Both sides in one image, with fast loading and saving. |
 | [The Goonies](goonies/) | — | [D80](goonies.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Goonies) | Original intro and rooms. |
 | [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | [Page](https://plus4world.powweb.com/software/The_Lands_Of_Zador) | Original intro and levels. |

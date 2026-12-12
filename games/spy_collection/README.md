@@ -9,6 +9,22 @@ RUN
 
 Use the cursor keys and Space or joystick 2 to select Spy vs Spy, Arctic Antics or The Island Caper. The boot opens the original selector directly and skips the Bag loading animations. It reads linked sectors through TCBM2SD's U0 block command over standard TCBM.
 
+## Spy vs Spy controls
+
+The cursor keys work in the collection selector. The first game's settings
+screen starts in joystick mode. Press **F2** there to use the keyboard.
+
+| Action | Keys |
+| --- | --- |
+| Move up / down | Q / A |
+| Change a setting left / right | Z / X |
+| Start the game | Space |
+| Switch back to joysticks | F1 |
+
+These are the original controls. In VICE, F2 followed by X changed the
+player count, A moved to difficulty, Z/X changed its value and Space
+started the game.
+
 ## Building
 
 Use Python 3, ACME, Exomizer and VICE's `c1541`.
