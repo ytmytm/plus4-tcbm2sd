@@ -9,7 +9,19 @@ RUN
 
 The boot opens the original car selection screen. It skips the disk release's introductory loaders. The game reads the original sequential files by name through TCBMFAST.
 
-YaPe with a 1551 was used to trace the original boot. VICE with the TCBM2SD backend verified loading from the D80 and reaching the Canada circuit in Practice mode. The game loaded the circuit program as `K,S`.
+The driver name starts empty and Practice defaults to five laps. The boot
+initializes the settings at `$FF40–$FF7F` and redirects the KERNAL IRQ vector
+at `$0314` to a temporary handler. This prevents a freeze at `LOADING` if
+an interrupt fires after the car menu reuses `$0340` and before the race
+loader installs its own handler there.
+
+## Verification
+
+YaPe with a 1551 was used to trace the original boot. In VICE with the
+TCBM2SD backend, the regression test starts from a cold boot, selects
+McLaren and Practice, enters a driver name, replaces the lap count with
+`5` and presses Shift. The test checks that the game loads `K,S` and
+reaches the cockpit on [Canada](tests/canada.png) and [Brazil](tests/brazil.png).
 
 ## Building
 

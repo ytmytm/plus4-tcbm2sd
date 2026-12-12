@@ -1,6 +1,7 @@
 !cpu 6502
 !to "load.bin", plain
-*=$064a
+*=$0648
+    !word menu_irq  ; build.py installs this vector at $0314
 load_file:
     pha
     cmp #0
@@ -163,5 +164,10 @@ phase: !byte 0
 secondary: !byte 0
 destination: !word 0
 rom_mapped: !byte 0
+
+; The menu reuses $0340 before the race loader installs its new IRQ there.
+; Acknowledge TED interrupts while the KERNAL is mapped in between.
+menu_irq:
+    asl $ff09
+    jmp $fcc3
     !if * > $07ac { !error "loader overlaps game code" }
-    !if * > $07ac { !error "file loader overlaps the native helper" }

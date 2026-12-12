@@ -29,13 +29,21 @@ def prepare():
     startup = bytearray(0xfd00)
     startup[0x0300:] = capture[0x100:-0xc0]
     loader = (work / "load.bin").read_bytes()
+    assert startup[0x314:0x316] == b"\x40\x03"
+    startup[0x314:0x316] = loader[:2]
+    loader = loader[2:]
     # The race startup copies its disk driver from $f600 into page $06.
     for address in (0x064a, 0xf64a):
         startup[address:address + len(loader)] = loader
     (work / "startup-zp.bin").write_bytes(capture[:0x100])
     (work / "startup-low.bin").write_bytes(startup[0x0300:0x1000])
     (work / "startup-core.bin").write_bytes(b"\x00\x10" + startup[0x1000:])
-    (work / "startup-high.bin").write_bytes(capture[-0xc0:])
+    # The capture contains power-on RAM in the $ff40-$ff7f settings block.
+    # Start with five practice laps and an empty driver name at $ff60.
+    high = bytearray(capture[-0xc0:])
+    high[:0x40] = bytes(0x40)
+    high[1] = 5
+    (work / "startup-high.bin").write_bytes(high)
     files = [("startup-core.bin", "b,s")]
     track, sector = 18, 1
     while track:
