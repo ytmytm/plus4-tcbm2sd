@@ -40,7 +40,7 @@ start_data:
   ldx #8
   ldy #1
   jsr $ffba
-  lda #3
+  lda #1
   ldx #<name
   ldy #>name
   jsr $ffbd
@@ -92,7 +92,7 @@ colors: !byte $80,$f1,$f5,$f7,$80
 error:
   inc $ff19
   jmp error
-name: !text "B,S"
+name: !text "B"
 }
   !if *-start_data > $c0 { !error "bootstrap overlaps the stack" }
   !fill $100-(*-start_data),0

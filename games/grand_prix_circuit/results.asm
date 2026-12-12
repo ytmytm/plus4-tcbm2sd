@@ -37,6 +37,9 @@ install:
     bpl -
     lda #$78
     sta $f32a
+    ; The car graphic loader at $b138 calls the ROM directly.
+    lda #1
+    sta $b146
     jmp $b000
 call_save:
     sta $ff3f
@@ -77,7 +80,7 @@ sectors: !bin "records.bin",9,9
 score_code:
 !pseudopc $f45e {
 ; Pi1551 rejects @:name,S for an existing file. Update the original
-; one-sector SEQ in place, keeping its link, length and load address.
+; one-sector PRG in place, keeping its link, length and load address.
 save:
     lda $060b
     ldx #8

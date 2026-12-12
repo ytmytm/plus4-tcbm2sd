@@ -44,7 +44,7 @@ def prepare():
     high[:0x40] = bytes(0x40)
     high[1] = 5
     (work / "startup-high.bin").write_bytes(high)
-    files = [("startup-core.bin", "b,s")]
+    files = [("startup-core.bin", "b")]
     track, sector = 18, 1
     while track:
         directory_block = read_sector(track, sector)
@@ -61,9 +61,14 @@ def prepare():
                 contents.extend(block[2:] if file_track else block[2:file_sector + 1])
             assert name != "B"  # Reserved for the unpacked startup data.
             path = work / name.lower()
+            if name == "K":
+                # Literal operand of LDA #3 at $aa40 after unpacking. The race
+                # loads tracks and results via ROM SETNAM, bypassing load.asm.
+                assert contents[0x61f2:0x61f8] == bytes.fromhex("03 82 c8 08 20 bd")
+                contents[0x61f2] = 1
             path.write_bytes(contents)
             if name != "I":  # Add results after locating its score sectors.
-                files.append((path.name, f"{name.lower()},s"))
+                files.append((path.name, name.lower()))
         track, sector = directory_block[:2]
     (work / "files.txt").write_text("".join(f"{path}\t{name}\n" for path, name in files))
 
@@ -77,7 +82,7 @@ def records():
         block = image[start:start + 256]
         track, sector = block[:2]
         for i in range(2, 256, 32):
-            if block[i] == 0x81:
+            if block[i] == 0x82:
                 locations[block[i + 3]] = block[i + 1:i + 3]
     slots = [locations[name] for name in b"ACQXVNDMR"]
     for t, s in slots:

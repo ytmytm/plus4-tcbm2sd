@@ -3,34 +3,11 @@
 *=$0648
     !word menu_irq  ; build.py installs this vector at $0314
 load_file:
-    pha
-    cmp #0
-    bne kernal
+    ; All game files on the D80 are single-letter PRGs. Ignore the
+    ; original game's trailing type selector even when SETNAM includes it.
     stx destination
     sty destination+1
-    lda $ae
-    cmp #8
-    bne kernal
-    lda $ab
-    cmp #3
-    bne kernal
-    ldy #1
-    lda ($af),y
-    cmp #$2c
-    bne kernal
-    iny
-    lda ($af),y
-    cmp #$53
-    bne kernal
-    jmp accepted
-kernal:
-    pla
-    jmp $f04a
-
-accepted:
-    pla
-    dey
-    dey
+    ldy #0
     lda ($af),y
     sta filename
     lda $ad
@@ -50,7 +27,7 @@ command_bytes:
     lda request,y
     jsr $ffa8
     iny
-    cpy #6
+    cpy #4
     bne command_bytes
     jsr $ffae
     sta $ff3f
@@ -159,7 +136,7 @@ request:
     !text "U0"
     !byte $1f
 filename:
-    !text "Z,S"
+    !text "Z"  ; Send only the PRG name. TCBM2SD treats ,S literally.
 phase: !byte 0
 secondary: !byte 0
 destination: !word 0
