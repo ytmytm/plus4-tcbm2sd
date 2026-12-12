@@ -10,16 +10,17 @@ LOAD"*",8
 RUN
 ```
 
-The boot file starts during LOAD. Press a key to leave the animated intro.
+Wait for [`READY.`](tests/ready.png) after loading, then type `RUN`.
+Press a key to leave the animated intro.
 Executable and data disk selection is automatic. Sector reads and writes use
 TCBMFAST. Save through the original menu, F1 or `SAVE GAME`, and select a slot
-0–9; F2 types the original `LOAD A GAME.` command. Keep the D80 mounted for saves
+0–9. Type `LOAD GAME` to restore a slot. Keep the D80 mounted for saves
 and restores. The original data side reserves its directory track for saved
 states, mapped to D80 track 57. TCBM2SD's directory and DEL credits use track 39.
 
 ## Build
 
-Requires `acme` and `c1541`:
+Requires Python 3, ACME, Exomizer and VICE's `c1541`.
 
 ```sh
 make
@@ -31,8 +32,10 @@ image layout. `make clean` removes the intermediate `build/` directory.
 
 Both source hashes are checked. Original tracks 1–35 are mapped to D80 tracks
 1–35 and 40–74 and reserved in the BAM. The original sector data remains intact;
-the patched boot file is allocated outside those sectors. Its mid-LOAD entry
-requires retaining the original boot layout rather than wrapping it in an SFX.
+the patched boot file is allocated outside those sectors. The build removes the
+original `$0265` LOAD trap and repacks the `$2000` payload with Exomizer.
+The BASIC program loads at `$1001`. RUN unpacks the payload and enters the
+native relocation loop at `$2BD5`, skipping the 1551 probe and drive upload.
 
 `io.asm` replaces the single sector routine at `$C79A`, also used by the logical
 512 byte adapter at `$C600`. The fast command sender begins at `$C6B6`, preserving

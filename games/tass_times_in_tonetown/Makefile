@@ -1,5 +1,6 @@
 PYTHON ?= python3
 ACME ?= acme
+EXOMIZER ?= exomizer
 C1541 ?= c1541
 export PYTHONDONTWRITEBYTECODE := 1
 
@@ -16,6 +17,7 @@ all: ../tass_times_in_tonetown.d80
 	mkdir -p build
 	cd build && $(ACME) -l io.labels "$(ROOT)/io.asm"
 	$(PYTHON) build.py prepare
+	$(EXOMIZER) sfx 0x2bd5 -t4 -q -o build/tass.prg build/payload.prg
 	cd build && $(C1541) -format "tass times,tt" d80 tass.d80
 	$(PYTHON) build.py image
 	cd build && $(C1541) tass.d80 -write tass.prg "tass times"

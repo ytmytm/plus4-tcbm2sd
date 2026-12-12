@@ -1,23 +1,23 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "image": "tass_times_in_tonetown.d80",
-  "image_sha256": "ce9e7a8fa0a0a4d5470fced7586c82c579bffd8e03785cb3a8fe1b11ee85a3a9",
+  "image_sha256": "b05936c19b6ade58e47eb06ad4d1d6a6139aaca4f1509e9bee46ec063410d999",
   "format": "D80",
   "protocol": "TCBMFAST",
   "patched_emulator": "VICE Plus/4 with TCBM2SD browser backend",
   "original_emulator": "YaPe, 1551 CPU compatibility mode",
   "cold_boot": "passed",
-  "loading": "Original boot files and animated intro; automatic selection of data side; living room and kitchen picture and text",
-  "save_restore": "Native slot 0: saved in living room, moved SOUTH into kitchen, restored living room; repeated on final builder output",
+  "loading": "LOAD\"*\",8 returned to READY with the BASIC program at $1001 and the KERNAL vector at $0326 unchanged ($F265). RUN started the animated intro.",
+  "save_restore": "Saved slot 0 in the living room (only D80 track 57 sector 16 changed), entered SOUTH, then LOAD GAME and 0 in the kitchen. The living room picture and text returned.",
   "save_area": "Original data side directory track, D80 track 57; D80 directory/credits are on track 39",
   "disk_structure": {
     "files": 1,
-    "file_sectors": 14,
+    "file_sectors": 10,
     "directory_sectors": 1,
     "bam_counts_valid": true,
     "chains_allocated_and_disjoint": true,
     "framed_centered_credit": true
   },
-  "vice_executable_sha256": "d23be147d95bdaa575b07d70be421d5e8efb1968be8bf089d03543d99e3f3425",
+  "vice_executable_sha256": "fd0a4595567b78524fce69babaadaedb2b69ba530ec57fbf52f7966223ab4729",
   "final_image_intro": "Animated intro displayed from a fresh cold boot of the final builder output"
 }

@@ -44,11 +44,16 @@ def prepare():
     boot[start:start + len(driver)] = driver
     boot[0xc7 + 5] = 0
     assert boot[0xc87:0xc8a] == bytes.fromhex('20a9ed')
-    boot[0xc87:0xc8a] = bytes.fromhex('38eaea')
+    # Enter the native relocation loop at $2bd5, past the 1551 probe.
+    # After copying $2000-$29ff under ROM, skip the drive upload.
+    assert boot[0xcdd:0xce0] == bytes.fromhex('20e7ff')
+    boot[0xcdd:0xce0] = bytes.fromhex('4c522c')
     assert boot[0xbbd:0xbc0] == bytes.fromhex('209ac7')
     boot[0xbbe:0xbc0] = labels['switch_side'].to_bytes(2, 'little')
     assert len(boot) == 3383
-    (work / 'tass.prg').write_bytes(boot)
+    # The original LOAD trap at $0265 redirected the rest of the file here.
+    assert boot[0xc5:0xc7] == b'\x00\x20'
+    (work / 'payload.prg').write_bytes(boot[0xc5:])
 
 
 def image():
