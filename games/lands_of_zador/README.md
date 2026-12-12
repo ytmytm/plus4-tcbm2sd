@@ -16,5 +16,9 @@ VICE with the TCBM2SD backend verified the intro, new game and first world. The 
 Use Python 3, ACME, Exomizer and VICE's `c1541`. The builder verifies the SHA-256 of the official D64 and checks the original Exomizer SFX before adding the loader. [Original disk and source](https://github.com/kosmonautdnb/TheLandsOfZador)
 
 ```sh
-python3 -B build.py /path/to/Disc/Disc1/d64/zador.d64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.

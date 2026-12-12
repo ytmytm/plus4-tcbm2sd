@@ -16,7 +16,11 @@ YaPe with a 1551 was used to trace the original boot. VICE with the TCBM2SD back
 Use Python 3, ACME, Exomizer and VICE's `c1541`.
 
 ```sh
-python3 -B build.py /path/to/GPC.D64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.
 
 The build verifies the SHA-256 of Ceekay's 1551 image. `startup.bin.exo` contains the game's initialized RAM at the first car selection keyboard poll. It stores `$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in order. The build unpacks it with Exomizer and installs the loader at `$064a` and in the copy the game uses to reinstall its disk routines.

@@ -20,8 +20,12 @@ retained. Sixteen free directory entries precede the framed, centered DEL credit
 Requires `acme`, `exomizer` and `c1541`:
 
 ```sh
-python3 games/gnome_ranger/build.py gnome_ranger_a.d64 gnome_ranger_b.d64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.
 
 Both original disk hashes are checked. The initial loader and the replacement
 loader installed by the intro are patched at `$0572`. Both programs are repacked

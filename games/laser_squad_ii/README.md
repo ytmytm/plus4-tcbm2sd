@@ -28,5 +28,9 @@ instructions refer to the earlier implementation.
 Use Python 3, ACME, Exomizer and VICE's `c1541`. The builder verifies the SHA-256 of the original D64. `startup.bin.exo` holds the initialized original engine before a scenario is selected. It stores `$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in order.
 
 ```sh
-python3 -B build.py /path/to/laser_squad_ii.d64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.

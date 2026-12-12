@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
-"""Build a Spy Collection D80 from the original 1541/1551 D64."""
+"""Binary preparation and image checks for the Makefile."""
 import argparse
 import hashlib
 from pathlib import Path
-import subprocess
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parent
+work = ROOT / "build"
 sys.path.insert(0, str(ROOT.parent))
 from battle_chess.build import add_d80_credit, offset, sectors_d64, sectors_d80
 
 SOURCE_SHA256 = "90ce811dcdb25e03b619973dd038ef24f07ec700985e3c29cea52ce153997a2c"
 
+source = ROOT / 'spy_collection.d64'
 
-def build(source, output, work):
+
+def image():
     native = source.read_bytes()
     if hashlib.sha256(native).hexdigest() != SOURCE_SHA256:
         raise ValueError(f"Unexpected SHA-256 for the original Spy Collection image {source}")
-
     target = work / "spy_collection.d80"
-    subprocess.run(["c1541", "-format", "spy collection,sc", "d80", target], check=True)
     image = bytearray(target.read_bytes())
     for track in range(1, 36):
         bam = offset(38, 0, sectors_d80) + 6 + 5 * (track - 1)
@@ -30,12 +29,7 @@ def build(source, output, work):
             image[dest:dest + 256] = native[src:src + 256]
             image[bam] -= 1
             image[bam + 1 + sector // 8] &= ~(1 << (sector % 8))
-
     selector_file = work / "selector.bin"
-    subprocess.run(
-        ["exomizer", "raw", "-d", "-q", "-o", selector_file, ROOT / "selector.bin.exo"],
-        check=True,
-    )
     selector = selector_file.read_bytes()
     menu = bytearray(selector[0x200:0xee00])
     # After confirming a game, use the native disk setup without the Bag
@@ -60,13 +54,16 @@ def build(source, output, work):
         bam = offset(38, 0, sectors_d80) + 6 + 5 * (track - 1)
         image[bam] -= 1
         image[bam + 1 + sector // 8] &= ~(1 << (sector % 8))
-
     target.write_bytes(image)
-    subprocess.run(["acme", ROOT / "boot.asm"], cwd=work, check=True)
-    subprocess.run(
-        ["c1541", target, "-write", "spy-collection.prg", "spy collection"],
-        cwd=work, check=True,
-    )
+    (work / "native-image.d80").write_bytes(image)
+
+
+def finish():
+    target = work / "spy_collection.d80"
+    image = (work / "native-image.d80").read_bytes()
+    size = len((work / "selector.bin").read_bytes()[0x200:0xee00]) + 2
+    used = [(track, sector) for track in range(40, 50)
+            for sector in range(sectors_d80(track))][:(size + 253) // 254]
     packed = bytearray(target.read_bytes())
     add_d80_credit(packed)
     for track in range(1, 36):
@@ -76,13 +73,12 @@ def build(source, output, work):
     for track, sector in used:
         start = offset(track, sector, sectors_d80)
         assert packed[start:start + 256] == image[start:start + 256]
-    output.write_bytes(packed)
+    target.write_bytes(packed)
 
 
 if __name__ == "__main__":
+    actions = {'image': image, 'finish': finish}
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path)
-    parser.add_argument("output", type=Path, nargs="?", default=ROOT.parent / "spy_collection.d80")
+    parser.add_argument("action", choices=actions)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory() as directory:
-        build(args.source, args.output, Path(directory))
+    actions[args.action]()

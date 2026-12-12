@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build a TCBM2SD D80 from the two Ceekay 1551 D64 sides."""
+"""Binary preparation and image checks for the Makefile."""
+import argparse
 import hashlib
 from pathlib import Path
-import subprocess
-import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parent
+work = ROOT / "build"
+
 HASHES = (
     "39d46962ef089bdc204bee07a392adaffc1339eb6b4a2deaecd664868731489b",
     "5fa6b659e5225fbc8b0a215b253e610a380bd2b4e47afc973fb4058770cb4b0f",
@@ -37,29 +37,27 @@ def add_d80_credit(image):
         image[entry] = 0x80  # Closed DEL, with no data blocks.
         image[entry + 3:entry + 19] = name.center(16)
 
-
-def run(*args, work):
-    subprocess.run(args, cwd=work, check=True)
+sources = [ROOT / name for name in ('battle_chess_1551_a.d64', 'battle_chess_1551_b.d64')]
 
 
-def build(sources, output, work):
+def prepare():
     sides = [source.read_bytes() for source in sources]
     for source, data, expected in zip(sources, sides, HASHES):
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(f"Unexpected SHA-256 for the Ceekay 1551 disk image {source}")
-
-    run("c1541", sources[0], "-read", "battle chess +4 ", "stage.prg", work=work)
     boot = bytearray((work / "stage.prg").read_bytes()[2 + 0xc5:])
-    # Skip the floppy copy utility. Both game sides are already on the D80.
     assert boot[0x632:0x635] == b"\x20\x00\x64"
     boot[0x632:0x635] = b"\xea" * 3
     (work / "original-boot.bin").write_bytes(boot)
-    run("acme", ROOT / "boot.asm", work=work)
-    run("acme", ROOT / "side.asm", work=work)
 
+
+def image():
+    sides = [source.read_bytes() for source in sources]
+    for source, data, expected in zip(sources, sides, HASHES):
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f"Unexpected SHA-256 for the Ceekay 1551 disk image {source}")
     side_patch = (work / "side.bin").read_bytes()
     target = work / "battle-chess.d80"
-    run("c1541", "-format", "battle chess,bc", "d80", target, work=work)
     image = bytearray(target.read_bytes())
     for native, track_offset in zip(sides, (0, 39)):
         for track in range(1, 36):
@@ -80,9 +78,13 @@ def build(sources, output, work):
                     image[dest + 0xa8:dest + 0xa8 + len(side_patch)] = side_patch
                 image[bam] -= 1
                 image[bam + 1 + sector // 8] &= ~(1 << (sector % 8))
-
     target.write_bytes(image)
-    run("c1541", target, "-write", "battle-chess.prg", "battle chess", work=work)
+    (work / "native-image.d80").write_bytes(image)
+
+
+def finish():
+    target = work / "battle-chess.d80"
+    image = (work / "native-image.d80").read_bytes()
     packed = bytearray(target.read_bytes())
     add_d80_credit(packed)
     for track_offset in (0, 39):
@@ -90,12 +92,12 @@ def build(sources, output, work):
             length = sectors_d64(track) * 256
             start = offset(track + track_offset, 0, sectors_d80)
             assert packed[start:start + length] == image[start:start + length]
-    output.write_bytes(packed)
+    target.write_bytes(packed)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        sys.exit(f"Usage: {Path(sys.argv[0]).name} SIDE_A.d64 SIDE_B.d64 OUTPUT.d80")
-    with tempfile.TemporaryDirectory() as directory:
-        sources = [Path(arg).resolve() for arg in sys.argv[1:3]]
-        build(sources, Path(sys.argv[3]), Path(directory))
+    actions = {'prepare': prepare, 'image': image, 'finish': finish}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=actions)
+    args = parser.parse_args()
+    actions[args.action]()

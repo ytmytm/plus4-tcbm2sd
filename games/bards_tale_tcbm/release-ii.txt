@@ -1,0 +1,34 @@
+THE BARD'S TALE II: THE DESTINY KNIGHT - PLUS/4 - TCBM2SD
+Patched by YTM/Elysium, 2026
+
+Mount bardstale2-tcbmfast.d82 on TCBM2SD device 8.
+LOAD"BARDS TALE II",8,1
+RUN
+Press Space to leave the introduction, then S to start.
+
+One writable D82 contains all four original disk sides. No disk changes
+are needed. Save characters and parties using the usual guild commands.
+The original parties are preserved; the release image has no test cheats.
+The BASIC launcher is packed with Exomizer. Directory credits are centred
+inside the 16-character filenames, between two rows of hyphens.
+
+Nine damaged sectors on original disk 3 were recovered against the C64
+Dungeon Disk side 1. One damaged combat sector on disk 4 was restored
+from its identical copies on disks 2 and 3. TCBM2SD combat requests use
+the selected embedded side, including the Fanskar encounters.
+
+The full native campaign reached all seven Wand segments, the Temple of
+Narn, the Destiny Knight transformation and the Scepter, Lagoth Zanta's
+defeat, the King's quest-complete ending and return to the Guild. The
+optional Dark Domain/Princess quest also reached its native ending.
+Validation used maximum party stats and test RAM combat immunity in
+disposable sessions. A fresh boot of the final D82 also reached the native
+ending and saved/reloaded the winning party. Driver chapter corrections
+and native quest recovery were used; no emulator snapshot was loaded in
+that run. Detailed reports and recorded inputs are in the source tree.
+
+The completed party was saved and reloaded through the native guild UI;
+writes were verified as restricted to the embedded character side.
+
+Build sources, full gameplay route and test evidence:
+games/bards_tale_tcbm

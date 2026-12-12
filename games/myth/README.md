@@ -24,8 +24,12 @@ file, as documented by Plus/4 World.
 Requires `acme`, `exomizer` and `c1541`:
 
 ```sh
-python3 games/myth/build.py myth_working.d64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.
 
 The original disk hash is checked. `startup.bin.exo` is an Exomizer raw compressed
 64 KiB RAM capture at the first `$FFD5` call from `$16AC`, with A=0, X=$8E, Y=$16,

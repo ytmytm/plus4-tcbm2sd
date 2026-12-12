@@ -22,8 +22,12 @@ states, mapped to D80 track 57. TCBM2SD's directory and DEL credits use track 39
 Requires `acme` and `c1541`:
 
 ```sh
-python3 games/tass_times_in_tonetown/build.py TassTimes-1.d64 TassTimes-2.d64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.
 
 Both source hashes are checked. Original tracks 1–35 are mapped to D80 tracks
 1–35 and 40–74 and reserved in the BAM. The original sector data remains intact;

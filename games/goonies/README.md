@@ -18,5 +18,9 @@ YaPe with a 1551 confirmed how the original passes the first key and load addres
 Use Python 3, ACME and VICE's `c1541`. The builder verifies the SHA-256 of Csory's original 1551 image.
 
 ```sh
-python3 -B build.py /path/to/GOONIES.D64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.

@@ -14,8 +14,12 @@ Use the cursor keys and Space or joystick 2 to select Spy vs Spy, Arctic Antics 
 Use Python 3, ACME, Exomizer and VICE's `c1541`.
 
 ```sh
-python3 -B build.py /path/to/spy_collection.d64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.
 
 The build verifies the original Bag 1541/1551 D64 by SHA-256. It preserves all original sector addresses and bytes on tracks 1–35. The selector stream starts at track 40, sector 0. Pi1551 mounts the D80 in TCBM2SD DOS mode.
 

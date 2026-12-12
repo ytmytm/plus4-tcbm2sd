@@ -21,8 +21,12 @@ free directory entries precede the framed, centered DEL credits.
 Requires `acme`, `exomizer` and `c1541`:
 
 ```sh
-python3 games/ingrids_back/build.py Ingrid_a.d64 Ingrid_b.d64
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.
 
 Both source hashes are checked. The initial loader and its replacement copy
 installed by the intro are patched at `$0572`. The old packed programs were

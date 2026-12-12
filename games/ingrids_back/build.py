@@ -1,37 +1,27 @@
 #!/usr/bin/env python3
-"""Build Ingrid's Back for TCBM2SD from the two original D64 sides (work in progress)."""
+"""Binary preparation and image checks for the Makefile."""
 import argparse
 import hashlib
 from pathlib import Path
-import subprocess
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parent
+work = ROOT / "build"
 sys.path.insert(0, str(ROOT.parent))
 from battle_chess.build import offset, sectors_d80
 
 HASHES = ('36030bb32ff05ac450e438f2dad83b1eeb1fa0c7ba201a84e678cdec74d263a0', '0d0efa4c98f9fd1444699a53696a7fcee96709865d342a55ecc298bda218826a')
 
-
-def run(*args, work):
-    subprocess.run(args, cwd=work, check=True)
+sources = [ROOT / name for name in ('ingrids_back_1.d64', 'ingrids_back_2.d64')]
 
 
-def build(sources, output, work):
+def prepare():
     for path, digest in zip(sources, HASHES):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected source disk: {path}")
-    for index, disk in enumerate(sources):
-        folder = work / str(index)
-        folder.mkdir()
-        run("c1541", disk.resolve(), "-extract", work=folder)
-    run("acme", ROOT / "load.asm", work=work)
     driver = (work / "named-load.bin").read_bytes()
     for name in ("loader", "intro"):
         raw = work / f"{name}-native.prg"
-        run("exomizer", "raw", "-d", "-q", "-o", raw,
-            ROOT / f"{name}-native.prg.exo", work=work)
         data = bytearray(raw.read_bytes())
         address = 0x7572 if name == "loader" else 0x5572
         start = address - int.from_bytes(data[:2], "little") + 2
@@ -44,13 +34,7 @@ def build(sources, output, work):
             data[start + 1] = 0x0d  # Modern Exomizer SYS entry.
         patched = work / f"{name}-patched.prg"
         patched.write_bytes(data)
-        run("exomizer", "sfx", "0x7400" if name == "loader" else "0x5000",
-            "-t4", "-q", "-o", work / f"{name}.prg", patched, work=work)
-
-    image_path = work / "game.d80"
-    run("c1541", "-format", "DISKIngrid's Back,l9", "d80", image_path, work=work)
-    run("c1541", image_path, "-write", work / "loader.prg", "ingrids back", work=work)
-    run("c1541", image_path, "-write", work / "intro.prg", "intro", work=work)
+    files = []
     names = {"loader", "intro"}
     for index in range(2):
         for path in sorted((work / str(index)).iterdir()):
@@ -59,8 +43,12 @@ def build(sources, output, work):
             if path.name in names:
                 raise ValueError(f"Duplicate filename: {path.name}")
             names.add(path.name)
-            run("c1541", image_path, "-write", path, path.name, work=work)
+            files.append((str(path.relative_to(work)), path.name))
+    (work / "files.txt").write_text("".join(f"{path}\t{name}\n" for path, name in files))
 
+
+def finish():
+    image_path = work / "game.d80"
     image = bytearray(image_path.read_bytes())
     track, sector = 39, 1
     while True:
@@ -87,13 +75,12 @@ def build(sources, output, work):
         entry = last + 32 * index + 2
         image[entry] = 0x80
         image[entry + 3:entry + 19] = name.center(16)
-    output.write_bytes(image)
+    image_path.write_bytes(image)
 
 
 if __name__ == "__main__":
+    actions = {'prepare': prepare, 'finish': finish}
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sources", type=Path, nargs=2)
-    parser.add_argument("--output", type=Path, default=ROOT.parent / "ingrids_back.d80")
+    parser.add_argument("action", choices=actions)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory() as directory:
-        build(args.sources, args.output, Path(directory))
+    actions[args.action]()

@@ -4,8 +4,6 @@ import argparse
 from hashlib import sha256
 from pathlib import Path
 import re
-import subprocess
-import tempfile
 
 from g64 import recover_side
 
@@ -42,19 +40,14 @@ def file_chain(image, track, sector):
 
 
 def build_boot(disks, game, work):
-    first_file, copy_start, sources, boot_ts = (
-        ((16, 0), 0x18AB, (0x19CB, 0x1ACB), (1, 1)) if game == 1 else
-        ((1, 1), 0x18AB, (0x1A0A, 0x1B0A), (3, 0))
+    first_file, copy_start, sources = (
+        ((16, 0), 0x18AB, (0x19CB, 0x1ACB)) if game == 1 else
+        ((1, 1), 0x18AB, (0x1A0A, 0x1B0A))
     )
     boot = file_chain(disks[0], *first_file)[197:]
     if boot[:8] != bytes.fromhex("a2 08 a9 0f a0 0f 20 ba"):
         raise ValueError("Unexpected Plus/4 bootstrap")
     loader = work / "loader.bin"
-    subprocess.run([
-        "acme", "-I", str(ROOT), "-f", "plain", f"-DGAME={game}",
-        f"-DBOOT_TRACK={boot_ts[0]}", f"-DBOOT_SECTOR={boot_ts[1]}",
-        "-l", str(work / "loader.labels"), "-o", str(loader), str(ROOT / "loader.asm"),
-    ], check=True)
     # Enter the original installation loop after its drive upload. The
     # standard KERNAL LOAD has already closed the file and restored vectors.
     boot[:13] = bytes.fromhex("a9 0b 8d 06 ff a9 ff 8d f3 fe 4c") + copy_start.to_bytes(2, "little")
@@ -64,10 +57,6 @@ def build_boot(disks, game, work):
     boot[address:address + len(payload)] = payload
     unpacked = work / "boot-unpacked.prg"
     unpacked.write_bytes(b"\x00\x18" + boot)
-    program = work / "boot.prg"
-    subprocess.run(["exomizer", "sfx", "6144", "-t", "4", "-n",
-                    "-o", str(program), str(unpacked)], check=True)
-    return program
 
 
 def labels(path):
@@ -129,8 +118,6 @@ def patch_game(disks, game, work):
 
     binary = work / "game_i.bin"
     symbols = work / "game_i.labels"
-    subprocess.run(["acme", "-I", str(ROOT), "-f", "plain", "-l", str(symbols),
-                    "-o", str(binary), str(ROOT / "game_i.asm")], check=True)
     symbols = labels(symbols)
     payload = binary.read_bytes()
     base = symbols["read_overlay"]
@@ -213,18 +200,35 @@ def recover_ii_combat(disks):
     disks[3][start:start + 256] = copies[0]
 
 
-def build_image(disks, game, work, c64_dungeon_side1=None):
-    geometry = D80 if game == 1 else D80 * 2
-    kind = "d80" if game == 1 else "d82"
-    name = "bards tale" if game == 1 else "bards tale ii"
-    program = build_boot(disks, game, work)
+def prepare(game):
+    work = ROOT / "build" / str(game)
+    if game == 1:
+        disks = [(ROOT.parent / "bards_tale_i" / name).read_bytes()
+                 for name in ("bards_tale_a.d64", "bards_tale_b.g64")]
+        disks[1] = recover_side(disks[1], D64)
+    else:
+        disks = [(ROOT.parent / "bards_tale_ii" / f"Bard's Tale II - disk {number}.d64").read_bytes()
+                 for number in range(1, 5)]
+    if any(len(disk) != 174848 for disk in disks):
+        raise ValueError("Expected 35-track source disks")
+    build_boot(disks, game, work)
     disks = [bytearray(disk) for disk in disks]
     patch_game(disks, game, work)
     if game == 2:
-        recover_ii_dungeon_side(disks[2], c64_dungeon_side1)
+        reference = (ROOT / "Bard's Tale II (Dungeon Disk side 1).d64").read_bytes()
+        recover_ii_dungeon_side(disks[2], reference)
         recover_ii_combat(disks)
+    for number, disk in enumerate(disks, 1):
+        (work / f"side-{number}.bin").write_bytes(disk)
+
+
+def image(game):
+    geometry = D80 if game == 1 else D80 * 2
+    kind = "d80" if game == 1 else "d82"
+    work = ROOT / "build" / str(game)
     target = work / f"bardstale{game}-tcbmfast.{kind}"
-    subprocess.run(["c1541", "-format", name + ",bt", kind, str(target)], check=True)
+    count = 2 if game == 1 else 4
+    disks = [(work / f"side-{number}.bin").read_bytes() for number in range(1, count + 1)]
     image = bytearray(target.read_bytes())
     for disk, track_offset in zip(disks, SIDE_OFFSETS):
         for track, sectors in enumerate(D64, start=1):
@@ -241,7 +245,15 @@ def build_image(disks, game, work, c64_dungeon_side1=None):
                 image[byte] &= ~mask
                 image[bam] -= 1
     target.write_bytes(image)
-    subprocess.run(["c1541", "-attach", str(target), "-write", str(program), name], check=True)
+
+
+def finish(game):
+    geometry = D80 if game == 1 else D80 * 2
+    kind = "d80" if game == 1 else "d82"
+    work = ROOT / "build" / str(game)
+    target = work / f"bardstale{game}-tcbmfast.{kind}"
+    count = 2 if game == 1 else 4
+    disks = [(work / f"side-{number}.bin").read_bytes() for number in range(1, count + 1)]
     packed = bytearray(target.read_bytes())
     # The boot PRG occupies the first slot of the new directory on track 39.
     directory = offset(geometry, 39, 1)
@@ -257,36 +269,12 @@ def build_image(disks, game, work, c64_dungeon_side1=None):
             size = sectors * 256
             assert packed[dest:dest + size] == disk[start:start + size], (track, track_offset)
     target.write_bytes(packed)
-    return target
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("game", type=int, choices=(1, 2))
-    parser.add_argument("disks", nargs="+", type=Path, help="I: boot D64 and protected G64; II: four original D64s")
-    parser.add_argument("--c64-dungeon-side1", type=Path,
-                        help="II: C64 Dungeon Disk side 1 for full track 23 recovery")
-    parser.add_argument("-o", "--output", required=True, type=Path)
-    args = parser.parse_args()
-    sources = args.disks.copy()
-    if args.c64_dungeon_side1:
-        if args.game != 2:
-            parser.error("--c64-dungeon-side1 applies to The Bard's Tale II")
-        sources.append(args.c64_dungeon_side1)
-    if args.output.resolve() in {path.resolve() for path in sources}:
-        parser.error("Choose an output path different from the source images")
-    disks = [path.read_bytes() for path in args.disks]
-    if len(disks) != (2 if args.game == 1 else 4):
-        parser.error("Supply all original disk sides in order")
-    if args.game == 1:
-        disks[1] = recover_side(disks[1], D64)
-    if any(len(disk) != 174848 for disk in disks):
-        parser.error("Expected 35-track source disks")
-    reference = args.c64_dungeon_side1.read_bytes() if args.c64_dungeon_side1 else None
-    with tempfile.TemporaryDirectory() as temp:
-        target = build_image(disks, args.game, Path(temp), reference)
-        args.output.write_bytes(target.read_bytes())
 
 
 if __name__ == "__main__":
-    main()
+    actions = {"prepare": prepare, "image": image, "finish": finish}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=actions)
+    parser.add_argument("game", type=int, choices=(1, 2))
+    args = parser.parse_args()
+    actions[args.action](args.game)

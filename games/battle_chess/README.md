@@ -20,8 +20,12 @@ Patch TCBM2SD: Maciej „YTM/Elysium” Witkowiak.
 Wymaga Pythona 3, ACME i `c1541` z VICE. Użyj obu obrazów 1551 z wersji Ceekaya. Skrypt sprawdza ich sumy SHA-256 i zachowuje wejściowe D64.
 
 ```sh
-python3 build.py /ścieżka/battle_chess_1551_a.d64 /ścieżka/battle_chess_1551_b.d64 ../battle_chess.d80
+make
 ```
+
+Run this from this directory. The source D64 images are included in the
+repository. Make runs the build tools. `build.py` handles binary patches and
+image layout. `make clean` removes the intermediate `build/` directory.
 
 ## Dostęp do dysku
 

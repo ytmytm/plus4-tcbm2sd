@@ -1,0 +1,23 @@
+THE BARD'S TALE I - PLUS/4 - TCBM2SD
+Patched by YTM/Elysium, 2026
+
+Mount bardstale1-tcbmfast.d80 on TCBM2SD device 8.
+LOAD"BARDS TALE",8,1
+RUN
+Press Space to leave the introduction, then S to start.
+
+One writable D80 contains both original disk sides. No disk changes are
+needed. Character saves use the usual guild commands on the same image.
+The original parties are preserved; the release image has no test cheats.
+
+The protected character side was recovered from the G64. Two original
+Plus/4 conversion errors in Mangar's Tower are also fixed: the level-3
+riddle now reveals the stairs, and the level-5 geometric gate opens when
+the three silver shapes are owned. The launcher is packed with Exomizer.
+
+A full native victory on this image was tested through the TCBM2SD-enabled
+VICE backend, with maximum party stats in the disposable test session.
+Mangar was defeated, Kylearan's quest-complete message was checked and
+the reward received. The Plus/4 ending leaves the party in the tower.
+
+Build sources and the full gameplay route: games/bards_tale_tcbm.

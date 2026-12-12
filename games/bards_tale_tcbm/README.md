@@ -20,21 +20,22 @@ game file.
 
 ## Build
 
-Run from this directory with Python 3, ACME, Exomizer and VICE's `c1541`.
-Exomizer packs the BASIC launcher for Plus/4. The inputs are the original
-Plus/4 releases. For I, use the boot D64 and the protected
-character G64 from the 2025 recovery. For II, pass the four D64s in order.
+Run from this directory with Python 3, ACME, Exomizer, VICE's `c1541`
+and `sha256sum`:
 
 ```sh
-python3 build.py 1 /path/to/bards_tale_a.d64 /path/to/bards_tale_b.g64 \
-    -o bardstale1-tcbmfast.d80
-
-python3 build.py 2 /path/to/"Bard's Tale II - disk "{1,2,3,4}.d64 \
-    -o bardstale2-tcbmfast.d82
+make
 ```
 
-To recover all damaged Dark Domain events in II, add
-`--c64-dungeon-side1 "/path/to/Bard's Tale II (Dungeon Disk side 1).d64"`.
+The repository includes the original boot D64 and protected character G64 for I,
+all four Plus/4 D64s for II, and the C64 Dungeon Disk side 1 used for recovery.
+`sources.sha256` verifies these inputs. Make runs the assembler, compression and
+disk tools. Python handles GCR recovery, binary patches, sector layout and
+reproducible ZIP packaging. `make clean` removes `build/`.
+
+The build recreates both TCBM2SD ZIPs and both original-loader fix ZIPs in the
+parent `games` directory. The player notes in `release-i.txt` and `release-ii.txt`
+are included in the TCBM2SD packages.
 
 The Make Disk path in I is disabled because it writes an entire floppy.
 The combined image already contains the writable character disk.
@@ -77,10 +78,10 @@ fixes above are included. Only the two operand bytes and their GCR checksums
 changed. The original loader, protected headers and Make Disk utility are
 intact. Use a writable copy of side B. Both corrected sectors match the
 completed D80 campaign image. The original-loader edition has not had a
-full playthrough. To rebuild from the extracted 2025 `bards_tale(fixed).zip`:
+full playthrough. The checked-in originals come from the 2025 `bards_tale(fixed).zip`. To rebuild only the original-loader fix:
 
 ```sh
-python3 repair_g64.py /path/to/plus4-disks Bards_Tale_I-fixed-g64.zip
+make ../Bards_Tale_I-fixed-g64.zip
 ```
 
 II keeps the `$0200` to `$FB00` loader ABI throughout. The original
@@ -102,10 +103,10 @@ sector numbers on track 23. Two physical blocks have sector ID 13 and
 the exact payload repeated across the damaged D64. The archive identifies
 this G64 as an attempt to recover the protected disks. [Plus/4 archive](https://www.zimmers.net/anonftp/pub/cbm/plus4/Games/misc/b/Bards_Tale_II_d64.zip)
 
-For the other damaged Dark Domain events, pass the C64 **Dungeon Disk
-side 1** D64 using `--c64-dungeon-side1`. The builder verifies the reference
-track and restores the exact sectors, including the Dark Lord and the
-continuation of the princess encounter. The source images are read only.
+For the other damaged Dark Domain events, the Makefile uses the included
+C64 **Dungeon Disk side 1** D64. The builder verifies the reference track and
+restores the exact sectors, including the Dark Lord and the continuation of
+the princess encounter. The source images are read only.
 
 [Bards_Tale_II-fixed-d64.zip](../Bards_Tale_II-fixed-d64.zip?raw=true) contains
 the four Plus/4 D64 images with nine sectors recovered on disk 3 and
@@ -119,8 +120,7 @@ gameplay on the repaired D64s still requires verification.
 To reproduce the archive, run the following command from this directory.
 
 ```sh
-python3 repair_d64.py /path/to/plus4-disks \
-    "/path/to/Bard's Tale II (Dungeon Disk side 1).d64" /path/to/output.zip
+make ../Bards_Tale_II-fixed-d64.zip
 ```
 
 ## VICE regression test
