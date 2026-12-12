@@ -1,6 +1,6 @@
 # Grand Prix Circuit · TCBM2SD
 
-Mount the D80 in TCBM2SD on device 8 on a PAL Plus/4. [Download Grand Prix Circuit (D80)](../grand_prix_circuit.d80?raw=true)
+Mount the writable D80 on device 8 with TCBM2SD or Pi1551 on a PAL Plus/4. [Download Grand Prix Circuit (D80)](../grand_prix_circuit.d80?raw=true)
 
 ```basic
 LOAD"GRAND PRIX",8
@@ -15,6 +15,19 @@ at `$0314` to a temporary handler. This prevents a freeze at `LOADING` if
 an interrupt fires after the car menu reuses `$0340` and before the race
 loader installs its own handler there.
 
+## Driving
+
+Hold **I** for a few seconds until the engine starts. Press **Shift+3**
+to engage first gear, then release Shift and keep holding **3** to accelerate.
+Use **Z/X** to steer and **W** to brake. Press **Esc** to end Practice
+and **Space** to advance through the results.
+
+The results screen saves lap records directly to the original single-sector
+files because Pi1551 rejects overwriting them with `@:name,S`. The build
+records their sector addresses, so keep the files in their original positions
+on the D80. The results loader also restores TCBMFAST and the temporary
+IRQ handler when it reloads the car menu.
+
 ## Verification
 
 YaPe with a 1551 was used to trace the original boot. In VICE with the
@@ -22,6 +35,13 @@ TCBM2SD backend, the regression test starts from a cold boot, selects
 McLaren and Practice, enters a driver name, replaces the lap count with
 `5` and presses Shift. The test checks that the game loads `K,S` and
 reaches the cockpit on [Canada](tests/canada.png) and [Brazil](tests/brazil.png).
+
+In VICE with the Pi1551 backend, the restart test exits Practice with Esc,
+advances through both results screens and checks that the game saves the
+record sector and reloads `W,S` through TCBMFAST. It then selects McLaren
+again in the [car menu](tests/return.png), checks that the driver name and
+five laps are still set, and starts a [second session](tests/restart.png)
+without resetting the computer.
 
 ## Building
 

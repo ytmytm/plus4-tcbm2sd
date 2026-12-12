@@ -26,7 +26,7 @@ the D81 format.
 | [Ghosts 'n Goblins Arcade](ghosts_n_goblins/) | [D64](ghosts_n_goblins-tcbm.d64?raw=true) | — | [Page](https://plus4world.powweb.com/software/Ghosts_N_Goblins_Arcade_Version) | |
 | [Giana Sisters](giana_sisters/) | [D64](giana_sisters-tcbm.d64?raw=true) | [D64](giana_sisters-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Giana_Sisters) | |
 | [Gnome Ranger](gnome_ranger/) | — | [D80](gnome_ranger.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Gnome_Ranger) | **D80 — no disk swapping required.** Both sides, all three parts and pictures in one image, with fast loading and native disk saves. |
-| [Grand Prix Circuit](grand_prix_circuit/) | — | [D80](grand_prix_circuit.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Grand_Prix_Circuit) | Original car and circuit menus. |
+| [Grand Prix Circuit](grand_prix_circuit/) | — | [D80](grand_prix_circuit.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Grand_Prix_Circuit) | Hold **I** to start the engine, press **Shift+3** for first gear, then hold **3** to accelerate. |
 | [Ingrid's Back](ingrids_back/) | — | [D80](ingrids_back.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Ingrids_Back) | **D80 — no disk swapping required.** Both sides, all three parts and pictures in one image, with fast loading and native disk saves. |
 | [Laser Squad II](laser_squad_ii/) | — | [D80](laser_squad_ii.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Laser_Squad_II) | Five scenarios, fast loading and standard TCBM saves. |
 | [Lemmings](lemmings/) | [D64](lemmings-tcbm.d64?raw=true) | [D64](lemmings-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Lemmings) | |

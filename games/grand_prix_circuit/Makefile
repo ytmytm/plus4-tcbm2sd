@@ -29,6 +29,10 @@ all: ../grand_prix_circuit.d80
 		done < files.txt; \
 		$(C1541) grand-prix.d80 "$$@"; \
 	}
+	$(PYTHON) build.py records
+	cd build && $(ACME) "$(ROOT)/results.asm"
+	$(PYTHON) build.py results
+	cd build && $(C1541) grand-prix.d80 -write i-patched "i,s"
 	cp build/grand-prix.d80 $@
 
 clean:
