@@ -9,9 +9,17 @@ RUN
 
 The boot opens the original scenario menu after initializing the unpacked game from the 1992 disk. All five scenarios are on the D80. The disk startup screens are skipped.
 
+## Keyboard deployment
+
+Choose **2 (Keyboard)**. Use **Q/A** for up/down, **O/P** for left/right and **Space** for fire.
+
+In *The Assassins*, the blue **D** squares near the starting cursor belong to the opposing side. As Player 1, hold **O** to move about 16 squares left to the red **D** squares. Press **Space** on a free red **D** to place the soldier. The next name appears automatically. Repeat for the rest of the squad. Press **Space** at each "PRESS FIRE TO CONTINUE" prompt to start turn 1.
+
+## Disk access
+
 Mission and save-slot reads use TCBMFAST. Saving uses the KERNAL's standard TCBM protocol. Saved games use the one-character slot names the game requests when loading. The directory reserves seven slots before the credits.
 
-VICE with the TCBM2SD backend verified loading The Assassins, reaching armour selection, and writing and reloading save slot 1.
+VICE with the TCBM2SD backend verified loading The Assassins, deploying the full squad and starting turn 1, and writing and reloading save slot 1.
 
 ## Source and credits
 
