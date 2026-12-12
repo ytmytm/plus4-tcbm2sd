@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Enter Skara Brae with *YO",
+    "keys": "sa*yo=e",
+    "state": {
+      "north": 15,
+      "east": 25,
+      "facing": 1,
+      "area": 0,
+      "overlay": 1
+    },
+    "prepare_party": true
+  },
+  {
+    "name": "Temple of the Mad God",
+    "keys": "j=======j===j=======l==l==j==j=",
+    "state": {
+      "north": 16,
+      "east": 18,
+      "area": 0
+    },
+    "wait_polls": 512,
+    "flee": true
+  },
+  {
+    "name": "Enter Catacombs with TARJAN",
+    "keys": "starjan=",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1,
+      "overlay": 4
+    },
+    "text": "There are stairs here",
+    "wait_polls": 512
+  },
+  {
+    "name": "Teleport across Catacombs, level 1",
+    "keys": "nc5apar=+++++++++++++++ ++++++++++++++++  n",
+    "state": {
+      "north": 15,
+      "east": 16,
+      "area": 1,
+      "overlay": 4
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the stairs to Catacombs, level 2",
+    "keys": "=ll=",
+    "state": {
+      "north": 15,
+      "east": 16,
+      "area": 1,
+      "overlay": 4
+    },
+    "text": "There are stairs here, going down",
+    "wait_polls": 512
+  },
+  {
+    "name": "Descend to Catacombs, level 2",
+    "keys": "y",
+    "state": {
+      "north": 15,
+      "east": 16,
+      "area": 1,
+      "overlay": 5
+    },
+    "text": "There are stairs here, going up",
+    "wait_polls": 512
+  },
+  {
+    "name": "Teleport across Catacombs, level 2",
+    "keys": "nc5apar=------- -----  n",
+    "state": {
+      "north": 8,
+      "east": 11,
+      "area": 1,
+      "overlay": 5
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the stairs to Catacombs, level 3",
+    "keys": "=ll=",
+    "state": {
+      "north": 8,
+      "east": 11,
+      "area": 1,
+      "overlay": 5
+    },
+    "text": "There are stairs here, going down",
+    "wait_polls": 512
+  },
+  {
+    "name": "Descend to Catacombs, level 3",
+    "keys": "y",
+    "state": {
+      "north": 8,
+      "east": 11,
+      "area": 1,
+      "overlay": 6
+    },
+    "text": "There are stairs here, going up",
+    "wait_polls": 512
+  }
+]

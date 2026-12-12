@@ -1,0 +1,1507 @@
+[
+  {
+    "name": "Enter Skara Brae with *YO",
+    "keys": "sa*yo=e",
+    "state": {
+      "north": 15,
+      "east": 25,
+      "facing": 1,
+      "area": 0,
+      "overlay": 1
+    },
+    "prepare_party": true
+  },
+  {
+    "name": "Temple of the Mad God",
+    "keys": "j=======j===j=======l==l==j==j=",
+    "state": {
+      "north": 16,
+      "east": 18,
+      "area": 0
+    },
+    "wait_polls": 512,
+    "flee": true
+  },
+  {
+    "name": "Enter Catacombs with TARJAN",
+    "keys": "starjan=",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1,
+      "overlay": 4
+    },
+    "text": "There are stairs here",
+    "wait_polls": 512
+  },
+  {
+    "name": "Teleport across Catacombs, level 1",
+    "keys": "nc5apar=+++++++++++++++ ++++++++++++++++  n",
+    "state": {
+      "north": 15,
+      "east": 16,
+      "area": 1,
+      "overlay": 4
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the stairs to Catacombs, level 2",
+    "keys": "=ll=",
+    "state": {
+      "north": 15,
+      "east": 16,
+      "area": 1,
+      "overlay": 4
+    },
+    "text": "There are stairs here, going down",
+    "wait_polls": 512
+  },
+  {
+    "name": "Descend to Catacombs, level 2",
+    "keys": "y",
+    "state": {
+      "north": 15,
+      "east": 16,
+      "area": 1,
+      "overlay": 5
+    },
+    "text": "There are stairs here, going up",
+    "wait_polls": 512
+  },
+  {
+    "name": "Teleport across Catacombs, level 2",
+    "keys": "nc5apar=------- -----  n",
+    "state": {
+      "north": 8,
+      "east": 11,
+      "area": 1,
+      "overlay": 5
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the stairs to Catacombs, level 3",
+    "keys": "=ll=",
+    "state": {
+      "north": 8,
+      "east": 11,
+      "area": 1,
+      "overlay": 5
+    },
+    "text": "There are stairs here, going down",
+    "wait_polls": 512
+  },
+  {
+    "name": "Descend to Catacombs, level 3",
+    "keys": "y",
+    "state": {
+      "north": 8,
+      "east": 11,
+      "area": 1,
+      "overlay": 6
+    },
+    "text": "There are stairs here, going up",
+    "wait_polls": 512
+  },
+  {
+    "name": "Leave Catacombs 3 entry stairs",
+    "state": {},
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Defeat King Aildrek and earn the Eye",
+    "state": {
+      "north": 19,
+      "east": 20,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        19,
+        20
+      ],
+      "portals": [
+        [
+          0,
+          21,
+          10,
+          7
+        ],
+        [
+          16,
+          21,
+          14,
+          21
+        ],
+        [
+          21,
+          15,
+          13,
+          17
+        ],
+        [
+          20,
+          19,
+          8,
+          11
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    "items": [
+      119
+    ],
+    "fight": true,
+    "wait_polls": 512
+  },
+  {
+    "name": "Return to Catacombs entry",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1
+    },
+    "keys": "c5apar=------------------- -------------------- -- n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Return to the Mad God temple",
+    "state": {},
+    "keys": "y",
+    "wait_polls": 512
+  },
+  {
+    "name": "Leave the temple",
+    "state": {},
+    "keys": "e",
+    "wait_polls": 512
+  },
+  {
+    "name": "Walk to Harkyns Castle",
+    "state": {
+      "north": 24,
+      "east": 4,
+      "area": 0
+    },
+    "directions": "NNWWWWNNNWWNNWWWSSSWWNNNNNWW",
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter Harkyns Castle",
+    "state": {},
+    "keys": "t",
+    "wait_polls": 512
+  },
+  {
+    "name": "Refuse the Harkyn exit stairs",
+    "state": {},
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the Crystal Sword room",
+    "state": {
+      "north": 0,
+      "east": 20,
+      "area": 1
+    },
+    "keys": "c5apar= ++++++++++++++++++++  n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Take the Crystal Sword",
+    "state": {},
+    "directions": "W",
+    "items": [
+      113
+    ],
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach Harkyns stairs",
+    "state": {
+      "north": 18,
+      "east": 0,
+      "area": 1
+    },
+    "keys": "c5apar=++++++++++++++++++ -------------------  n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Find the stairs to Harkyn 2",
+    "state": {},
+    "directions": "N",
+    "wait_polls": 512
+  },
+  {
+    "name": "Climb to Harkyn 2",
+    "state": {},
+    "keys": "y",
+    "wait_polls": 512
+  },
+  {
+    "name": "Refuse return stairs",
+    "state": {},
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Meet the wizened man",
+    "state": {
+      "north": 9,
+      "east": 9,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        9,
+        9
+      ],
+      "portals": [
+        [
+          17,
+          12,
+          3,
+          6
+        ],
+        [
+          5,
+          18,
+          16,
+          4
+        ],
+        [
+          5,
+          11,
+          3,
+          10
+        ],
+        [
+          9,
+          10,
+          0,
+          1
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          0
+        ],
+        [
+          0,
+          19
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Choose to answer the wizened man",
+    "state": {},
+    "keys": "a",
+    "wait_polls": 512
+  },
+  {
+    "name": "Answer VAMPIRE",
+    "state": {},
+    "keys": "vampire=",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the Silver Square room",
+    "state": {
+      "north": 0,
+      "east": 1,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        0,
+        1
+      ],
+      "portals": [
+        [
+          17,
+          12,
+          3,
+          6
+        ],
+        [
+          5,
+          18,
+          16,
+          4
+        ],
+        [
+          5,
+          11,
+          3,
+          10
+        ],
+        [
+          9,
+          10,
+          0,
+          1
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          9
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          0,
+          19
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Take the Silver Square",
+    "state": {},
+    "directions": "W",
+    "items": [
+      122
+    ],
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the portal to Harkyn 3",
+    "state": {
+      "north": 19,
+      "east": 19,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        19,
+        19
+      ],
+      "portals": [
+        [
+          17,
+          12,
+          3,
+          6
+        ],
+        [
+          5,
+          18,
+          16,
+          4
+        ],
+        [
+          5,
+          11,
+          3,
+          10
+        ],
+        [
+          9,
+          10,
+          0,
+          1
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          9
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          0,
+          19
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Cast Major Levitation in Harkyn",
+    "state": {},
+    "keys": "c5male=",
+    "wait_polls": 512
+  },
+  {
+    "name": "Levitate up to Harkyn 3",
+    "state": {
+      "area": 1,
+      "dungeon_level": 3
+    },
+    "keys": "e",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the Mad Gods statue",
+    "state": {
+      "north": 1,
+      "east": 20,
+      "area": 1
+    },
+    "keys": "c5apar=------------------ +  n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Meet the Mad Gods statue",
+    "state": {},
+    "directions": "E",
+    "wait_polls": 512
+  },
+  {
+    "name": "Approach with the Eye and defeat the Mad God",
+    "state": {
+      "area": 0
+    },
+    "fight": true,
+    "keys": "a  ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter Kylearans Amber Tower",
+    "state": {
+      "north": 27,
+      "east": 27,
+      "area": 0
+    },
+    "directions": "SW",
+    "wait_polls": 512
+  },
+  {
+    "name": "Climb Kylearans Tower",
+    "state": {},
+    "keys": "t",
+    "wait_polls": 512
+  },
+  {
+    "name": "Refuse Kylearans exit",
+    "state": {},
+    "prepare_party": true,
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach Kylearans first Magic Mouth",
+    "state": {
+      "north": 10,
+      "east": 13,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        10,
+        13
+      ],
+      "portals": [
+        [
+          0,
+          19,
+          1,
+          1
+        ],
+        [
+          1,
+          19,
+          21,
+          21
+        ],
+        [
+          19,
+          19,
+          12,
+          11
+        ],
+        [
+          17,
+          15,
+          20,
+          15
+        ],
+        [
+          18,
+          14,
+          1,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          2,
+          12
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          20,
+          2
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Answer STONE GOLEM",
+    "state": {},
+    "keys": "stone golem=",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach Kylearans second Magic Mouth",
+    "state": {
+      "north": 2,
+      "east": 12,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        2,
+        12
+      ],
+      "portals": [
+        [
+          0,
+          19,
+          1,
+          1
+        ],
+        [
+          1,
+          19,
+          21,
+          21
+        ],
+        [
+          19,
+          19,
+          12,
+          11
+        ],
+        [
+          17,
+          15,
+          20,
+          15
+        ],
+        [
+          18,
+          14,
+          1,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          10,
+          13
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          20,
+          2
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Answer SINISTER",
+    "state": {},
+    "keys": "sinister=",
+    "wait_polls": 512
+  },
+  {
+    "name": "Find the Silver Triangle",
+    "state": {
+      "north": 20,
+      "east": 2,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        20,
+        2
+      ],
+      "portals": [
+        [
+          0,
+          19,
+          1,
+          1
+        ],
+        [
+          1,
+          19,
+          21,
+          21
+        ],
+        [
+          19,
+          19,
+          12,
+          11
+        ],
+        [
+          17,
+          15,
+          20,
+          15
+        ],
+        [
+          18,
+          14,
+          1,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          10,
+          13
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "items": [
+      124
+    ],
+    "wait_polls": 512
+  },
+  {
+    "name": "Equip the Crystal Sword",
+    "state": {},
+    "equip_item": 113,
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the Crystal Golem",
+    "state": {
+      "north": 1,
+      "east": 4,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        1,
+        4
+      ],
+      "portals": [
+        [
+          0,
+          19,
+          1,
+          1
+        ],
+        [
+          1,
+          19,
+          21,
+          21
+        ],
+        [
+          19,
+          19,
+          12,
+          11
+        ],
+        [
+          17,
+          15,
+          20,
+          15
+        ],
+        [
+          18,
+          14,
+          1,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          10,
+          13
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          20,
+          2
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Defeat the Crystal Golem",
+    "state": {},
+    "fight": true,
+    "keys": "f ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach Kylearan",
+    "state": {
+      "north": 13,
+      "east": 17,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        13,
+        17
+      ],
+      "portals": [
+        [
+          0,
+          19,
+          1,
+          1
+        ],
+        [
+          1,
+          19,
+          21,
+          21
+        ],
+        [
+          19,
+          19,
+          12,
+          11
+        ],
+        [
+          17,
+          15,
+          20,
+          15
+        ],
+        [
+          18,
+          14,
+          1,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          10,
+          13
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Hear Kylearans counsel 1",
+    "state": {},
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Hear Kylearans counsel 2",
+    "state": {},
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Hear Kylearans counsel 3",
+    "state": {},
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Hear Kylearans counsel 4",
+    "state": {},
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Hear Kylearans counsel 5",
+    "state": {},
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Hear Kylearans counsel 6",
+    "state": {},
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Check the earned Onyx Key",
+    "state": {},
+    "items": [
+      112
+    ],
+    "wait_polls": 512
+  },
+  {
+    "name": "Take Kylearans return teleporter",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1
+    },
+    "directions": "N",
+    "wait_polls": 512
+  },
+  {
+    "name": "Read Kylearans return stairs",
+    "state": {},
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Leave Kylearans dungeon",
+    "state": {},
+    "keys": "y",
+    "wait_polls": 512
+  },
+  {
+    "name": "Exit the Amber Tower",
+    "state": {
+      "north": 28,
+      "east": 27,
+      "area": 0
+    },
+    "keys": "e",
+    "wait_polls": 512
+  },
+  {
+    "name": "Finish the Amber Tower exit",
+    "state": {
+      "north": 28,
+      "east": 27,
+      "area": 0
+    },
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the Samurai gate",
+    "state": {
+      "north": 6,
+      "east": 27,
+      "area": 0
+    },
+    "directions": "ESSWSSSSWWSSSSSSSSSSSEESSSSS",
+    "wait_polls": 512
+  },
+  {
+    "name": "Defeat the Samurai guard",
+    "state": {},
+    "fight": true,
+    "keys": "a",
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter the Scarlet Bard",
+    "state": {
+      "north": 5,
+      "east": 28,
+      "area": 0
+    },
+    "directions": "SE",
+    "wait_polls": 512
+  },
+  {
+    "name": "Order wine and enter the Cellars",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1
+    },
+    "prepare_party": true,
+    "keys": "o3w",
+    "wait_polls": 512
+  },
+  {
+    "name": "Refuse the Cellar exit stairs",
+    "state": {},
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the sewer exit beneath Mangar",
+    "state": {
+      "north": 16,
+      "east": 17,
+      "area": 1
+    },
+    "keys": "c5apar=++++++++++++++++ +++++++++++++++++ +++ n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Take the long stairs beneath Mangar",
+    "state": {},
+    "keys": "y",
+    "wait_polls": 512
+  },
+  {
+    "name": "Leave the sewer portal",
+    "state": {
+      "north": 2,
+      "east": 1,
+      "area": 0
+    },
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter Mangars Tower",
+    "state": {
+      "north": 2,
+      "east": 2,
+      "area": 0
+    },
+    "directions": "E",
+    "wait_polls": 512
+  },
+  {
+    "name": "Climb into Mangars Tower",
+    "state": {},
+    "keys": "t",
+    "wait_polls": 512
+  },
+  {
+    "name": "Refuse the Tower exit stairs",
+    "state": {},
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Find the perseverance Magic Mouth",
+    "state": {
+      "north": 13,
+      "east": 20,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        13,
+        20
+      ],
+      "portals": [
+        [
+          6,
+          7,
+          20,
+          7
+        ],
+        [
+          18,
+          0,
+          11,
+          0
+        ],
+        [
+          3,
+          8,
+          2,
+          8
+        ]
+      ],
+      "avoid": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter Mangar level 2 through the mouth",
+    "state": {
+      "area": 1,
+      "dungeon_level": 2
+    },
+    "keys": " ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the Silver Circle mouth",
+    "state": {
+      "north": 15,
+      "east": 4,
+      "area": 1
+    },
+    "keys": "c5apar=++ ----------------  n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Answer CIRCLE and earn the final shape",
+    "state": {},
+    "items": [
+      123
+    ],
+    "keys": "circle=",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the seven-word Magic Mouth",
+    "state": {
+      "north": 4,
+      "east": 10,
+      "area": 1
+    },
+    "keys": "c5apar=----------- ++++++ + n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Speak the seven words",
+    "state": {},
+    "keys": "lie=with=passion=and=be=forever=damned=",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the revealed stairs to Mangar 4",
+    "state": {
+      "north": 9,
+      "east": 3,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        9,
+        3
+      ],
+      "portals": [
+        [
+          3,
+          6,
+          3,
+          14
+        ],
+        [
+          10,
+          19,
+          10,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          10
+        ]
+      ]
+    },
+    "text": "There are stairs here, going up",
+    "wait_polls": 512
+  },
+  {
+    "name": "Climb to Mangar 4",
+    "state": {
+      "area": 1,
+      "dungeon_level": 4
+    },
+    "keys": "y",
+    "wait_polls": 512
+  },
+  {
+    "name": "Refuse the return to Mangar 3",
+    "state": {},
+    "keys": "n",
+    "wait_polls": 512
+  },
+  {
+    "name": "Turn the walls into doors",
+    "state": {
+      "north": 20,
+      "east": 3,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        20,
+        3
+      ],
+      "portals": [
+        [
+          10,
+          17,
+          3,
+          15
+        ],
+        [
+          10,
+          21,
+          18,
+          20
+        ],
+        [
+          16,
+          11,
+          20,
+          2
+        ],
+        [
+          20,
+          1,
+          14,
+          12
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          3
+        ]
+      ]
+    },
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach Mangars final portal",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        0,
+        0
+      ],
+      "portals": [
+        [
+          10,
+          17,
+          3,
+          15
+        ],
+        [
+          10,
+          21,
+          18,
+          20
+        ],
+        [
+          16,
+          11,
+          20,
+          2
+        ],
+        [
+          20,
+          1,
+          14,
+          12
+        ]
+      ],
+      "avoid": [
+        [
+          20,
+          3
+        ],
+        [
+          9,
+          3
+        ]
+      ]
+    },
+    "prepare_party": true,
+    "wait_polls": 512
+  },
+  {
+    "name": "Cast Major Levitation in Mangar",
+    "state": {},
+    "keys": "c5male=",
+    "wait_polls": 512
+  },
+  {
+    "name": "Levitate to Mangar 5",
+    "state": {
+      "area": 1,
+      "dungeon_level": 5
+    },
+    "keys": "e",
+    "wait_polls": 512
+  },
+  {
+    "name": "Reach the boiling pool",
+    "state": {
+      "north": 10,
+      "east": 21,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        10,
+        21
+      ],
+      "portals": [
+        [
+          0,
+          2,
+          0,
+          10
+        ],
+        [
+          1,
+          16,
+          1,
+          13
+        ],
+        [
+          2,
+          21,
+          16,
+          0
+        ],
+        [
+          12,
+          4,
+          15,
+          0
+        ],
+        [
+          10,
+          4,
+          15,
+          0
+        ],
+        [
+          11,
+          1,
+          15,
+          0
+        ]
+      ],
+      "avoid": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "text": "pool of boiling liquid",
+    "wait_polls": 512
+  },
+  {
+    "name": "Dive into the pool",
+    "state": {
+      "north": 6,
+      "east": 10,
+      "area": 1
+    },
+    "keys": "d",
+    "wait_polls": 512
+  },
+  {
+    "name": "Open the gate with all three silver shapes",
+    "state": {
+      "north": 15,
+      "east": 10,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        15,
+        10
+      ],
+      "portals": [
+        [
+          0,
+          2,
+          0,
+          10
+        ],
+        [
+          1,
+          16,
+          1,
+          13
+        ],
+        [
+          2,
+          21,
+          16,
+          0
+        ],
+        [
+          12,
+          4,
+          15,
+          0
+        ],
+        [
+          10,
+          4,
+          15,
+          0
+        ],
+        [
+          11,
+          1,
+          15,
+          0
+        ]
+      ],
+      "avoid": [
+        [
+          1,
+          20
+        ],
+        [
+          10,
+          21
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    "items": [
+      122,
+      123,
+      124
+    ],
+    "wait_polls": 512
+  },
+  {
+    "name": "Pass the geometric gate",
+    "state": {
+      "north": 16,
+      "east": 10,
+      "area": 1
+    },
+    "directions": "N",
+    "wait_polls": 512
+  },
+  {
+    "name": "Enter Mangars antechamber",
+    "state": {
+      "north": 20,
+      "east": 10,
+      "area": 1
+    },
+    "navigate": {
+      "target": [
+        20,
+        10
+      ],
+      "portals": [
+        [
+          0,
+          2,
+          0,
+          10
+        ],
+        [
+          1,
+          16,
+          1,
+          13
+        ],
+        [
+          2,
+          21,
+          16,
+          0
+        ],
+        [
+          12,
+          4,
+          15,
+          0
+        ],
+        [
+          10,
+          4,
+          15,
+          0
+        ],
+        [
+          11,
+          1,
+          15,
+          0
+        ]
+      ],
+      "avoid": [
+        [
+          15,
+          10
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          10,
+          21
+        ]
+      ]
+    },
+    "prepare_party": true,
+    "wait_polls": 512
+  },
+  {
+    "name": "Defeat Mangar and witness the native ending",
+    "state": {
+      "battle_flag": 0
+    },
+    "fight": true,
+    "text": "Your quest in Skara Brae is now finished",
+    "keys": "  ",
+    "wait_polls": 512
+  },
+  {
+    "name": "Receive Kylearans reward and finish the ending",
+    "state": {
+      "north": 19,
+      "east": 10,
+      "area": 1,
+      "battle_flag": 0
+    },
+    "text": "vanishes",
+    "keys": "   ",
+    "wait_polls": 512
+  }
+]

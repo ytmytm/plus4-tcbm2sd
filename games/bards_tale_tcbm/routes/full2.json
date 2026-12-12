@@ -1,0 +1,9060 @@
+[
+  {
+    "name": "Load the original A TEAM in Tangramayne",
+    "state": {
+      "north": 8,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "prepare_party": true,
+    "combat_magic": false,
+    "keys": "sa*a team="
+  },
+  {
+    "name": "Save Flashhand in the guild to free a quest slot",
+    "state": {},
+    "wait_polls": 32,
+    "member": "FLASHHAND",
+    "keys": "r@"
+  },
+  {
+    "name": "Leave the Tangramayne guild",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Exit Tangramayne into the wilderness",
+    "state": {
+      "north": 23,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "WW"
+  },
+  {
+    "name": "Teleport to the guild in Ephesus",
+    "state": {
+      "area": 0
+    },
+    "wait_polls": 32,
+    "cast": "apar=++ n"
+  },
+  {
+    "name": "Leave the Ephesus guild",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Enter the Temple of Darkness",
+    "state": {
+      "north": 7,
+      "east": 8,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        8
+      ],
+      "city": {
+        "size": 16,
+        "blocked": [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            10
+          ],
+          [
+            13,
+            11
+          ],
+          [
+            13,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            15,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "Take the stairs into The Tombs",
+    "state": {
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "keys": "t"
+  },
+  {
+    "name": "Refuse the Tombs exit",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Cross the first floor of The Tombs",
+    "state": {
+      "north": 20,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=++++++++++++++++++++ ++++++++++++++++++  n"
+  },
+  {
+    "name": "Reach the portal to Tombs 2",
+    "state": {
+      "north": 20,
+      "east": 19,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        20,
+        19
+      ],
+      "portals": [
+        [
+          11,
+          15,
+          13,
+          0
+        ],
+        [
+          12,
+          12,
+          13,
+          0
+        ],
+        [
+          2,
+          11,
+          18,
+          15
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Descend through the Tombs portal",
+    "state": {
+      "area": 1,
+      "dungeon_level": 2
+    },
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Visit the Masterkey merchant",
+    "state": {
+      "north": 10,
+      "east": 8,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        10,
+        8
+      ],
+      "portals": [
+        [
+          2,
+          16,
+          2,
+          13
+        ],
+        [
+          0,
+          13,
+          0,
+          10
+        ],
+        [
+          2,
+          10,
+          2,
+          7
+        ],
+        [
+          0,
+          7,
+          0,
+          4
+        ],
+        [
+          2,
+          4,
+          2,
+          1
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Buy the Masterkey from the merchant",
+    "state": {},
+    "wait_polls": 32,
+    "member": "GOLDENMOUTH",
+    "keys": "b@"
+  },
+  {
+    "name": "Leave the Masterkey merchant",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Equip the purchased Masterkey",
+    "state": {},
+    "wait_polls": 32,
+    "equip_item": 110
+  },
+  {
+    "name": "Reach the stairs to Tombs 3",
+    "state": {
+      "north": 16,
+      "east": 10,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        16,
+        10
+      ],
+      "portals": [
+        [
+          2,
+          16,
+          2,
+          13
+        ],
+        [
+          0,
+          13,
+          0,
+          10
+        ],
+        [
+          2,
+          10,
+          2,
+          7
+        ],
+        [
+          0,
+          7,
+          0,
+          4
+        ],
+        [
+          2,
+          4,
+          2,
+          1
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Descend into Tombs 3",
+    "state": {
+      "dungeon_level": 3,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back up",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Visit the staff riddle",
+    "state": {
+      "north": 0,
+      "east": 13,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        0,
+        13
+      ],
+      "portals": [
+        [
+          4,
+          21,
+          10,
+          3
+        ],
+        [
+          16,
+          21,
+          16,
+          5
+        ],
+        [
+          17,
+          17,
+          17,
+          18
+        ],
+        [
+          16,
+          18,
+          16,
+          14
+        ],
+        [
+          1,
+          14,
+          3,
+          14
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Answer the staff riddle",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "old="
+  },
+  {
+    "name": "Enter the first Death Snare",
+    "state": {
+      "north": 10,
+      "east": 3,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        10,
+        3
+      ],
+      "portals": [
+        [
+          4,
+          21,
+          10,
+          3
+        ],
+        [
+          16,
+          21,
+          16,
+          5
+        ],
+        [
+          17,
+          17,
+          17,
+          18
+        ],
+        [
+          16,
+          18,
+          16,
+          14
+        ],
+        [
+          1,
+          14,
+          3,
+          14
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Acknowledge the first Death Snare",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Find the Old Warrior",
+    "state": {
+      "north": 11,
+      "east": 10,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        11,
+        10
+      ],
+      "portals": [
+        [
+          4,
+          21,
+          10,
+          3
+        ],
+        [
+          16,
+          21,
+          16,
+          5
+        ],
+        [
+          17,
+          17,
+          17,
+          18
+        ],
+        [
+          16,
+          18,
+          16,
+          14
+        ],
+        [
+          1,
+          14,
+          3,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          12
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          10,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Recruit the Old Warrior",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "a"
+  },
+  {
+    "name": "Fight the Toxic Giant",
+    "state": {
+      "north": 7,
+      "east": 10,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        10
+      ],
+      "portals": [
+        [
+          4,
+          21,
+          10,
+          3
+        ],
+        [
+          16,
+          21,
+          16,
+          5
+        ],
+        [
+          17,
+          17,
+          17,
+          18
+        ],
+        [
+          16,
+          18,
+          16,
+          14
+        ],
+        [
+          1,
+          14,
+          3,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          8
+        ]
+      ]
+    },
+    "fight": true
+  },
+  {
+    "name": "Challenge the Toxic Giant",
+    "state": {},
+    "wait_polls": 32,
+    "fight": true,
+    "items": [
+      112
+    ],
+    "keys": "f"
+  },
+  {
+    "name": "Leave the Toxic Giant encounter",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Give the quest Torch to the Old Warrior",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 112,
+      "to": "OLD WARRIOR"
+    }
+  },
+  {
+    "name": "Reach the poison fountain",
+    "state": {
+      "north": 9,
+      "east": 12,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        9,
+        12
+      ],
+      "portals": [
+        [
+          4,
+          21,
+          10,
+          3
+        ],
+        [
+          16,
+          21,
+          16,
+          5
+        ],
+        [
+          17,
+          17,
+          17,
+          18
+        ],
+        [
+          16,
+          18,
+          16,
+          14
+        ],
+        [
+          1,
+          14,
+          3,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Let the Old Warrior drink the poison",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "6e"
+  },
+  {
+    "name": "Place the poisoned Old Warrior at the front",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n6012345_"
+  },
+  {
+    "name": "Return to the first snare judge",
+    "state": {},
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        10,
+        3
+      ],
+      "portals": [
+        [
+          4,
+          21,
+          10,
+          3
+        ],
+        [
+          16,
+          21,
+          16,
+          5
+        ],
+        [
+          17,
+          17,
+          17,
+          18
+        ],
+        [
+          16,
+          18,
+          16,
+          14
+        ],
+        [
+          1,
+          14,
+          3,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Read the snare judge result",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Approach the first segment chamber",
+    "state": {
+      "north": 10,
+      "east": 9,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        10,
+        9
+      ],
+      "portals": [
+        [
+          4,
+          21,
+          10,
+          3
+        ],
+        [
+          16,
+          21,
+          16,
+          5
+        ],
+        [
+          17,
+          17,
+          17,
+          18
+        ],
+        [
+          16,
+          18,
+          16,
+          14
+        ],
+        [
+          1,
+          14,
+          3,
+          14
+        ]
+      ],
+      "avoid": [
+        [
+          9,
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Collect the first Destiny Wand segment",
+    "state": {},
+    "wait_polls": 32,
+    "directions": "W",
+    "items": [
+      119
+    ]
+  },
+  {
+    "name": "Acknowledge the first segment",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Keep the first segment before releasing the Old Warrior",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 119,
+      "to": "GOLDENMOUTH"
+    }
+  },
+  {
+    "name": "Release the Old Warrior after completing his quest",
+    "state": {},
+    "wait_polls": 32,
+    "member": "OLD WARRIOR",
+    "keys": "d@"
+  },
+  {
+    "name": "Travel to Fanskar with the native Dreamspell",
+    "state": {
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "cast": "zzgo=2"
+  },
+  {
+    "name": "Refuse the Fanskar entry stairs",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Approach Fanskar\u2019s throne room",
+    "state": {
+      "north": 21,
+      "east": 19,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        19
+      ],
+      "portals": [
+        [
+          21,
+          21,
+          9,
+          10
+        ],
+        [
+          17,
+          4,
+          17,
+          7
+        ],
+        [
+          10,
+          13,
+          5,
+          13
+        ]
+      ],
+      "avoid": [
+        [
+          21,
+          20
+        ],
+        [
+          21,
+          21
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Confront Fanskar",
+    "state": {
+      "north": 21,
+      "east": 20,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "directions": "E",
+    "fight": true,
+    "combat_magic": true
+  },
+  {
+    "name": "Enter the second Death Snare",
+    "state": {
+      "north": 9,
+      "east": 11,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        9,
+        11
+      ],
+      "portals": [
+        [
+          21,
+          21,
+          9,
+          10
+        ],
+        [
+          17,
+          4,
+          17,
+          7
+        ],
+        [
+          10,
+          13,
+          5,
+          13
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Choose the left door",
+    "state": {
+      "north": 5,
+      "east": 13,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "directions": "NEE"
+  },
+  {
+    "name": "Collect the second Destiny Wand segment",
+    "state": {},
+    "wait_polls": 32,
+    "directions": "WWW",
+    "items": [
+      119,
+      120
+    ]
+  },
+  {
+    "name": "Acknowledge the second segment",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Leave Fanskar\u2019s anti-magic snare",
+    "state": {
+      "north": 9,
+      "east": 5
+    },
+    "wait_polls": 32,
+    "directions": "WNNNNWWWW"
+  },
+  {
+    "name": "Travel to Dargoth with the native Dreamspell",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "cast": "zzgo=3"
+  },
+  {
+    "name": "Refuse the Dargoth entry stairs",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Approach the Dargoth 1 stairs",
+    "state": {
+      "north": 18,
+      "east": 20,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=++++++++++++++++++ ++++++++++++++++++++  n"
+  },
+  {
+    "name": "Reach the Dargoth 2 stairs",
+    "state": {
+      "north": 18,
+      "east": 21,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        18,
+        21
+      ],
+      "portals": [
+        [
+          3,
+          6,
+          14,
+          6
+        ],
+        [
+          8,
+          17,
+          19,
+          6
+        ],
+        [
+          19,
+          0,
+          19,
+          11
+        ],
+        [
+          14,
+          11,
+          3,
+          0
+        ],
+        [
+          4,
+          12,
+          17,
+          21
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Climb to Dargoth 2",
+    "state": {
+      "dungeon_level": 2
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back down",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Approach the Dargoth 2 stairs",
+    "state": {
+      "north": 20,
+      "east": 12,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=++ ---------  n"
+  },
+  {
+    "name": "Reach the Dargoth 3 stairs",
+    "state": {
+      "north": 20,
+      "east": 13,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        20,
+        13
+      ],
+      "portals": [
+        [
+          5,
+          16,
+          1,
+          14
+        ],
+        [
+          1,
+          7,
+          18,
+          7
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Climb to Dargoth 3",
+    "state": {
+      "dungeon_level": 3
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back to Dargoth 2",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Reach the third-floor magic mouth",
+    "state": {
+      "north": 6,
+      "east": 2,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=-------------- -----------  n"
+  },
+  {
+    "name": "Answer the three-word riddle",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "earth=compassed=fountain="
+  },
+  {
+    "name": "Levitate to climb the Dargoth portal",
+    "state": {},
+    "wait_polls": 32,
+    "cast": "levi="
+  },
+  {
+    "name": "Reach the unlocked Dargoth portal",
+    "state": {
+      "north": 9,
+      "east": 2,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        9,
+        2
+      ],
+      "portals": [
+        [
+          21,
+          20,
+          21,
+          1
+        ],
+        [
+          20,
+          20,
+          20,
+          17
+        ],
+        [
+          3,
+          19,
+          8,
+          19
+        ],
+        [
+          5,
+          17,
+          10,
+          17
+        ],
+        [
+          13,
+          17,
+          13,
+          11
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Climb the Dargoth portal",
+    "state": {
+      "dungeon_level": 4
+    },
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Reach the Dargoth 5 stairs",
+    "state": {
+      "north": 19,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        19,
+        18
+      ],
+      "portals": [
+        [
+          10,
+          21,
+          11,
+          21
+        ],
+        [
+          11,
+          18,
+          9,
+          18
+        ],
+        [
+          6,
+          18,
+          3,
+          18
+        ],
+        [
+          18,
+          15,
+          0,
+          15
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Climb to Dargoth 5",
+    "state": {
+      "dungeon_level": 5
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back to Dargoth 4",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Confront Dargoth",
+    "state": {
+      "north": 20,
+      "east": 0,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        20,
+        0
+      ],
+      "portals": [
+        [
+          12,
+          9,
+          5,
+          20
+        ],
+        [
+          6,
+          18,
+          4,
+          20
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          19,
+          2,
+          20
+        ],
+        [
+          0,
+          21,
+          5,
+          0
+        ],
+        [
+          1,
+          1,
+          5,
+          0
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          18
+        ],
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    "fight": true
+  },
+  {
+    "name": "Acknowledge Dargoth encounter",
+    "state": {},
+    "wait_polls": 32,
+    "fight": true,
+    "keys": " "
+  },
+  {
+    "name": "Visit the ten-word riddle",
+    "state": {
+      "north": 12,
+      "east": 9,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        12,
+        9
+      ],
+      "portals": [
+        [
+          12,
+          9,
+          5,
+          20
+        ],
+        [
+          6,
+          18,
+          4,
+          20
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          19,
+          2,
+          20
+        ],
+        [
+          0,
+          21,
+          5,
+          0
+        ],
+        [
+          1,
+          1,
+          5,
+          0
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          18
+        ],
+        [
+          20,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Speak the ten-word sequence",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "water=lie=slave=gold=hate=rooster=large=early=bard=women="
+  },
+  {
+    "name": "Find the Havok dagger",
+    "state": {
+      "north": 0,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        0,
+        1
+      ],
+      "portals": [
+        [
+          12,
+          9,
+          5,
+          20
+        ],
+        [
+          6,
+          18,
+          4,
+          20
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          19,
+          2,
+          20
+        ],
+        [
+          0,
+          21,
+          5,
+          0
+        ],
+        [
+          1,
+          1,
+          5,
+          0
+        ]
+      ],
+      "avoid": [
+        [
+          12,
+          9
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          19,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer the battlecry riddle",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "havok="
+  },
+  {
+    "name": "Approach the third segment",
+    "state": {
+      "north": 5,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        5,
+        18
+      ],
+      "portals": [
+        [
+          12,
+          9,
+          5,
+          20
+        ],
+        [
+          6,
+          18,
+          4,
+          20
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          19,
+          2,
+          20
+        ],
+        [
+          0,
+          21,
+          5,
+          0
+        ],
+        [
+          1,
+          1,
+          5,
+          0
+        ]
+      ],
+      "avoid": [
+        [
+          0,
+          1
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          19,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Collect the third Destiny Wand segment",
+    "state": {},
+    "wait_polls": 32,
+    "directions": "W",
+    "items": [
+      119,
+      120,
+      121
+    ]
+  },
+  {
+    "name": "Acknowledge the third segment",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Travel to the Maze of Dread",
+    "state": {
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "cast": "zzgo=4"
+  },
+  {
+    "name": "Refuse the Maze entry stairs",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Reach the Maze elevator",
+    "state": {
+      "north": 1,
+      "east": 21,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=+ +++++++++++++++++++++  n"
+  },
+  {
+    "name": "Ride the native elevator to Maze 3",
+    "state": {
+      "dungeon_level": 3
+    },
+    "wait_polls": 32,
+    "keys": "3e"
+  },
+  {
+    "name": "Enter the fourth Death Snare",
+    "state": {
+      "north": 16,
+      "east": 4,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        16,
+        4
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          1,
+          21
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Read the fourth Death Snare greeting",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Visit the Master Alchemist 1/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 1/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 1/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 1/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 2/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 2/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 2/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 2/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 3/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 3/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 3/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 3/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 4/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 4/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 4/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 4/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 5/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 5/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 5/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 5/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 6/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 6/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 6/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 6/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 7/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 7/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 7/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 7/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 8/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 8/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 8/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 8/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 9/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 9/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 9/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 9/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Visit the Master Alchemist 10/10",
+    "state": {
+      "north": 21,
+      "east": 6,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        6
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Accept the Alchemist vial 10/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Reach the Endurable mouth 10/10",
+    "state": {
+      "north": 17,
+      "east": 7,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          19,
+          7
+        ],
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer ENDURABLE 10/10",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "endurable="
+  },
+  {
+    "name": "Approach the fourth segment chamber",
+    "state": {
+      "north": 19,
+      "east": 10,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        19,
+        7
+      ],
+      "portals": [
+        [
+          8,
+          17,
+          16,
+          4
+        ],
+        [
+          16,
+          2,
+          19,
+          2
+        ]
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Enter the fourth segment chamber",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        20,
+        10
+      ],
+      "avoid": [
+        [
+          8,
+          17
+        ]
+      ]
+    },
+    "items": [
+      119,
+      120,
+      121,
+      122
+    ]
+  },
+  {
+    "name": "Acknowledge the fourth segment",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Leave the fourth fragment ward",
+    "state": {
+      "north": 18,
+      "east": 10
+    },
+    "wait_polls": 32,
+    "directions": "S"
+  },
+  {
+    "name": "Return to the Maze entrance",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=------------------ ---------- -- n"
+  },
+  {
+    "name": "Leave the Maze dungeon",
+    "state": {
+      "north": 14,
+      "east": 11,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Dismiss the Maze entrance riddle",
+    "state": {
+      "north": 13,
+      "east": 11,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": "unknown=e"
+  },
+  {
+    "name": "Return from the Maze to the Guild",
+    "state": {
+      "north": 8,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "cast": "apar=+ n"
+  },
+  {
+    "name": "Leave the Tangramayne Guild for Kazdek",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Return to the wilderness for Kazdek",
+    "state": {
+      "north": 23,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "WW"
+  },
+  {
+    "name": "Visit the stone man Kazdek",
+    "state": {
+      "north": 19,
+      "east": 25,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "SSSSSWWWWWWWWWN"
+  },
+  {
+    "name": "Wake Kazdek and speak his name",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "skazdek= "
+  },
+  {
+    "name": "Leave Kazdek with his quest item",
+    "state": {},
+    "wait_polls": 32,
+    "items": [
+      115
+    ],
+    "keys": "e"
+  },
+  {
+    "name": "Keep Kazdek\u2019s item with the quest party",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 115,
+      "to": "GUAMA BAPTER"
+    }
+  },
+  {
+    "name": "Travel to the Corinth Guild",
+    "state": {
+      "area": 0
+    },
+    "wait_polls": 32,
+    "cast": "apar=+++++ n"
+  },
+  {
+    "name": "Save Strong Dwarf at the Guild",
+    "state": {},
+    "wait_polls": 32,
+    "member": "STRONG DWARF",
+    "keys": "r@"
+  },
+  {
+    "name": "Save Sir Noble at the Guild",
+    "state": {},
+    "wait_polls": 32,
+    "member": "SIR NOBLE",
+    "keys": "r@"
+  },
+  {
+    "name": "Leave the Corinth Guild",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Visit the Corinth Review Board",
+    "state": {
+      "north": 12,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        12,
+        2
+      ],
+      "city": {
+        "size": 16,
+        "blocked": [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            14,
+            11
+          ],
+          [
+            14,
+            13
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            10
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "Train Gandalf as an Archmage",
+    "state": {},
+    "wait_polls": 32,
+    "member": "GANDALF",
+    "prepare_party": true,
+    "keys": "c@a "
+  },
+  {
+    "name": "Train Guama Bapter as an Archmage",
+    "state": {},
+    "wait_polls": 32,
+    "member": "GUAMA BAPTER",
+    "prepare_party": true,
+    "keys": "c@a "
+  },
+  {
+    "name": "Leave the Review Board",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Enter Oscon Fortress",
+    "state": {
+      "north": 13,
+      "east": 8,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        8
+      ],
+      "city": {
+        "size": 16,
+        "blocked": [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            14,
+            11
+          ],
+          [
+            14,
+            13
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            10
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "Take the Oscon Fortress stairs",
+    "state": {
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "keys": "t"
+  },
+  {
+    "name": "Refuse the Oscon entrance stairs",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Visit the first Oscon magic mouth",
+    "state": {
+      "north": 7,
+      "east": 3,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=+++++++ +++  n"
+  },
+  {
+    "name": "Answer FIRE KRILL SILENCE",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "fire=krill=silence="
+  },
+  {
+    "name": "Approach the Oscon 2 stairs",
+    "state": {
+      "north": 11,
+      "east": 10,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "cast": "apar=++++ +++++++  n"
+  },
+  {
+    "name": "Reach the Oscon 2 stairs",
+    "state": {
+      "north": 12,
+      "east": 10,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        12,
+        10
+      ],
+      "portals": [
+        [
+          18,
+          0,
+          18,
+          11
+        ],
+        [
+          0,
+          14,
+          0,
+          16
+        ],
+        [
+          16,
+          15,
+          2,
+          16
+        ],
+        [
+          8,
+          1,
+          18,
+          1
+        ],
+        [
+          18,
+          12,
+          4,
+          13
+        ],
+        [
+          8,
+          21,
+          20,
+          21
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Climb to Oscon 2",
+    "state": {
+      "dungeon_level": 2
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back to Oscon 1",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Visit the Last Destroyer",
+    "state": {
+      "north": 20,
+      "east": 21,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        20,
+        21
+      ],
+      "portals": [
+        [
+          6,
+          6,
+          0,
+          6
+        ],
+        [
+          4,
+          0,
+          4,
+          15
+        ],
+        [
+          5,
+          15,
+          17,
+          15
+        ],
+        [
+          17,
+          21,
+          17,
+          6
+        ],
+        [
+          12,
+          0,
+          6,
+          15
+        ],
+        [
+          9,
+          16,
+          11,
+          6
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Confront the Last Destroyer",
+    "state": {},
+    "wait_polls": 32,
+    "fight": true,
+    "keys": "adervak="
+  },
+  {
+    "name": "Reach the Oscon 3 stairs",
+    "state": {
+      "north": 21,
+      "east": 0,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        21,
+        0
+      ],
+      "portals": [
+        [
+          6,
+          6,
+          0,
+          6
+        ],
+        [
+          4,
+          0,
+          4,
+          15
+        ],
+        [
+          5,
+          15,
+          17,
+          15
+        ],
+        [
+          17,
+          21,
+          17,
+          6
+        ],
+        [
+          12,
+          0,
+          6,
+          15
+        ],
+        [
+          9,
+          16,
+          11,
+          6
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Climb to Oscon 3",
+    "state": {
+      "dungeon_level": 3
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back to Oscon 2",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Find the STILL magic mouth",
+    "state": {
+      "north": 12,
+      "east": 2,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        12,
+        2
+      ],
+      "portals": [
+        [
+          3,
+          1,
+          5,
+          1
+        ],
+        [
+          6,
+          1,
+          2,
+          1
+        ],
+        [
+          17,
+          15,
+          17,
+          10
+        ],
+        [
+          17,
+          9,
+          14,
+          13
+        ],
+        [
+          15,
+          13,
+          17,
+          12
+        ],
+        [
+          18,
+          12,
+          19,
+          10
+        ],
+        [
+          19,
+          9,
+          17,
+          17
+        ],
+        [
+          9,
+          16,
+          21,
+          16
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Answer STILL",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "still="
+  },
+  {
+    "name": "Reach the Oscon 4 stairs",
+    "state": {
+      "north": 14,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        14,
+        1
+      ],
+      "portals": [
+        [
+          3,
+          1,
+          5,
+          1
+        ],
+        [
+          6,
+          1,
+          2,
+          1
+        ],
+        [
+          17,
+          15,
+          17,
+          10
+        ],
+        [
+          17,
+          9,
+          14,
+          13
+        ],
+        [
+          15,
+          13,
+          17,
+          12
+        ],
+        [
+          18,
+          12,
+          19,
+          10
+        ],
+        [
+          19,
+          9,
+          17,
+          17
+        ],
+        [
+          9,
+          16,
+          21,
+          16
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Climb to Oscon 4",
+    "state": {
+      "dungeon_level": 4
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back to Oscon 3",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Reach the Oscon Death Snare",
+    "state": {
+      "north": 14,
+      "east": 11,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        14,
+        11
+      ],
+      "portals": [
+        [
+          10,
+          10,
+          14,
+          11
+        ],
+        [
+          12,
+          9,
+          16,
+          13
+        ]
+      ],
+      "avoid": [
+        [
+          5,
+          20
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Visit the Paper statue",
+    "state": {
+      "north": 14,
+      "east": 8,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        14,
+        8
+      ],
+      "portals": [
+        [
+          10,
+          10,
+          14,
+          11
+        ],
+        [
+          12,
+          9,
+          16,
+          13
+        ]
+      ],
+      "avoid": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Name and recruit Paper",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "spaper=e"
+  },
+  {
+    "name": "Visit the Scissor statue",
+    "state": {
+      "north": 14,
+      "east": 14,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        14,
+        14
+      ],
+      "portals": [
+        [
+          10,
+          10,
+          14,
+          11
+        ],
+        [
+          12,
+          9,
+          16,
+          13
+        ]
+      ],
+      "avoid": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Name and recruit Scissor",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "sscissor=e"
+  },
+  {
+    "name": "Visit the Rock statue",
+    "state": {
+      "north": 11,
+      "east": 11,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        11,
+        11
+      ],
+      "portals": [
+        [
+          10,
+          10,
+          14,
+          11
+        ],
+        [
+          12,
+          9,
+          16,
+          13
+        ]
+      ],
+      "avoid": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Name and recruit Rock",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "srock=e"
+  },
+  {
+    "name": "Arrange the statues Rock Paper Scissor first",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n6450123_"
+  },
+  {
+    "name": "Show Rock Paper Scissor to the magic mouth",
+    "state": {
+      "north": 17,
+      "east": 11,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        17,
+        11
+      ],
+      "portals": [
+        [
+          10,
+          10,
+          14,
+          11
+        ],
+        [
+          12,
+          9,
+          16,
+          13
+        ]
+      ],
+      "avoid": [
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Read the statue snare result",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Collect the fifth Destiny Wand segment",
+    "state": {
+      "north": 10,
+      "east": 11,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        10,
+        11
+      ],
+      "portals": [
+        [
+          10,
+          10,
+          14,
+          11
+        ],
+        [
+          12,
+          9,
+          16,
+          13
+        ]
+      ],
+      "avoid": [
+        [
+          17,
+          11
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    },
+    "items": [
+      119,
+      120,
+      122,
+      123
+    ]
+  },
+  {
+    "name": "Acknowledge the fifth segment",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Keep the fifth segment before releasing Rock",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 123,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Release Rock",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "d0"
+  },
+  {
+    "name": "Release Paper",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "d0"
+  },
+  {
+    "name": "Release Scissor",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "d0"
+  },
+  {
+    "name": "Confront Oscon",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        5,
+        20
+      ],
+      "avoid": [
+        [
+          10,
+          10
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    },
+    "fight": true
+  },
+  {
+    "name": "Return to the Guild after defeating Oscon",
+    "state": {
+      "north": 8,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "cast": "sasp="
+  },
+  {
+    "name": "Restore Strong Dwarf from the Guild roster",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "astrong dwarf="
+  },
+  {
+    "name": "Restore Sir Noble from the Guild roster",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "asir noble="
+  },
+  {
+    "name": "Prepare the full party for Grey Crypt",
+    "state": {},
+    "wait_polls": 32,
+    "prepare_party": true,
+    "items": [
+      119,
+      120,
+      121,
+      122,
+      123
+    ]
+  },
+  {
+    "name": "Put the three fighters first for Grey Crypt",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n145230_"
+  },
+  {
+    "name": "Leave the Guild for Grey Crypt",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Exit Tangramayne for Grey Crypt",
+    "state": {
+      "north": 23,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "WW"
+  },
+  {
+    "name": "Walk to Grey Crypt",
+    "state": {
+      "north": 31,
+      "east": 8,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "NNNNENEEEEENENENNWWS"
+  },
+  {
+    "name": "Name the crypt and enter it",
+    "state": {
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "combat_magic": false,
+    "keys": "grey=t"
+  },
+  {
+    "name": "Refuse the Grey Crypt entrance stairs",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Find the Sphinx in Grey Crypt",
+    "state": {
+      "north": 7,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        1
+      ],
+      "portals": [
+        [
+          5,
+          3,
+          13,
+          3
+        ],
+        [
+          13,
+          16,
+          5,
+          16
+        ],
+        [
+          15,
+          21,
+          11,
+          21
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Answer WIZE ONE",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "wize one="
+  },
+  {
+    "name": "Reach the stairs to Grey Crypt 2",
+    "state": {
+      "north": 18,
+      "east": 0,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        18,
+        0
+      ],
+      "portals": [
+        [
+          5,
+          3,
+          13,
+          3
+        ],
+        [
+          13,
+          16,
+          5,
+          16
+        ],
+        [
+          15,
+          21,
+          11,
+          21
+        ]
+      ],
+      "avoid": [
+        [
+          7,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Descend to Grey Crypt 2",
+    "state": {
+      "dungeon_level": 2
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Refuse the stairs back to Grey Crypt 1",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Enter the Grey Crypt Death Snare",
+    "state": {
+      "north": 8,
+      "east": 11,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        8,
+        11
+      ],
+      "portals": [
+        [
+          0,
+          12,
+          8,
+          20
+        ],
+        [
+          8,
+          12,
+          0,
+          20
+        ],
+        [
+          6,
+          0,
+          8,
+          11
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 1/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        21
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 1/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 2/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        2,
+        14
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 2/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 3/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        11
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 3/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 4/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        6,
+        14
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 4/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 5/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        21
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 5/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 6/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        2,
+        18
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 6/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 7/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        11
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 7/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 1/3 visit 8/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        6,
+        18
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 1/3 visit 8/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 1/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        21
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 1/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 2/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        2,
+        14
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 2/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 3/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        11
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 3/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 4/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        6,
+        14
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 4/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 5/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        21
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 5/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 6/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        2,
+        18
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 6/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 7/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        11
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 7/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 2/3 visit 8/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        6,
+        18
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 2/3 visit 8/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 1/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        21
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 1/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 2/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        2,
+        14
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 2/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 3/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        11
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 3/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 4/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        6,
+        14
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 4/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 5/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        21
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 5/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 6/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        2,
+        18
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 6/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 7/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        4,
+        11
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 7/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Grey Crypt sequence 3/3 visit 8/8",
+    "state": {},
+    "wait_polls": 32,
+    "visit": {
+      "target": [
+        6,
+        18
+      ],
+      "avoid": [
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          6,
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Acknowledge Grey Crypt sequence 3/3 visit 8/8",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Check the sixth Destiny Wand segment",
+    "state": {},
+    "wait_polls": 32,
+    "items": [
+      119,
+      120,
+      121,
+      122,
+      123,
+      124
+    ]
+  },
+  {
+    "name": "Climb back to Grey Crypt 1",
+    "state": {
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Return to the Grey Crypt exit",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        0,
+        0
+      ],
+      "portals": [
+        [
+          5,
+          3,
+          13,
+          3
+        ],
+        [
+          13,
+          16,
+          5,
+          16
+        ],
+        [
+          15,
+          21,
+          11,
+          21
+        ]
+      ],
+      "avoid": [
+        [
+          7,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Leave Grey Crypt",
+    "state": {
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Dismiss the Grey Crypt statue\u2019s repeated question",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "unknown="
+  },
+  {
+    "name": "Leave the crypt doorway",
+    "state": {},
+    "wait_polls": 32,
+    "combat_magic": true,
+    "keys": "e"
+  },
+  {
+    "name": "Travel to the Colosse Guild",
+    "state": {
+      "area": 0
+    },
+    "wait_polls": 32,
+    "cast": "apar=++++ n"
+  },
+  {
+    "name": "Leave the Colosse Guild",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Visit the Strange Mage in Colosse",
+    "state": {
+      "north": 13,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        2
+      ],
+      "city": {
+        "size": 16,
+        "blocked": [
+          [
+            15,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            15,
+            4
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            13
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            14,
+            13
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            9
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "Answer FREEZE and PLEASE",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "freeze=please="
+  },
+  {
+    "name": "Enter the Destiny Stone",
+    "state": {
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "keys": "t"
+  },
+  {
+    "name": "Refuse the Destiny Stone entry stairs",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "n"
+  },
+  {
+    "name": "Visit the fiery-sphere mage",
+    "state": {
+      "north": 16,
+      "east": 8,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        16,
+        8
+      ],
+      "portals": [
+        [
+          20,
+          6,
+          20,
+          10
+        ],
+        [
+          6,
+          8,
+          13,
+          16
+        ],
+        [
+          11,
+          13,
+          6,
+          16
+        ],
+        [
+          4,
+          19,
+          1,
+          12
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Answer NEAR",
+    "state": {
+      "north": 13,
+      "east": 8
+    },
+    "wait_polls": 32,
+    "keys": "near="
+  },
+  {
+    "name": "Read the Dreamspell inscription",
+    "state": {
+      "north": 9,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        9,
+        18
+      ],
+      "portals": [
+        [
+          20,
+          6,
+          20,
+          10
+        ],
+        [
+          6,
+          8,
+          13,
+          16
+        ],
+        [
+          11,
+          13,
+          6,
+          16
+        ],
+        [
+          4,
+          19,
+          1,
+          12
+        ]
+      ],
+      "avoid": [
+        [
+          16,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Reach Destiny Stone 2 stairs",
+    "state": {
+      "north": 3,
+      "east": 17,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        3,
+        17
+      ],
+      "portals": [
+        [
+          20,
+          6,
+          20,
+          10
+        ],
+        [
+          6,
+          8,
+          13,
+          16
+        ],
+        [
+          11,
+          13,
+          6,
+          16
+        ],
+        [
+          4,
+          19,
+          1,
+          12
+        ]
+      ],
+      "avoid": [
+        [
+          16,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Climb to Destiny Stone 2",
+    "state": {
+      "dungeon_level": 2
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Confront the bronze-shield knight statue",
+    "state": {
+      "north": 4,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        4,
+        18
+      ],
+      "portals": [
+        [
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          20,
+          2
+        ],
+        [
+          21,
+          0,
+          21,
+          19
+        ]
+      ],
+      "avoid": []
+    },
+    "fight": true
+  },
+  {
+    "name": "Examine and fight the knight statue",
+    "state": {},
+    "wait_polls": 32,
+    "fight": true,
+    "keys": "e"
+  },
+  {
+    "name": "Leave the knight statue",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "l"
+  },
+  {
+    "name": "Enter the portal to Destiny Stone 3",
+    "state": {
+      "north": 3,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        3,
+        18
+      ],
+      "portals": [
+        [
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          20,
+          2
+        ],
+        [
+          21,
+          0,
+          21,
+          19
+        ]
+      ],
+      "avoid": []
+    }
+  },
+  {
+    "name": "Enter the last Death Snare",
+    "state": {
+      "north": 4,
+      "east": 9,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        4,
+        9
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Visit the STORM FISTS riddle",
+    "state": {
+      "north": 13,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        1
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Take the wrong-answer teleport to the Zen Master",
+    "state": {
+      "north": 12,
+      "east": 9
+    },
+    "wait_polls": 32,
+    "keys": "unknown="
+  },
+  {
+    "name": "Hear the Zen Master poem",
+    "state": {
+      "north": 10,
+      "east": 8,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        10,
+        8
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Read the remaining poem pages",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "  "
+  },
+  {
+    "name": "Free the Zen Master",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "zen master= "
+  },
+  {
+    "name": "Visit the GALE riddle",
+    "state": {
+      "north": 12,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        12,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          10,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer GALE and receive the ring",
+    "state": {},
+    "wait_polls": 32,
+    "items": [
+      116
+    ],
+    "keys": "gale= "
+  },
+  {
+    "name": "Give the ring to Zen Master",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 116,
+      "to": "ZEN MASTER"
+    }
+  },
+  {
+    "name": "Put Zen Master at the front",
+    "state": {},
+    "wait_polls": 32,
+    "prepare_party": true,
+    "keys": "n6012345_"
+  },
+  {
+    "name": "Heal the Zen Master",
+    "state": {},
+    "wait_polls": 32,
+    "cast": "rest="
+  },
+  {
+    "name": "Reach the maze entrance",
+    "state": {
+      "north": 7,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Complete Destiny maze 1/7",
+    "state": {
+      "north": 8,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "SSSWNWWWWNEEEENWN",
+    "prepare_party": true
+  },
+  {
+    "name": "Take the teleport after maze 1/7",
+    "state": {
+      "north": 4,
+      "east": 9
+    },
+    "wait_polls": 32,
+    "directions": "N"
+  },
+  {
+    "name": "Return to STORM FISTS before maze 2/7",
+    "state": {
+      "north": 13,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        1
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer STORM FISTS for maze 2/7",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "storm fists="
+  },
+  {
+    "name": "Return to the entrance for maze 2/7",
+    "state": {
+      "north": 7,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Complete Destiny maze 2/7",
+    "state": {
+      "north": 8,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "SSSWWWWWWNNWNEESSEENWNEEN",
+    "prepare_party": true
+  },
+  {
+    "name": "Take the teleport after maze 2/7",
+    "state": {
+      "north": 4,
+      "east": 9
+    },
+    "wait_polls": 32,
+    "directions": "N"
+  },
+  {
+    "name": "Return to STORM FISTS before maze 3/7",
+    "state": {
+      "north": 13,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        1
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer STORM FISTS for maze 3/7",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "storm fists="
+  },
+  {
+    "name": "Return to the entrance for maze 3/7",
+    "state": {
+      "north": 7,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Complete Destiny maze 3/7",
+    "state": {
+      "north": 8,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "WSESSWWWWWWWWNNNNEEESSEEENN",
+    "prepare_party": true
+  },
+  {
+    "name": "Take the teleport after maze 3/7",
+    "state": {
+      "north": 4,
+      "east": 9
+    },
+    "wait_polls": 32,
+    "directions": "N"
+  },
+  {
+    "name": "Return to STORM FISTS before maze 4/7",
+    "state": {
+      "north": 13,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        1
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer STORM FISTS for maze 4/7",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "storm fists="
+  },
+  {
+    "name": "Return to the entrance for maze 4/7",
+    "state": {
+      "north": 7,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Complete Destiny maze 4/7",
+    "state": {
+      "north": 8,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "WSWWNEN",
+    "prepare_party": true
+  },
+  {
+    "name": "Take the teleport after maze 4/7",
+    "state": {
+      "north": 4,
+      "east": 9
+    },
+    "wait_polls": 32,
+    "directions": "N"
+  },
+  {
+    "name": "Return to STORM FISTS before maze 5/7",
+    "state": {
+      "north": 13,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        1
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer STORM FISTS for maze 5/7",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "storm fists="
+  },
+  {
+    "name": "Return to the entrance for maze 5/7",
+    "state": {
+      "north": 7,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Complete Destiny maze 5/7",
+    "state": {
+      "north": 8,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "SSSWWWWWNEEEENWWWWNEEEN",
+    "prepare_party": true
+  },
+  {
+    "name": "Take the teleport after maze 5/7",
+    "state": {
+      "north": 4,
+      "east": 9
+    },
+    "wait_polls": 32,
+    "directions": "N"
+  },
+  {
+    "name": "Return to STORM FISTS before maze 6/7",
+    "state": {
+      "north": 13,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        1
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer STORM FISTS for maze 6/7",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "storm fists="
+  },
+  {
+    "name": "Return to the entrance for maze 6/7",
+    "state": {
+      "north": 7,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Complete Destiny maze 6/7",
+    "state": {
+      "north": 8,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "SSSWNNWSSWWWWNEEENNEN",
+    "prepare_party": true
+  },
+  {
+    "name": "Take the teleport after maze 6/7",
+    "state": {
+      "north": 4,
+      "east": 9
+    },
+    "wait_polls": 32,
+    "directions": "N"
+  },
+  {
+    "name": "Return to STORM FISTS before maze 7/7",
+    "state": {
+      "north": 13,
+      "east": 1,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        13,
+        1
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Answer STORM FISTS for maze 7/7",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "storm fists="
+  },
+  {
+    "name": "Return to the entrance for maze 7/7",
+    "state": {
+      "north": 7,
+      "east": 18,
+      "area": 1
+    },
+    "wait_polls": 32,
+    "navigate": {
+      "target": [
+        7,
+        18
+      ],
+      "portals": [
+        [
+          16,
+          19,
+          4,
+          9
+        ],
+        [
+          7,
+          9,
+          5,
+          9
+        ],
+        [
+          10,
+          5,
+          9,
+          6
+        ],
+        [
+          12,
+          4,
+          11,
+          6
+        ],
+        [
+          10,
+          13,
+          10,
+          14
+        ],
+        [
+          13,
+          14,
+          12,
+          9
+        ],
+        [
+          4,
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          7,
+          7
+        ]
+      ],
+      "avoid": [
+        [
+          13,
+          1
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  },
+  {
+    "name": "Complete Destiny maze 7/7",
+    "state": {
+      "north": 8,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "SWWWWWWSSWWNNNEEEEEEN",
+    "prepare_party": true
+  },
+  {
+    "name": "Take the teleport after maze 7/7",
+    "state": {
+      "north": 11,
+      "east": 16
+    },
+    "wait_polls": 32,
+    "directions": "N"
+  },
+  {
+    "name": "Restore Arkast\u2019s name",
+    "state": {},
+    "wait_polls": 32,
+    "directions": "NNW"
+  },
+  {
+    "name": "Answer ARKAST",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "arkast="
+  },
+  {
+    "name": "Collect the seventh Destiny Wand segment",
+    "state": {
+      "north": 0,
+      "east": 0,
+      "area": 1,
+      "dungeon_level": 1
+    },
+    "wait_polls": 32,
+    "directions": "N",
+    "items": [
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125
+    ]
+  },
+  {
+    "name": "Leave the Destiny Stone dungeon",
+    "state": {
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": "y"
+  },
+  {
+    "name": "Dismiss the Strange Mage\u2019s repeated riddle",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "unknown="
+  },
+  {
+    "name": "Leave the Strange Mage\u2019s rock",
+    "state": {
+      "north": 14,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": "l"
+  },
+  {
+    "name": "Free Gandalf inventory space by discarding $3C",
+    "state": {},
+    "wait_polls": 32,
+    "discard_item": {
+      "item": 60,
+      "member": "GANDALF"
+    }
+  },
+  {
+    "name": "Free Gandalf inventory space by discarding $46",
+    "state": {},
+    "wait_polls": 32,
+    "discard_item": {
+      "item": 70,
+      "member": "GANDALF"
+    }
+  },
+  {
+    "name": "Give fragment 1/7 to Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 119,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Give fragment 2/7 to Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 120,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Give fragment 3/7 to Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 121,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Give fragment 4/7 to Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 122,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Give fragment 5/7 to Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 123,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Give fragment 6/7 to Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 124,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Give fragment 7/7 to Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 125,
+      "to": "GANDALF"
+    }
+  },
+  {
+    "name": "Release Zen Master after recovering his fragment",
+    "state": {},
+    "wait_polls": 32,
+    "member": "ZEN MASTER",
+    "keys": "d@"
+  },
+  {
+    "name": "Return to Tangramayne before Narn",
+    "state": {
+      "north": 8,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "cast": "apar=+ n"
+  },
+  {
+    "name": "Leave the Guild for Narn",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "e"
+  },
+  {
+    "name": "Exit Tangramayne for Narn",
+    "state": {
+      "north": 23,
+      "east": 2,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "WW"
+  },
+  {
+    "name": "Walk to the Temple of Narn",
+    "state": {
+      "north": 2,
+      "east": 9,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "SSEEEEESSESSESESSSSSSSSSSSSSSW"
+  },
+  {
+    "name": "Approach the green altar",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "a"
+  },
+  {
+    "name": "Offer the seven fragments with Archmage Gandalf",
+    "state": {},
+    "wait_polls": 32,
+    "member": "GANDALF",
+    "items": [
+      126
+    ],
+    "text": "Destiny Knight",
+    "keys": "@"
+  },
+  {
+    "name": "Read the Destiny Knight prophecy",
+    "state": {},
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Leave Narn after the prophecy",
+    "state": {
+      "north": 2,
+      "east": 10,
+      "area": 0
+    },
+    "wait_polls": 32,
+    "keys": " "
+  },
+  {
+    "name": "Confront Lagoth Zanta in the Sage hut",
+    "state": {
+      "area": 0
+    },
+    "wait_polls": 32,
+    "directions": "SSSWSWWWNWWWWWNW",
+    "text": "Well done! At the death of Zanta"
+  },
+  {
+    "name": "Hear the King\u2019s thanks",
+    "state": {},
+    "wait_polls": 32,
+    "text": "Oh mighty ones",
+    "keys": " "
+  },
+  {
+    "name": "Read the native quest-complete ending",
+    "state": {},
+    "wait_polls": 32,
+    "text": "Congratulations, your quest is over",
+    "keys": " "
+  },
+  {
+    "name": "Return to Tangramayne after the ending",
+    "state": {
+      "north": 8,
+      "east": 2,
+      "area": 0,
+      "overlay": 7
+    },
+    "wait_polls": 32,
+    "keys": " "
+  }
+]

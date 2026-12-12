@@ -1,0 +1,296 @@
+[
+  {
+    "name": "Enter Tangramayne with *A TEAM",
+    "keys": "sa*a team=e",
+    "state": {
+      "north": 8,
+      "east": 1,
+      "facing": 3,
+      "area": 0,
+      "overlay": 7
+    },
+    "prepare_party": true
+  },
+  {
+    "name": "Follow the western and northern streets",
+    "keys": "l======l=============",
+    "state": {
+      "north": 14,
+      "east": 14,
+      "facing": 1,
+      "area": 0,
+      "battle_flag": 0
+    },
+    "flee": true
+  },
+  {
+    "name": "Enter the King's Magician's chamber",
+    "keys": "l======j=",
+    "wait_polls": 512,
+    "state": {
+      "north": 8,
+      "east": 15,
+      "facing": 1,
+      "area": 0,
+      "overlay": 95
+    },
+    "flee": true
+  },
+  {
+    "name": "Take the stairs into Dark Domain",
+    "keys": "t",
+    "wait_polls": 256,
+    "state": {
+      "north": 0,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "dungeon_level": 1
+    }
+  },
+  {
+    "name": "Stay in Dark Domain",
+    "keys": "n",
+    "wait_polls": 512,
+    "state": {
+      "north": 0,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "dungeon_level": 1
+    }
+  },
+  {
+    "name": "Read the Magic Mouth clue",
+    "keys": "==",
+    "wait_polls": 512,
+    "state": {
+      "north": 2,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "overlay": 106,
+      "dungeon_level": 1
+    },
+    "flee": true
+  },
+  {
+    "name": "Follow the north corridor",
+    "keys": " ======",
+    "state": {
+      "north": 8,
+      "east": 0,
+      "facing": 0,
+      "area": 1,
+      "dungeon_level": 1,
+      "battle_flag": 0
+    },
+    "flee": true
+  },
+  {
+    "name": "Cross the lower passage",
+    "keys": "l==========",
+    "state": {
+      "north": 8,
+      "east": 10,
+      "facing": 1,
+      "area": 1,
+      "dungeon_level": 1,
+      "battle_flag": 0
+    },
+    "flee": true
+  },
+  {
+    "name": "Reach the eastern corridor",
+    "keys": "j==l====",
+    "state": {
+      "north": 10,
+      "east": 14,
+      "facing": 1,
+      "area": 1,
+      "dungeon_level": 1,
+      "battle_flag": 0
+    },
+    "flee": true
+  },
+  {
+    "name": "Pass the alcove on the east wall",
+    "keys": "j=======l===",
+    "state": {
+      "north": 17,
+      "east": 14,
+      "facing": 1,
+      "area": 1,
+      "dungeon_level": 1,
+      "battle_flag": 0
+    },
+    "flee": true
+  },
+  {
+    "name": "Reach the stairs down",
+    "keys": "j====j===",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 14,
+      "facing": 0,
+      "area": 1,
+      "dungeon_level": 1,
+      "battle_flag": 0
+    },
+    "flee": true
+  },
+  {
+    "name": "Descend to Dark Domain level 2",
+    "keys": "y",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 14,
+      "facing": 0,
+      "area": 1,
+      "dungeon_level": 2
+    },
+    "text": "Do you wish to take them?"
+  },
+  {
+    "name": "Reach the portal to Dark Domain level 3",
+    "keys": "nl===l=j===l=j=j==",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 21,
+      "facing": 0,
+      "area": 1,
+      "battle_flag": 0,
+      "dungeon_level": 2
+    },
+    "flee": true
+  },
+  {
+    "name": "Descend through the portal to Dark Domain level 3",
+    "keys": "w",
+    "wait_polls": 512,
+    "state": {
+      "north": 21,
+      "east": 21,
+      "facing": 0,
+      "area": 1,
+      "battle_flag": 0,
+      "dungeon_level": 3
+    }
+  },
+  {
+    "name": "Take the teleporter into the level 3 maze",
+    "keys": "j=",
+    "wait_polls": 512,
+    "state": {
+      "north": 10,
+      "east": 10,
+      "facing": 3,
+      "area": 1,
+      "battle_flag": 0,
+      "dungeon_level": 3
+    },
+    "flee": true
+  },
+  {
+    "name": "Read the clue in the level 3 corridor",
+    "wait_polls": 64,
+    "state": {
+      "north": 10,
+      "east": 16,
+      "facing": 1,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Seek the four cornered letters",
+    "directions": "ESENEEEE"
+  },
+  {
+    "name": "Reach the first level 3 Magic Mouth",
+    "wait_polls": 96,
+    "state": {
+      "north": 3,
+      "east": 14,
+      "facing": 2,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Master of the Mind?",
+    "directions": "ENENWNNNNNNNNNWNNNWWWWWWWNNEEEEES"
+  },
+  {
+    "name": "Answer the Magic Mouth with MANGAR",
+    "keys": "mangar=",
+    "wait_polls": 512,
+    "state": {
+      "north": 3,
+      "east": 14,
+      "facing": 2,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Well done! Your exit is granted"
+  },
+  {
+    "name": "Follow the opened passage to the second Magic Mouth",
+    "wait_polls": 96,
+    "state": {
+      "north": 18,
+      "east": 1,
+      "facing": 3,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Speak the word to pass by",
+    "directions": "NWWWWWSSWWWWWWWSSSSWSESW"
+  },
+  {
+    "name": "Answer the second Magic Mouth with PASS",
+    "keys": "pass=",
+    "wait_polls": 512,
+    "state": {
+      "north": 18,
+      "east": 1,
+      "facing": 3,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "Correct!"
+  },
+  {
+    "name": "Reach the stairs down from Dark Domain level 3",
+    "keys": "=",
+    "wait_polls": 512,
+    "state": {
+      "north": 18,
+      "east": 0,
+      "facing": 3,
+      "area": 1,
+      "dungeon_level": 3,
+      "battle_flag": 0
+    },
+    "text": "going down",
+    "flee": true
+  },
+  {
+    "name": "Descend to Dark Domain level 4",
+    "keys": "y",
+    "wait_polls": 512,
+    "state": {
+      "north": 18,
+      "east": 0,
+      "facing": 3,
+      "area": 1,
+      "dungeon_level": 4,
+      "battle_flag": 0
+    },
+    "text": "going up"
+  }
+]

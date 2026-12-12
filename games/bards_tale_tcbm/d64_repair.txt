@@ -1,0 +1,44 @@
+The Bard's Tale II for Commodore Plus/4
+Recovered D64 disk set, YTM/Elysium, 2026
+
+Use the four disk images with the Plus/4 release's original disk loader.
+Start from disk 1 and change disk sides when requested by the game.
+
+This package recovers nine sectors of disk 3, Dungeon Disk side 1,
+from the corresponding C64 disk. Each damaged sector contained the same
+unrelated block. The recovered sectors match the C64 reference exactly.
+Disk 4 also has 134 corrupt bytes at offsets $7A-$FF in sector 3/9.
+These overwrite the combat command dispatcher at $9964-$99E9 and crash
+when a character selects Defend. The identical sector on both disks 2
+and 3 supplies the repair. Disks 1 and 2 are included unchanged.
+
+The MANGAR riddle starts at 22/18 and continues at 23/0. C64 sector 23/0
+has a 52-byte final payload with link bytes $00 $34. The Plus/4 copy at
+23/4 preserves that payload. Other recovered sectors include the Dark
+Lord encounter, the princess text continuation and unused sector data.
+
+The recovered data was checked against the C64 disk. The TCBM2SD version
+passed a VICE playthrough through MANGAR and PASS, the Dark Lord battle,
+rescue of the Princess and the Royal Magician's native quest-complete
+message after returning through the dungeon entrance.
+The TCBM2SD development campaign also collected all seven Wand segments,
+reforged the Scepter at Narn, defeated Lagoth Zanta and reached the King's
+native quest-complete ending and return to the Guild. These runs used
+test party stats and checkpoint/chapter resumes. Original-loader gameplay
+on the recovered D64 set remains unverified.
+
+The FANSKAR TCBM2SD combat-overlay routing fix is implemented separately
+in the TCBM2SD loader. FANSKAR's source event sectors 18/12 and 18/13
+already match the C64 reference.
+
+C64 reference download
+https://bardstale.brotherhood.de/talefiles/2/files/index.html
+
+Plus/4 archive and disk recovery discussion
+https://www.zimmers.net/anonftp/pub/cbm/plus4/Games/misc/b/Bards_Tale_II_d64.zip
+https://plus4world.powweb.com/forum/24753
+
+Rebuild with Python 3 from games/bards_tale_tcbm
+python3 repair_d64.py /path/to/plus4-disks /path/to/c64-dungeon-side1.d64 /path/to/output.zip
+
+Source hashes and the exact recovery reference follow.

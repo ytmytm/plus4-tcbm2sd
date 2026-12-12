@@ -1,0 +1,20 @@
+{
+  "game": 2,
+  "scope": "Assisted replay RAM only",
+  "party_damage_patch": {
+    "address": "$9FE4",
+    "original": "A0 3E B1",
+    "replacement": "4C 56 A0",
+    "description": "Preserve native party target/pointer setup and empty-slot handling; use the existing alive-return path before damage/status changes"
+  },
+  "offline_py65_cases": 116,
+  "checks": [
+    "Seven party targets, sixteen harmful-effect codes each: character records unchanged and native target/pointer setup preserved",
+    "Four monster target encodings: original dispatch path preserved"
+  ],
+  "native_checks": [
+    "Toxic Giant defeated and quest Torch awarded after immunity was enabled",
+    "Old Warrior poisoned at the native fountain; first Death Snare solved; first fragment awarded by the game"
+  ],
+  "lifecycle": "The original party damage handler is restored when combat ends, retaining field quest effects"
+}
