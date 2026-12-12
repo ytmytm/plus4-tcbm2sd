@@ -15,22 +15,43 @@ HASHES = ('36030bb32ff05ac450e438f2dad83b1eeb1fa0c7ba201a84e678cdec74d263a0', '0
 sources = [ROOT / name for name in ('ingrids_back_1.d64', 'ingrids_back_2.d64')]
 
 
+def unpack(name, base, marker, size):
+    # The original depacker at $100d reads the RLE stream starting at $1093.
+    packed = iter((work / "0" / name).read_bytes()[0x94:])
+    data = bytearray(base.to_bytes(2, "little"))
+    for value in packed:
+        if value == marker:
+            count = next(packed)
+            if count:
+                data.extend(bytes([next(packed)]) * count)
+                continue
+        data.append(value)
+    assert len(data) == size + 2
+    return data
+
+
 def prepare():
     for path, digest in zip(sources, HASHES):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected source disk: {path}")
     driver = (work / "named-load.bin").read_bytes()
-    for name in ("loader", "intro"):
-        raw = work / f"{name}-native.prg"
-        data = bytearray(raw.read_bytes())
-        address = 0x7572 if name == "loader" else 0x5572
-        start = address - int.from_bytes(data[:2], "little") + 2
+    for name, base, marker, size, address in (
+        ("loader", 0x5000, 0xdd, 0x27cf, 0x7572),
+        ("intro", 0x1000, 0xb3, 0xc000, 0x5572),
+    ):
+        data = unpack(name, base, marker, size)
+        start = address - base + 2
         assert data[start:start + 6] == bytes.fromhex("8593a9008590")
         data[start:start + len(driver)] = driver
         if name == "loader":
-            start = 0x742f - 0x6000 + 2
-            data[start:start + 3] = bytes((0x4c, 0x3a, 0x74))
-            start = data.index(bytes.fromhex("4c1010"), 0x1402, 0x1502)
+            # Skip both fades and the old 1551 question. Install our vector directly.
+            start = 0x7429 - base + 2
+            assert data[start:start + 3] == bytes.fromhex("200073")
+            data[start:start + 3] = bytes.fromhex("4c3a74")
+            start = 0x7444 - base + 2
+            assert data[start:start + 3] == bytes.fromhex("201d73")
+            data[start:start + 3] = bytes.fromhex("4c4774")
+            start = data.index(bytes.fromhex("4c1010"), 0x2402, 0x2502)
             data[start + 1] = 0x0d  # Modern Exomizer SYS entry.
         patched = work / f"{name}-patched.prg"
         patched.write_bytes(data)

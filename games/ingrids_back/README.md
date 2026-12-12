@@ -29,16 +29,21 @@ repository. Make runs the build tools. `build.py` handles binary patches and
 image layout. `make clean` removes the intermediate `build/` directory.
 
 Both source hashes are checked. The initial loader and its replacement copy
-installed by the intro are patched at `$0572`. The old packed programs were
-unpacked and repacked using Exomizer; the intro entry changes from `$1010` to
-`$100D`. The compressed native programs cover `$6000–$77CF` (entry `$7400`) and
-`$5000–$CFFF` (entry `$5000`).
+installed by the intro are patched at `$0572`. The build unpacks both RLE
+programs directly from side 1 and repacks them with Exomizer.
+The loader covers `$5000–$77CE` (entry `$7400`) and skips the
+1551 question. The intro covers `$1000–$CFFF` (entry `$5000`). Its first 16 KB
+contain the character sets and screens for the opening credits.
 
 ## Verification
 
-The original was inspected in YaPe with 1551 CPU emulation. The final D80 cold
-boots in VICE with the TCBM2SD backend, displays the menu and first illustration,
-and loads the first part. Parts 2 and 3 were read through the native part loader
+The original was inspected in YaPe with 1551 CPU emulation. The rebuilt D80
+was cold-booted in VICE with the TCBM2SD backend. The [opening credits](tests/intro.png)
+and [title picture](tests/title.png) displayed correctly. Selecting part 1
+reached the village hall in Little Moaning.
+
+The earlier [test run](tests/results.json) covered the remaining parts and
+disk saves. Parts 2 and 3 were read through the native part loader
 and compared byte for byte with their original 37,056 byte payloads. The original
 picture callback also displayed picture 2. SAVE created a 9 block PRG, and
 RESTORE read it and returned to the saved village hall state. DEL credits survived
