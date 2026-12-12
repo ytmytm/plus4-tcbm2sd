@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 work = ROOT / "build"
 sys.path.insert(0, str(ROOT.parent))
-from battle_chess.build import offset, sectors_d80
+from level9_directory import finish
 
 HASHES = ('36030bb32ff05ac450e438f2dad83b1eeb1fa0c7ba201a84e678cdec74d263a0', '0d0efa4c98f9fd1444699a53696a7fcee96709865d342a55ecc298bda218826a')
 
@@ -68,39 +68,8 @@ def prepare():
     (work / "files.txt").write_text("".join(f"{path}\t{name}\n" for path, name in files))
 
 
-def finish():
-    image_path = work / "game.d80"
-    image = bytearray(image_path.read_bytes())
-    track, sector = 39, 1
-    while True:
-        last = offset(track, sector, sectors_d80)
-        track, sector = image[last:last + 2]
-        if not track:
-            break
-    bam = offset(38, 0, sectors_d80) + 6 + 38 * 5
-    available = int.from_bytes(image[bam + 1:bam + 5], "little")
-    free = [s for s in range(1, 29) if available & (1 << s)][:3]
-    assert len(free) == 3
-    # Leave sixteen empty slots ahead of DEL art for ordinary KERNAL saves.
-    for sector in free:
-        image[last:last + 2] = bytes((39, sector))
-        last = offset(39, sector, sectors_d80)
-        image[last:last + 256] = bytes(256)
-        available &= ~(1 << sector)
-    image[last:last + 2] = bytes((0, 255))
-    image[bam] -= 3
-    image[bam + 1:bam + 5] = available.to_bytes(4, "little")
-    border = b"-" * 16
-    for index, name in enumerate((border, b"PATCHED FOR", b"TCBM2SD BY",
-                                  b"YTM/ELYSIUM 2026", border)):
-        entry = last + 32 * index + 2
-        image[entry] = 0x80
-        image[entry + 3:entry + 19] = name.center(16)
-    image_path.write_bytes(image)
-
-
 if __name__ == "__main__":
-    actions = {'prepare': prepare, 'finish': finish}
+    actions = {'prepare': prepare, 'finish': lambda: finish(work / 'game.d80')}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=actions)
     args = parser.parse_args()

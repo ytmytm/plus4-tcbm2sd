@@ -13,8 +13,8 @@ RUN
 Press Shift at the page prompt, then choose a part. Loading uses TCBMFAST.
 Native disk SAVE uses standard TCBM; RESTORE uses TCBMFAST. Both use the mounted
 D80; leave it selected when asked
-for a save or game disk. RAM save/restore and undo remain available. Sixteen
-free directory entries precede the framed, centered DEL credits.
+for a save or game disk. RAM save/restore and undo remain available. The directory reserves 24
+slots for saves before the framed DEL credits.
 
 ## Build
 

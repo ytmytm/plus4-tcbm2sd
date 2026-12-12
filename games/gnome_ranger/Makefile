@@ -12,7 +12,7 @@ SOURCES := gnome_ranger_1.d64 gnome_ranger_2.d64
 
 all: ../gnome_ranger.d80
 
-../gnome_ranger.d80: Makefile build.py $(SOURCES) $(wildcard *.asm *.exo) ../battle_chess/build.py
+../gnome_ranger.d80: Makefile build.py $(SOURCES) $(wildcard *.asm *.exo) ../level9_directory.py ../battle_chess/build.py
 	rm -rf build
 	mkdir -p build
 	mkdir -p build/0 build/1

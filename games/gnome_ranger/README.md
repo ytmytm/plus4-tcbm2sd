@@ -13,7 +13,7 @@ RUN
 Filename loading uses TCBMFAST. Native disk SAVE uses standard TCBM; RESTORE uses TCBMFAST. Both use the same
 mounted image; leave it selected when the game asks for a save or game disk. RAM SAVE,
 RAM RESTORE and OOPS remain available. The game's original diary question is
-retained. Sixteen free directory entries precede the framed, centered DEL credits.
+retained. The directory reserves 24 slots for saves before the framed DEL credits.
 
 ## Build
 

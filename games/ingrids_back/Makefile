@@ -12,7 +12,7 @@ SOURCES := ingrids_back_1.d64 ingrids_back_2.d64
 
 all: ../ingrids_back.d80
 
-../ingrids_back.d80: Makefile build.py $(SOURCES) $(wildcard *.asm) ../battle_chess/build.py
+../ingrids_back.d80: Makefile build.py $(SOURCES) $(wildcard *.asm) ../level9_directory.py ../battle_chess/build.py
 	rm -rf build
 	mkdir -p build
 	mkdir -p build/0 build/1
