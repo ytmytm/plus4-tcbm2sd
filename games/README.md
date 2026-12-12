@@ -37,7 +37,7 @@ the D81 format.
 | [Spy Collection](spy_collection/) | — | [D80](spy_collection.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Spy_Collection) | Spy vs Spy, Arctic Antics and The Island Caper. In Spy vs Spy settings, press **F2** for keyboard controls (Q/A, Z/X, Space). |
 | [Tass Times in Tonetown](tass_times_in_tonetown/) | — | [D80](tass_times_in_tonetown.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Tass_Times_In_Tonetown) | **D80 — no disk swapping required.** Both sides in one image, with fast loading and saving. |
 | [The Goonies](goonies/) | — | [D80](goonies.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Goonies) | Original intro and rooms. |
-| [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | [Page](https://plus4world.powweb.com/software/The_Lands_Of_Zador) | Original intro and levels. |
+| [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | [Page](https://plus4world.powweb.com/software/The_Lands_Of_Zador) | Original intro and levels. Fixed an intermittent black screen after the intro. |
 | [Turbo Outrun](turbo_outrun/) | [D64](turbo_outrun-tcbm.d64?raw=true) | [D64](turbo_outrun-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Turbo_Outrun) | |
 
 ## Games already compatible with TCBM2SD

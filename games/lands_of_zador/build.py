@@ -24,7 +24,7 @@ def prepare():
     boot = bytearray((work / "boot").read_bytes())
     for address, original, patched in (
         (0x100d, b"\xa0\x39\x78", b"\x4c\x03\x46"),
-        (0x45c1, b"\x4c\x0d\x10", b"\x4c\x00\x07"),
+        (0x45c1, b"\x4c\x0d\x10", b"\x4c\x00\x08"),
     ):
         index = address - 0x1001 + 2
         assert boot[index:index + 3] == original

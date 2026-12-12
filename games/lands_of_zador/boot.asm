@@ -6,11 +6,12 @@
     txa
     pha
     ldx #0
+; Keep both pages out of the KERNAL workspace at $07xx during unpacking.
 install:
     lda hook,x
-    sta $0700,x
-    lda hook+$100,x
     sta $0800,x
+    lda hook+$100,x
+    sta $0900,x
     inx
     bne install
     lda #$a0
@@ -25,7 +26,7 @@ install:
     plp
     jmp $100d
 hook:
-!pseudopc $0700 {
+!pseudopc $0800 {
     php
     pha
     txa

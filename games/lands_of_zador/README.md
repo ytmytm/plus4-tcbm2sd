@@ -1,15 +1,17 @@
 # The Lands of Zador · TCBM2SD
 
-Mount the D80 in TCBM2SD on device 8 on a PAL Plus/4. [Download The Lands of Zador (D80)](../lands_of_zador.d80?raw=true)
+Mount the D80 on TCBM2SD or Pi1551 as device 8 on a PAL Plus/4. [Download The Lands of Zador (D80)](../lands_of_zador.d80?raw=true)
 
 ```basic
 LOAD"ZADOR",8
 RUN
 ```
 
-The game selects TCBMFAST automatically. Press Return or joystick fire to advance from the title, select a new game and choose the difficulty. The original password system remains available.
+The game selects TCBMFAST automatically. Press Return or joystick fire to advance from the title, select a new game and choose the difficulty. Once the password appears on the welcome screen and all eight dots turn green, press and release Fire on joystick 1 to enter the level. The original password system remains available.
 
-VICE with the TCBM2SD backend verified the intro, new game and first world. The fast reads included `SP`, `SS`, `LS`, `CORE`, `SF`, `S1` and `W1`.
+With Parobek Fastload enabled, mount the D80, enter `/*` and then `RUN`. The updated boot code keeps the temporary loader at `$0800–$09FF` so KERNAL interrupts cannot overwrite it at `$07F6` and `$07FC–$07FD`. This fixes an intermittent black screen after the intro.
+
+Patched VICE with the Pi1551 backend loaded the first world with the stock KERNAL, the Parobek cartridge and the Parobek KERNAL. The fast reads included `SP`, `SS`, `LS`, `CORE`, `SF`, `S1` and `W1`.
 
 ## Building
 
