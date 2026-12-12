@@ -12,7 +12,9 @@ Use the cursor keys and Space or joystick 2 to select Spy vs Spy, Arctic Antics 
 ## Spy vs Spy controls
 
 The cursor keys work in the collection selector. The first game's settings
-screen starts in joystick mode. Press **F2** there to use the keyboard.
+screen starts in joystick mode. When the underline blinks under **1**,
+press and release **F2**. There is no on-screen confirmation. Press **X**
+to select two players, then **A** to move down to the difficulty setting.
 
 | Action | Keys |
 | --- | --- |
@@ -21,9 +23,9 @@ screen starts in joystick mode. Press **F2** there to use the keyboard.
 | Start the game | Space |
 | Switch back to joysticks | F1 |
 
-These are the original controls. In VICE, F2 followed by X changed the
-player count, A moved to difficulty, Z/X changed its value and Space
-started the game.
+These are the original controls. In VICE with Parobek 2.0, pressing
+**F2**, **X**, **A**, **X** in sequence selected [two players and
+difficulty level 2](tests/settings.png). Space started the game.
 
 ## Building
 
