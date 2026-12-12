@@ -16,11 +16,11 @@ install:
     sta $f54a,x
     inx
     bne -
-    ldx #score_code-driver-$100-1
 -   lda driver+$100,x
     sta $f64a,x
-    dex
-    bpl -
+    inx
+    cpx #score_code-driver-$100
+    bne -
     ; Redirect W after its native depacker has finished.
     lda #$4c
     sta $f45b
@@ -75,6 +75,7 @@ irq: !bin "load.bin",2
 names: !text "ACQXVNDMR"
 tracks: !bin "records.bin",9
 sectors: !bin "records.bin",9,9
+request: !byte $55,$30,2,0,0,1
     !if * > $f6d9 { !error "overlaps ROM helper" }
 }
 score_code:
@@ -97,6 +98,8 @@ found:
     lda #0
     sta $f9fc
     sta $f9fe
+    ; End the sector with a non-command padding byte distinct from idle DIO.
+    lda #1
     sta $fafb
     lda #$fb
     sta $f9fd
@@ -135,7 +138,13 @@ pair:
     bpl -
     iny
     bne pair
+    ; Older Pi1551 builds acknowledge the last byte before SD sync.
+    ; Newer builds hold EOI until DIO changes. Release DIO and wait for
+    ; idle status before the KERNAL starts the next command for W.
     sty $fef0
+    lda #3
+-   bit $fef1
+    bne -
     rts
 send:
     stx $fef0
@@ -149,7 +158,6 @@ send:
     stx $fef0
     lsr $fef2
     rts
-request: !byte $55,$30,2,0,0,1
 score_size = *-save
     !if * > $f500 { !error "score code overlaps disk driver" }
 }

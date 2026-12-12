@@ -32,6 +32,11 @@ records their sector addresses, so keep the files in their original positions
 on the D80. The results loader also restores TCBMFAST and the temporary
 IRQ handler when it reloads the car menu.
 
+Some Pi1551 2.01 builds acknowledge the last byte before the SD card
+finishes writing. The game now waits for the drive to clear its status
+before requesting the car menu. This prevents a stall at `LOADING` with
+music still playing after the results tables disappear.
+
 ## Verification
 
 The TCBM2SD firmware's disk image reader opened all 32 PRGs and returned
@@ -51,6 +56,12 @@ record sector and reloads `W` through TCBMFAST. It then selects McLaren
 again in the [car menu](tests/return.png), checks that the driver name and
 five laps are still set, and starts a [second session in Brazil](tests/restart.png)
 without resetting the computer.
+
+The SD timing test resumes at the Practice Esc handler on Canada and
+advances both tables with Space. With an 80 ms SD sync delay and a 35 µs
+idle polling delay, Pi1551 revision `4daf535` reproduced the freeze on the
+previous D80. The updated image must write sector 46/11, load `W` and
+reach the car menu keyboard poll at `$2C26` on both `4daf535` and `dbbe46e`.
 
 ## Building
 
