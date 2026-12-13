@@ -43,6 +43,13 @@ The build verifies the original Bag 1541/1551 D64 by SHA-256. It preserves all o
 
 `selector.bin.exo` contains the original selector's RAM ranges `$0400–$05ff`, `$0800–$f3ff`, `$f900–$fcff` and `$ff40–$ffff` in that order. The capture was taken at `$4bbe` after the original unpacker finished and before the selector read its game index at sector 18/8. The build unpacks the capture with Exomizer on the host. The boot redirects the sector reader at `$fb81` to the TCBM code at `$0600`, keeping the game reader's original buffer at `$f900`.
 
+Arctic Antics reads additional overlays after unpacking. The build uses
+`arctic-native.prg.exo`, a capture of `$1000–$e4ff` at the unpacker's
+final jump from `$0176` to `$c022`. It installs the same U0 reader as
+the selector in the game's relocated disk code at `$fc30`. The patched
+Exomizer stream starts at track 50, sector 0. The game still loads the
+original index at 18/8 and checks the overlays itself.
+
 ## Verification
 
 Run the integration test with the Pi1551 TCBM2SD build of VICE.
@@ -51,4 +58,4 @@ Run the integration test with the Pi1551 TCBM2SD build of VICE.
 python3 -B tests/test_vice.py --vice /path/to/xplus4 --pi1551 /path/to/Pi1541
 ```
 
-The test boots through KERNAL and drives the original selector with keyboard input. For each game it compares the transferred sector chain with the source disk, checks that execution reaches the game's entry point and verifies that the image is unchanged.
+The test boots through KERNAL and drives the original selector with keyboard input. It verifies the original payloads of Spy vs Spy and The Island Caper and waits for their settings screens. For Arctic Antics it checks the unpacked program and disk index, selects Start with joystick 1 and waits for the gameplay loop. All three checks also verify that the image is unchanged.

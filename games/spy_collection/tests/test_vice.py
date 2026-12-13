@@ -12,7 +12,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 GAMES = (
     ("Spy vs Spy", 19, 0, 31071, "e0100ba00c20127636f419529ca2e3f546a38ebf7d3b8b02dffbd9814bbf1532"),
-    ("Arctic Antics", 9, 16, 31399, "a6f7c68ee8a8f817aecd59ad4e50761c44fbdef596dd08c2004b6c26b2dbd514"),
+    ("Arctic Antics", 50, 0, 54528, "ce3df7e10c6ef6c9c793b1e5cd08936b8420240946ea6ff7b9351f02bb4d11f0"),
     ("The Island Caper", 25, 1, 34929, "007ca4539cc9e4a612dd5d1c82349f6dbf451f38ab8e4557d93b02fc5709f973"),
 )
 
@@ -42,6 +42,8 @@ def check(args, work, choice):
         session.command("delete")
 
     try:
+        session.command('resset "SoundDeviceName" "dummy"')
+        session.command('resset "Sound" "1"')
         session.command("g")
         time.sleep(0.5)
         session.command("r")
@@ -59,14 +61,38 @@ def check(args, work, choice):
         keys.write_text(f"{choice + 1} 7 4\n")
         reach(None, 0x315d)
         assert session.memory(0x1829, 1) == bytes([0x18 + 0x20 * choice])
+        keys.unlink(missing_ok=True)
         reach(None, 0xfb00)
         assert session.memory(0xfb00, 4) == bytes([0xa2, track, 0xa0, sector])
         reach(None, 0xdf72)
-        payload = session.memory(0x1001, length)
+        if choice == 1:
+            # Hash the unpacked program, independent of the Exomizer version.
+            reach(None, 0x100d)
+            reach(None, 0xc022)
+            payload = session.memory(0x1000, length)
+        else:
+            payload = session.memory(0x1001, length)
         assert hashlib.sha256(payload).hexdigest() == expected
-        reach(None, 0x1021)
+        if choice == 1:
+            reach(None, 0xc04a)
+            assert session.memory(0xf900, 13) == bytes.fromhex("42414700100113091903042100")
+            # Select Start with joystick 1, then wait for the gameplay loop.
+            reach(None, 0xc550)
+            for event in (3, 4):
+                keys.write_text(f"{event} 8 2\n")
+                reach(None, 0xc5eb)
+                keys.unlink(missing_ok=True)
+                reach(None, 0xc550)
+            assert session.memory(0x03ef, 1) == b"\x00"
+            keys.write_text("5 8 16\n")
+            reach(None, 0xc64a)
+            keys.unlink(missing_ok=True)
+            reach(None, 0x64cc)
+        else:
+            reach(None, 0x1021)
+            reach(None, 0xa042 if choice == 0 else 0xa4a3)
         assert disk.read_bytes() == before
-        print(f"PASS: {name} selected, original sector chain loaded and game entry reached.", flush=True)
+        print(f"PASS: {name} selected, payload verified and game initialized.", flush=True)
     finally:
         session.close()
 

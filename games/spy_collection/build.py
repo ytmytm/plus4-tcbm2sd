@@ -41,9 +41,15 @@ def image():
         pos = address - 0x0800
         assert menu[pos:pos + 3] == before
         menu[pos:pos + 3] = after
-    payload = b"\x00\x08" + menu
+    write_stream(image, b"\x00\x08" + menu, 40, 50)
+    write_stream(image, (work / "arctic.prg").read_bytes(), 50, 54)
+    target.write_bytes(image)
+    (work / "native-image.d80").write_bytes(image)
+
+
+def write_stream(image, payload, first, end):
     chunks = [payload[i:i + 254] for i in range(0, len(payload), 254)]
-    slots = [(track, sector) for track in range(40, 50)
+    slots = [(track, sector) for track in range(first, end)
              for sector in range(sectors_d80(track))]
     assert len(chunks) <= len(slots)
     used = slots[:len(chunks)]
@@ -51,28 +57,25 @@ def image():
         link = bytes(used[i + 1]) if i + 1 < len(used) else bytes((0, len(chunk) + 1))
         dest = offset(track, sector, sectors_d80)
         image[dest:dest + 2 + len(chunk)] = link + chunk
-        bam = offset(38, 0, sectors_d80) + 6 + 5 * (track - 1)
+        page, index = divmod(track - 1, 50)
+        bam = offset(38, 3 * page, sectors_d80) + 6 + 5 * index
+        assert image[bam + 1 + sector // 8] & (1 << (sector % 8))
         image[bam] -= 1
         image[bam + 1 + sector // 8] &= ~(1 << (sector % 8))
-    target.write_bytes(image)
-    (work / "native-image.d80").write_bytes(image)
 
 
 def finish():
     target = work / "spy_collection.d80"
     image = (work / "native-image.d80").read_bytes()
-    size = len((work / "selector.bin").read_bytes()[0x200:0xee00]) + 2
-    used = [(track, sector) for track in range(40, 50)
-            for sector in range(sectors_d80(track))][:(size + 253) // 254]
     packed = bytearray(target.read_bytes())
     add_d80_credit(packed)
     for track in range(1, 36):
         length = sectors_d64(track) * 256
         start = offset(track, 0, sectors_d80)
         assert packed[start:start + length] == image[start:start + length]
-    for track, sector in used:
-        start = offset(track, sector, sectors_d80)
-        assert packed[start:start + 256] == image[start:start + 256]
+    start = offset(40, 0, sectors_d80)
+    end = offset(54, 0, sectors_d80)
+    assert packed[start:end] == image[start:end]
     target.write_bytes(packed)
 
 
