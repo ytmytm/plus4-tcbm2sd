@@ -1,62 +1,54 @@
-# D82 build
+# Notes
 
-`dragon_wars-tcbmfast.asm` is the active source, derived from the copied TCBM2SD
-version. It retains the TED intro and patches the sector mapper. Tools: Java,
-KickAss (`../../../loader/tools/KickAss.jar`), Exomizer, c1541, ACME, ca65, ld65 and Python 3.
-The editor build and mapping test also require py65.
+## Tools
 
-`make` produces `dragon_wars-d82.prg`, its SFX executable, and
-`dragon_wars.d82`, copied to `games/dragon_wars.d82` for download. `build_d82.py` reads the five original D64s without
-modifying them, translates the separate victory resource for TED, formats the D82,
-allocates native data in its BAM, and adds the
-startup as the first directory file, `DRAGON WARS`, followed by the compressed
-`GAME` and `EDIT` programs. It verifies every
-native sector again after c1541 writes that file. Do not DOS-validate the image:
-native game sectors are deliberately allocated without directory entries.
+Java, KickAss (`../../../loader/tools/KickAss.jar`), Exomizer, c1541,
+ACME, ca65, ld65 and Python 3. You'll also need py65 for the editor and mapper test.
+
+## Makefile
+
+`make` assembles `dragon_wars-tcbmfast.asm` to `dragon_wars-d82.prg`,
+packs it with Exomizer and copies the finished disk to `games/dragon_wars.d82`.
+I kept the TED intro from my D64 patch and changed the sector mapping.
+
+`build_d82.py` reads the five D64s, converts the ending and allocates the
+game sectors in the D82 BAM. It checks them again after c1541 writes
+`DRAGON WARS`, `GAME` and `EDIT`.
+
+Don't use VALIDATE on this disk. Most of the data has no directory entry.
 
 ## Mapping
 
-The game supplies side 0..4 at `$F5DF`, block at `$D8/$D9`, buffer pointer at
-`$D6/$D7`, and operation at `$D5`; the entry remains `$FF9F`.
+The entry point is still `$FF9F`. The game passes the side (0..4) in
+`$F5DF`, block in `$D8/$D9`, buffer address in `$D6/$D7` and operation in `$D5`.
 
-Each side occupies 683 sectors. Native blocks 0..663 use D64 tracks 1..17 and
-19..35 in ascending track/sector order; blocks 664..682 use track 18 sectors
-18..0 in reverse order. Preserving that tail also preserves the original disk
-2 data. No source sectors or save bytes are discarded.
+Each side takes 683 sectors. Blocks 0..663 follow D64 tracks 1..17 and
+19..35 in track/sector order. Blocks 664..682 use track 18 backwards,
+from sector 18 to 0. Disk 2 uses this space too.
 
-The packed index is `side * 683 + block`. Its D82 position is obtained by
-walking tracks 1..154, skipping the whole of tracks 38 and 39 for DOS. All
-zones on both surfaces use the normal D82 geometry. The mapper occupies
-`$37DD..$37FF` and the existing high loader space; it does not allocate game
-heap memory or use Hannes RAM. Native block parameters remain unchanged.
+For D82 I use `side * 683 + block` and count sectors on tracks 1..154,
+skipping tracks 38 and 39 for DOS. The mapper fits at `$37DD..$37FF` and
+in the old loader area. No Hannes RAM needed.
 
-The inherited TCBM fast read/write loops send `U0,operation,track,sector,1` over
-channel 15, with operation 0 for reads and 2 for writes. The save therefore
-updates the currently mounted D82, with no external save file.
+I use the same fast read/write loops as on D64. Send
+`U0,operation,track,sector,1` on channel 15 with 0 for read and 2 for write.
+Saves go straight to the D82.
 
 ## Verification
 
-`make test` executes the assembled 6502 mapper for all 3415 native sectors and all 442 paragraph sectors and checks
-source bytes, BAM reservations and native block preservation.
+`make test` runs the 6502 mapper for all 3415 game sectors and 442 paragraph
+sectors. It checks the data against the originals and the allocations in the BAM.
 
-`python3 ../tests/test_vice.py` uses the existing production Pi1551 backend:
-
-```
-/mnt/batibat/Maciejdev/plus4/Pi1551/Pi1541/build/vice-browser/xplus4
-```
-
-This executable links VICE to `tcbm_commands.cpp`, `tcbm_bus.cpp` and
-`tcbm2sd_protocol.cpp` from Pi1551. It is the TCBM2SD-compatible DOS backend,
-including raw `U0` read/write, rather than a 1551 ROM-only drive emulator.
-Its builder is `tools/build_browser_vice_test.py` in that project. The existing
-Parobek builds alone do not include this backend.
+For `python3 ../tests/test_vice.py --pi1551 /path/to/Pi1551/Pi1541` use the
+`build/vice-browser/xplus4` built by `tools/build_browser_vice_test.py` in Pi1551.
+This links VICE with `tcbm_commands.cpp`, `tcbm_bus.cpp` and `tcbm2sd_protocol.cpp`
+so the game can use U0. A build with just Parobek or 1551 ROM emulation won't do.
 
 ## Paragraph reader on a stock 64 KiB Plus/4
 
-The packed English text comes from Maciej Witkowiak's LinuxDoc transcription
-in redone (`loader/paragraphs/source.sgml.gz`). It is encoded offline at
-36 characters by 16 body lines per screen. The reader uses the horizontal cursor keys or J/L for paging,
-K/Return/Space to close, and shows the current paragraph and page in the header.
+I used my [LinuxDoc source](paragraphs.sgml.gz). The text is split into pages
+of 16 lines of 36 characters at build time. The header shows the paragraph
+and page numbers. Cursor left/right or J/L turns pages, K/Return/Space exits.
 
 The mapper uses logical side 5 for 442 additional sectors. Blocks 0..3 hold
 the overlay and padding, 4..5 the paragraph index, and 6 onward the 147
@@ -72,70 +64,62 @@ The overlay, buffer, and restoration use stock Plus/4 RAM.
 
 ## Campaign replay
 
-The optional replay starts Plus/4 from a cold mount of a private D82.
-It copies only the 65 save sectors from redone's prepared starting party.
-Coordinates, region and facing are checked against the route after each move.
-Regular encounters use the game's combat menus. Reader screens, chapter images
-and a per-key JSONL log are written under `tests/build/campaign-*/`.
+I start with a copy of the D82 and copy in the 65 save sectors from
+redone's starting party. The replay checks region, coordinates and direction
+after each move and uses the game's menus for combat. Screenshots and the
+JSONL key log go to `tests/build/campaign-*/`.
 
-From `dragon_wars_d82/` run:
+Run these from `dragon_wars_d82/`.
 
 ```sh
-python3 tests/test_campaign.py --routes "/path/to/redone/loader/playthrough" \
+python3 tests/test_campaign.py --pi1551 /path/to/Pi1551/Pi1541 --routes "/path/to/redone/loader/playthrough" \
     --start-reu "/path/to/redone/loader/build/playthrough/start/start.reu"
-python3 tests/test_vice.py --catalog
+python3 tests/test_vice.py --pi1551 /path/to/Pi1551/Pi1541 --catalog
 ```
 
 ## Victory in Magan
 
-Using Namtar's body at the pit loads a separate program from native side 0.
-The D82 builder translates this resource's 11 original illustrated and text
-panels to TED bitmap colors. Its original scene order and timed falling
-animation call a Plus/4 bitmap renderer and TED keyboard interrupt. The
-ending runs silently. The replay checks four distinct 8000-byte screen images,
-up to “And may that time never pass....”, followed by the separate “The End” screen.
+When you use Namtar's body at the pit, the game loads a separate program
+from side 0. I converted its 11 panels to TED colours and replaced the
+bitmap and keyboard routines. The falling animation runs in the original
+order and the ending is silent.
 
+The replay checks four 8000-byte bitmaps up to “And may that time never pass....”
+and then the separate “The End” screen.
 
 ## Startup and current-save editor
 
-The public loader is a small BASIC-launchable program showing the underlined
-game title and YTM/Elysium credits. S loads `GAME`; E loads `EDIT`, using KERNAL LOAD
-from the same mounted D82. A handoff at `$7000` allows the compressed
-programs to replace the loader before execution.
+S loads `GAME` and E loads `EDIT` via KERNAL LOAD. A short routine at
+`$7000` lets either program overwrite the startup code. I kept SJ/Amok's
+credits in the editor and added my patch credit on the third line.
 
-The editor's three header rows retain the SJ/Amok copyright and show
-"Patched by YTM/Elysium". Menu redraws and confirmation messages preserve
-all three rows.
+I unpacked SJ/Amok's editor and adapted its printing, number formatting,
+cursor and keyboard routines for TED. The code for characters, skills,
+spells, gold, experience and items is original.
 
-The editor build depacks the supplied SJ/Amok program, preserving its original
-character, skill, spell, gold, experience and item editing logic. The build
-adapts its text output, numeric formatting, cursor positioning and keyboard
-input for TED. Its screen and color RAM occupy `$6400` and `$6000`. The wrapper
-runs at `$A000`, characters at `$8000..$88FF`, and the bundled item library at
-`$4000`. IRQs remain masked while the UI owns its original zero-page variables.
+Screen RAM is at `$6400`, colour RAM at `$6000`, the wrapper at `$A000`,
+characters at `$8000..$88FF` and the item library at `$4000`.
+IRQs stay disabled while the editor uses its zero page variables.
 
-Opening the editor reads side 0 blocks `$CD..$D5` through TCBM2SD U0. S asks
-for confirmation and writes only those nine character sectors, then reads them
-back for verification. R asks before discarding edits and rereading the current
-save. Q asks before returning to startup, where S and native Continue
-resume the saved game. A KERNAL workspace snapshot restores ordinary disk I/O
-for this handoff. The item library is bundled with the executable.
+The editor reads side 0 blocks `$CD..$D5` via U0. S writes just those nine
+sectors and reads them back. R discards the changes and reloads the save.
+Q restores the KERNAL workspace for disk I/O and returns to startup.
+All three ask for confirmation.
 
-The finished image has 148 free DOS blocks. Two additional complete saves of
-65 sectors each would fit with 18 blocks left. The editor currently operates
-on the game's existing save area.
+There are 148 free blocks left. A full save takes 65 sectors, so two more
+would fit. For now the editor uses the game's own save.
 
-Run the public-entry regression from the game directory with
+From `dragon_wars_d82/` run
 
 ```sh
 python3 tests/test_startup_editor.py --pi1551 tests/build/pi1551
 ```
 
-This test uses physical TED matrix input for startup and the original editor
-UI, checks cancelled writes, compares the complete D82 after an edit, rereads
-the save, discards an unsaved edit and returns through startup to the game.
-It checks the built-in item browser and assignment, edits skills, spells and
-32-bit gold without saving them, and checks the edited 42/43 attributes in
-the native game overview after Continue. It captures each editor page under
-`tests/build/startup-editor/`. Run `tests/test_vice.py` for the native Save,
-cold Continue, paragraph reader and sector-boundary regressions.
+The test sends keys through the emulated TED keyboard matrix. It cancels
+a write, saves an edit, compares the whole D82, reloads the characters
+and discards an unsaved edit. It also tries the item library, skills,
+spells and 32-bit gold. After Continue it checks the edited attributes
+(42 and 43) in the game. Screenshots go to `tests/build/startup-editor/`.
+
+`tests/test_vice.py` also checks Save, Continue after a cold start, the
+paragraph reader and reads across sector boundaries.

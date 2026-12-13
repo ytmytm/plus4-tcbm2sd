@@ -1,4 +1,3 @@
-
 # Dragon Wars
 
 Origin: https://plus4world.powweb.com/software/Dragon_Wars
@@ -25,36 +24,29 @@ Utilities will start but will not work - maybe that will be patched in the futur
 
 ## Plus/4 ending fix
 
-The original Plus/4 port retained the C64 victory program. The correction
-replaces its VIC drawing and SID/IRQ setup with a TED bitmap renderer and
-native Plus/4 keyboard interrupt. It converts the eleven picture arrays to TED
-colors and retains the original epilogue sequence, animation and final
-"The End" screen. The epilogue is silent.
+The Plus/4 version still had the C64 ending. I converted all 11 pictures to TED colours and replaced the VIC
+drawing routines and SID/IRQ setup with a TED bitmap routine and a Plus/4
+keyboard interrupt. The animation and The End are there. No sound.
 
-The TCBM2SD version includes this correction in its standard output:
 [Dragon_Wars-tcbmfast.zip](../Dragon_Wars-tcbmfast.zip?raw=true) contains
-`dragon_wars-tcbmfast.d64` and the original disks 2-5. Switch images with
-NEXT/PREV as before. The [single D82 edition](../dragon_wars.d82?raw=true)
-also includes the corrected ending.
+`dragon_wars-tcbmfast.d64` and the original disks 2–5. Use NEXT/PREV as before.
+I also put the fix in the [D82 version](../dragon_wars.d82?raw=true).
 
 For the original 1551 loader, download
 [dragon wars fixed ending (1551).zip](../dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true).
 It contains `dragon_wars_1-fixed-ending.d64` and the original disks 2-5.
-Only the victory resource is changed; the DOS directory, BAM and boot loader
-are preserved.
+I changed only the ending on disk 1. The directory, BAM and loader are intact.
 
 An optional [IPS binary patch](ending-plus4.ips?raw=true) contains the changed
 bytes and their positions. Apply it to a copy of the original boot D64.
 
-Build the standard TCBM2SD archive and the separate original-loader correction
-from this directory:
+Build both versions from this directory with
 
 ```sh
 make -C src
 ```
 
-The ending correction is part of the normal D64 build. To regenerate only the
-original-loader image and optional IPS patch (Python 3 and ACME required):
+For just the 1551 disk and IPS patch use Python 3 and ACME.
 
 ```sh
 python3 patch_ending.py src/dragon_wars_1.d64 src/dragon_wars_1-fixed-ending.d64 --ips ending-plus4.ips
@@ -63,10 +55,7 @@ python3 patch_ending.py src/dragon_wars_1.d64 src/dragon_wars_1-fixed-ending.d64
 The patcher reuses the [TED ending assembly](../dragon_wars_d82/src/ending.asm)
 and [picture converter](../dragon_wars_d82/src/ending.py) from the D82 version.
 
-Automated walkthrough and epilogue checks are documented in
-[tests/README.md](tests/README.md).
-
-The corrected ending with the original 1551 loader was verified in YAPE 1.3.0
-using full 1551 CPU emulation, from a native save immediately before the final
-action through all four epilogue scenes and The End. The tested VICE builds
-failed before the intro; see the [test notes](tests/README.md#original-1551-loader).
+I tested the original 1551 loader in YaPe 1.3.0 with full drive CPU emulation.
+I continued from a save at the pit and checked all four scenes and The End.
+The VICE builds I tried stopped before the intro.
+See [walkthrough tests](tests/README.md) and [1551 notes](tests/README.md#original-1551-loader).

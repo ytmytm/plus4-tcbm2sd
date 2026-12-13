@@ -1,6 +1,16 @@
-# The Goonies · TCBM2SD
+The Goonies patched for TCBM2SD and Pi1551
 
-Mount the D80 in TCBM2SD on device 8 on a PAL Plus/4. [Download The Goonies (D80)](../goonies.d80?raw=true)
+by Maciej 'YTM/Elysium' Witkowiak
+
+# Source
+
+Csory's 1551 version from https://plus4world.powweb.com/software/Goonies
+
+# Notes
+
+[Download The Goonies (D80)](../goonies.d80?raw=true)
+
+PAL Plus/4, device 8.
 
 ```basic
 LOAD"GOONIES",8
@@ -9,18 +19,18 @@ RUN
 
 Press Space at the crack intro, then use fire on joystick port 2 to start the game.
 
-The original 1551 release stores its title, game and rooms in chains listed in a private sector table. The D80 gives each chain the two-character key the game already uses and reads it through TCBMFAST. The patch keeps the original title and unpackers.
+The 1551 version has its own table of sector chains for the title, game
+and rooms. I made each chain a file and used the game's two letter keys
+as filenames for TCBMFAST. I kept the title and unpackers.
 
-YaPe with a 1551 confirmed how the original passes the first key and load address. VICE with the TCBM2SD backend verified the intro, the title and the first playable room. The trace recorded fast reads of `AA`, `GO`, `LD`, `TI` and `LH`.
+I traced the first key and load address in YaPe with a 1551. In VICE
+I checked the intro, title and first room. The game loads `AA`, `GO`,
+`LD`, `TI` and `LH`.
 
-## Building
+## Tools
 
-Use Python 3, ACME and VICE's `c1541`. The builder verifies the SHA-256 of Csory's original 1551 image.
+Python 3, ACME, c1541 (from VICE)
 
-```sh
-make
-```
+## Makefile
 
-Run this from this directory. The source D64 images are included in the
-repository. Make runs the build tools. `build.py` handles binary patches and
-image layout. `make clean` removes the intermediate `build/` directory.
+`make` checks the source D64 and builds `../goonies.d80`.

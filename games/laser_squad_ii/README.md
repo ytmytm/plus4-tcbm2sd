@@ -1,13 +1,25 @@
-# Laser Squad II · TCBM2SD
+Laser Squad II patched for TCBM2SD and Pi1551
 
-Mount the D80 in TCBM2SD on device 8 on a PAL Plus/4. [Download Laser Squad II (D80)](../laser_squad_ii.d80?raw=true)
+by Maciej 'YTM/Elysium' Witkowiak
+
+# Source
+
+[Original and trained versions](https://plus4world.powweb.com/software/Laser_Squad_II). I used the 1992 disk.
+
+# Notes
+
+[Download Laser Squad II (D80)](../laser_squad_ii.d80?raw=true)
+
+PAL Plus/4, device 8.
 
 ```basic
 LOAD"LASER SQUAD II",8
 RUN
 ```
 
-The boot opens the original scenario menu after initializing the unpacked game from the 1992 disk. All five scenarios are on the D80. The disk startup screens are skipped.
+I skipped the disk intros so the game starts at the scenario menu.
+All five scenarios are on the D80. Use a 7501/8501. I had problems with
+a 6502 in the earlier version.
 
 ## Keyboard deployment
 
@@ -23,27 +35,16 @@ directory via U0, keeping the disk mounted. Slots 1–7 use PRG names I–O.
 Choosing an occupied slot replaces that save. Keep the disk layout intact.
 Disk validation can free the blocks reserved for unused slots.
 
-In patched VICE with both drive backends, slot 1 loaded after a cold start.
-Saving to slot 7 from the options menu and reloading it returned to turn 1.
+In VICE with both drives I loaded slot 1 after a cold start, saved
+to slot 7 from the menu and loaded it again. I was back in turn 1.
 
-## Source and credits
+## Tools
 
-Original and trained versions: [Laser Squad II](https://plus4world.powweb.com/software/Laser_Squad_II).
+Python 3, ACME, Exomizer, c1541 (from VICE)
 
-TCBM2SD patch by Maciej 'YTM/Elysium' Witkowiak.
+## Makefile
 
-The earlier patch notes reported a 6502 compatibility problem. The D80 release
-targets a PAL Plus/4 with its 7501/8501 CPU. The old loader addresses and build
-instructions refer to the earlier implementation.
+`make` checks the source D64 and builds `../laser_squad_ii.d80`.
 
-## Building
-
-Use Python 3, ACME, Exomizer and VICE's `c1541`. The builder verifies the SHA-256 of the original D64. `startup.bin.exo` holds the initialized original engine before a scenario is selected. It stores `$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in order.
-
-```sh
-make
-```
-
-Run this from this directory. The source D64 images are included in the
-repository. Make runs the build tools. `build.py` handles binary patches and
-image layout. `make clean` removes the intermediate `build/` directory.
+`startup.bin.exo` contains RAM just before selecting a scenario,
+`$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in that order.

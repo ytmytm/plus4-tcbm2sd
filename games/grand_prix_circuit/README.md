@@ -1,22 +1,21 @@
-# Grand Prix Circuit · TCBM2SD
+Grand Prix Circuit patched for TCBM2SD and Pi1551
 
-Mount the writable D80 on device 8 with TCBM2SD or Pi1551 on a PAL Plus/4. [Download Grand Prix Circuit (D80)](../grand_prix_circuit.d80?raw=true)
+by Maciej 'YTM/Elysium' Witkowiak
+
+# Source
+
+Ceekay's 1551 version from https://plus4world.powweb.com/software/Grand_Prix_Circuit
+
+# Notes
+
+[Download Grand Prix Circuit (D80)](../grand_prix_circuit.d80?raw=true)
+
+PAL Plus/4, device 8. Leave the D80 writable for lap records.
 
 ```basic
 LOAD"GRAND PRIX",8
 RUN
 ```
-
-The boot skips the introductory loaders and opens the original car selection
-screen. All files on this D80 are PRGs. Both TCBMFAST and the KERNAL request
-game data by a single character. TCBM2SD treated the old `B,S` request as a
-literal filename, which caused flashing stripes immediately after RUN.
-
-The driver name starts empty and Practice defaults to five laps. The boot
-initializes the settings at `$FF40–$FF7F` and redirects the KERNAL IRQ vector
-at `$0314` to a temporary handler. This prevents a freeze at `LOADING` if
-an interrupt fires after the car menu reuses `$0340` and before the race
-loader installs its own handler there.
 
 ## Driving
 
@@ -26,53 +25,57 @@ Use **Z/X** to steer and **W** to brake. Press **Esc** to end Practice
 and **Space** to advance through each results table, even when the first
 table already says `LOADING`.
 
+## Loader
+
+I skipped the intro loaders so the game starts at the car selection screen. All files on this D80 are PRGs. Both TCBMFAST and the KERNAL request
+game data by a single character. TCBM2SD treated the old `B,S` request as a
+literal filename, which caused flashing stripes immediately after RUN.
+
+The driver name starts empty and Practice defaults to five laps. The boot
+initializes the settings at `$FF40–$FF7F` and redirects the KERNAL IRQ vector
+at `$0314` to a temporary handler. This prevents a freeze at `LOADING` if
+an interrupt fires after the car menu reuses `$0340` and before the race
+loader installs its own handler there.
+
 The results screen saves lap records directly to the original single-sector
 files because Pi1551 rejects overwriting them with `@:name,S`. The build
 records their sector addresses, so keep the files in their original positions
 on the D80. The results loader also restores TCBMFAST and the temporary
 IRQ handler when it reloads the car menu.
 
-Some Pi1551 2.01 builds acknowledge the last byte before the SD card
+Use Pi1551 2.02 or later. Some 2.01 builds acknowledge the last byte before the SD card
 finishes writing. The game now waits for the drive to clear its status
 before requesting the car menu. This prevents a stall at `LOADING` with
 music still playing after the results tables disappear.
 
-## Verification
+## Tests
 
-The TCBM2SD firmware's disk image reader opened all 32 PRGs and returned
-the same bytes as the build inputs. In VICE, a test adapter using that
-reader reproduced the old startup error and reached the [car selection
-screen](tests/start.png) with the new D80.
+I traced the original boot in YaPe with a 1551. I checked all 32 PRGs
+against the source files with the TCBM2SD image reader. In VICE I could
+reproduce the old startup problem and get to the [car menu](tests/start.png)
+with the new disk.
 
-YaPe with a 1551 was used to trace the original boot. In VICE with the
-Pi1551 backend, the regression test starts from a cold boot, selects
-McLaren and Practice, enters a driver name, replaces the lap count with
-`5` and presses Shift. The test checks that the game loads `K` and
-reaches the cockpit on [Canada](tests/canada.png) and [Brazil](tests/brazil.png).
+With Pi1551 I tried McLaren, Practice, a driver name, 5 laps and Shift.
+The test checks that `K` loads and the cockpit comes up on
+[Canada](tests/canada.png) and [Brazil](tests/brazil.png).
 
-In VICE with the Pi1551 backend, the restart test exits Practice with Esc,
-advances through both results screens and checks that the game saves the
-record sector and reloads `W` through TCBMFAST. It then selects McLaren
-again in the [car menu](tests/return.png), checks that the driver name and
-five laps are still set, and starts a [second session in Brazil](tests/restart.png)
-without resetting the computer.
+After Esc and both results tables I checked the record write and the
+TCBMFAST load of `W`. Back in the [car menu](tests/return.png) I chose
+McLaren again. The name and lap count were still there and I could
+[start another race in Brazil](tests/restart.png).
 
-The SD timing test resumes at the Practice Esc handler on Canada and
-advances both tables with Space. With an 80 ms SD sync delay and a 35 µs
-idle polling delay, Pi1551 revision `4daf535` reproduced the freeze on the
-previous D80. The updated image must write sector 46/11, load `W` and
-reach the car menu keyboard poll at `$2C26` on both `4daf535` and `dbbe46e`.
+To reproduce the hang on the previous D80 I used Pi1551 `4daf535`,
+80 ms SD sync delay and 35 µs idle polling delay. Start at the Canada
+Practice Esc handler and press Space at both tables. On `4daf535` and
+`dbbe46e` check for a write to 46/11, a load of `W` and the keyboard
+loop at `$2C26`.
 
-## Building
+## Tools
 
-Use Python 3, ACME, Exomizer and VICE's `c1541`.
+Python 3, ACME, Exomizer, c1541 (from VICE)
 
-```sh
-make
-```
+## Makefile
 
-Run this from this directory. The source D64 images are included in the
-repository. Make runs the build tools. `build.py` handles binary patches and
-image layout. `make clean` removes the intermediate `build/` directory.
+`make` checks the source D64 and builds `../grand_prix_circuit.d80`.
 
-The build verifies the SHA-256 of Ceekay's 1551 image. `startup.bin.exo` contains the game's initialized RAM at the first car selection keyboard poll. It stores `$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in order. The build unpacks it with Exomizer and installs the loader at `$064a` and in the copy the game uses to reinstall its disk routines.
+`startup.bin.exo` contains the game's initialized RAM at the first car selection keyboard poll. It stores `$0000–$00ff`, `$0300–$fcff` and `$ff40–$ffff` in order. The build unpacks it with Exomizer and installs the loader at `$064a` and in the copy the game uses to reinstall its disk routines.

@@ -1,9 +1,16 @@
-# Ingrid's Back for TCBM2SD
+Ingrid's Back patched for TCBM2SD and Pi1551
 
-[Download the D80 image](../ingrids_back.d80?raw=true).
+by Maciej 'YTM/Elysium' Witkowiak
 
-Both original sides, all three parts and their pictures fit on one D80. On a
-Plus/4 with 64 KB RAM and TCBM2SD, device 8:
+# Source
+
+Ingrid's Back from [Plus/4 World](https://plus4world.com/software/Ingrids_Back).
+
+# Notes
+
+[Download the D80 image](../ingrids_back.d80?raw=true)
+
+Plus/4 with 64 KB RAM, device 8. All three parts and pictures are on the D80.
 
 ```basic
 LOAD"*",8
@@ -12,50 +19,42 @@ RUN
 
 Press Shift at the page prompt, then choose a part.
 
-On TCBM2SD and Pi1551, keep the D80 mounted when asked for a save or game
-disk. The game skips the original I0 command, which ejects the image on
-TCBM2SD. Pictures and part changes now use the same mounted disk throughout.
+Leave the disk in when asked for a game or save disk.
+I removed `I0` because it unmounts the image on TCBM2SD.
 
-SAVE writes sectors via U0. RESTORE loads the named PRG via TCBMFAST.
-The D80 reserves space for 24 saves. Use a distinct name of up to 16
-characters for each position, avoiding names already used by the game.
-Reusing a save name replaces that position. Keep the disk layout intact.
-Disk validation can free the blocks reserved for unused slots.
+`SAVE` writes sectors with U0. `RESTORE` reads the PRG with TCBMFAST.
+There is room for 24 saves. Use up to 16 characters for the name.
+Use the same name to overwrite a save. Avoid the game's own filenames.
+
+Don't use VALIDATE. It frees the blocks I reserved for future saves.
 
 RAM save/restore and undo remain available.
 
-## Build
+## Tools
 
-Requires `acme`, `exomizer` and `c1541`:
+Python 3, ACME, Exomizer, c1541 (from VICE)
 
-```sh
-make
-```
+## Makefile
 
-Run this from this directory. The source D64 images are included in the
-repository. Make runs the build tools. `build.py` handles binary patches and
-image layout. `make clean` removes the intermediate `build/` directory.
+`make` checks the source D64s and builds `../ingrids_back.d80`.
 
-Both source hashes are checked. The initial loader and its replacement copy
-installed by the intro are patched at `$0572`. The build unpacks both RLE
-programs directly from side 1 and repacks them with Exomizer.
+I unpacked the two RLE programs from side 1, patched the loader at `$0572`
+in both of them and repacked them with Exomizer.
 The loader covers `$5000–$77CE` (entry `$7400`) and skips the
 1551 question. The intro covers `$1000–$CFFF` (entry `$5000`). Its first 16 KB
 contain the character sets and screens for the opening credits.
 
-## Verification
+## Tests
 
-The original was inspected in YaPe with 1551 CPU emulation. The rebuilt D80
-was cold-booted in VICE with the TCBM2SD backend. The [opening credits](tests/intro.png)
-and [title picture](tests/title.png) displayed correctly. Selecting part 1
-reached the village hall in Little Moaning.
+I traced the original in YaPe with 1551 CPU emulation and checked the
+[opening credits](tests/intro.png) and [title picture](tests/title.png)
+in VICE. Part 1 starts in the village hall in Little Moaning.
 
-The earlier [test run](tests/results.json) covered the remaining parts and
-disk saves. Parts 2 and 3 were read through the native part loader
-and compared byte for byte with their original 37,056 byte payloads. The original
-picture callback also displayed picture 2. SAVE created a 9 block PRG, and
-RESTORE read it and returned to the saved village hall state. DEL credits survived
-the save. This is loader and state persistence testing, not a full playthrough.
+I tried `SAVE`, `NORTH` and `RESTORE` with both drives in VICE.
+I could load the save after restarting and switch to part 2.
 
-[Test results and screenshots](tests/). Original:
-[Plus/4 World](https://plus4world.com/software/Ingrids_Back).
+In the [earlier test](tests/results.json) I compared parts 2 and 3 with
+the originals (37,056 bytes each), checked picture 2 and saved a 9 block
+PRG. The DEL entries were still there after saving.
+
+[Test results and screenshots](tests/).

@@ -1,40 +1,52 @@
-# Battle Chess 1551 · TCBM2SD
+Battle Chess 1551 patched for TCBM2SD and Pi1551
 
-[Battle Chess na jednym D80](../battle_chess.d80?raw=true) zawiera obie strony wersji 1551 Ceekaya. Zamontuj obraz na urządzeniu 8 i uruchom:
+by Maciej 'YTM/Elysium' Witkowiak
+
+# Source
+
+Ceekay's [Battle Chess 1551](https://plus4world.powweb.com/software/Battle_Chess_1551).
+
+# Notes
+
+[Battle Chess na jednym D80](../battle_chess.d80?raw=true)
+
+Both sides on one D80. Use device 8.
 
 ```basic
 LOAD"BATTLE CHESS",8
 RUN
 ```
 
-Spacja przewija dwa ekrany wprowadzenia. Gra automatycznie wybiera strony A i B i zapisuje partie w tym samym D80. Kopiarka dyskietek została pominięta przy starcie, ponieważ obie strony są już w obrazie.
+Press Space to skip each of the two intro screens. I skipped the disk
+copier altogether. The game selects side A or B and saves on the same D80.
 
-## Źródło i autorstwo
+## Tools
 
-Wersja 1551 Ceekaya: [Battle Chess 1551](https://plus4world.powweb.com/software/Battle_Chess_1551).
+Python 3, ACME, c1541 (from VICE)
 
-Patch TCBM2SD: Maciej „YTM/Elysium” Witkowiak.
+## Makefile
 
-## Budowanie
+`make` checks both original D64s and builds `../battle_chess.d80`.
 
-Wymaga Pythona 3, ACME i `c1541` z VICE. Użyj obu obrazów 1551 z wersji Ceekaya. Skrypt sprawdza ich sumy SHA-256 i zachowuje wejściowe D64.
+## Loader
+
+I put side A on tracks 1–35 and B on 40–74, kept the sector numbers and
+reserved both sides in the BAM. KERNAL loads the first PRG. From then on
+the game reads and writes sectors with U0.
+
+At `$23c9` I kept the original buffer pointer and the option to skip the
+start of the sector. The raster interrupt still switches the TED clock.
+I removed two writes to the old loader.
+
+## Tests
+
+Use the same patched VICE as for Dragon Wars D82.
 
 ```sh
-make
+python3 -B tests/test_vice.py /path/to/xplus4
 ```
 
-Run this from this directory. The source D64 images are included in the
-repository. Make runs the build tools. `build.py` handles binary patches and
-image layout. `make clean` removes the intermediate `build/` directory.
-
-## Dostęp do dysku
-
-Strona A zajmuje ścieżki 1–35, a B ścieżki 40–74. Numery sektorów pozostają takie jak w D64. Sektory obu stron są zarezerwowane w BAM. KERNAL ładuje publiczny PRG, a gra używa poleceń U0 TCBM2SD do szybkich odczytów i zapisów sektorowych. Wejście `$23c9` zachowuje konwencję wskaźnika i pomijania początku sektora, której używa oryginalny kod. Przerwanie rastrowe nadal przełącza zegar TED, a dwa zapisy do pamięci poprzedniego loadera zostały usunięte.
-
-## Test w VICE
-
-```sh
-python3 -B tests/test_vice.py /ścieżka/do/xplus4-z-backendem-tcbm2sd
-```
-
-Test oczekuje wersji VICE z backendem Pi1551 TCBM2SD używanym przez testy Dragon Wars D82. Montuje kopię D80, ładuje grę przez KERNAL, przechodzi przez intro do planszy i sprawdza zapis oraz odczyt pierwszego slotu. Obraz wydania pozostaje gotowy do nowej gry.
+The test boots a copy of the D80 and calls the game's Save and Load
+routines from the monitor on the initial board. It changes two bytes
+in RAM before loading, compares all 256 bytes afterwards and checks
+that only sector 74/10 changed on disk.

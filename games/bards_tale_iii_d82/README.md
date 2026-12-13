@@ -1,4 +1,13 @@
-# Bard's Tale III for Plus/4 and TCBM2SD
+Bard's Tale III patched for TCBM2SD and Pi1551 (D82)
+
+by Maciej 'YTM/Elysium' Witkowiak
+
+# Source
+
+[Csory's Plus/4 version](../bards_tale_iii/). I put Boot, Character,
+Dungeon A and Dungeon B on one disk.
+
+# Notes
 
 Mount [bards_tale_iii.d82](../bards_tale_iii.d82?raw=true) on TCBM2SD device 8
 and start it from BASIC.
@@ -8,43 +17,35 @@ LOAD"BARDS TALE III",8,1
 RUN
 ```
 
-At startup, the D82 asks `DO YOU WANT TO USE CODEWHEEL (Y/N)?` in white
-on a black screen. Press Y to keep the original codewheel challenges or N
-to skip them. Other keys leave the question on screen. The choice applies
-until the next restart. With N, the trainer supplies the correct answer
-automatically using the game's own codewheel calculation.
+At `DO YOU WANT TO USE CODEWHEEL (Y/N)?` press Y to play as usual or N
+to have the game answer its own questions. This lasts until you restart.
 
-The image contains the Boot, Character, Dungeon A and Dungeon B disks. The game
-selects the requested disk automatically. Character and game writes go to the
-mounted image through TCBM2SD. Use the original D64 set for the title screen's
-U/Utility backup and transfer tools, which expect separate disks.
+The game switches sides automatically and saves to the D82. For the U/Utility
+backup and transfer options you'll still need the separate D64s.
 
-Run `make -C bards_tale_iii_d82/src` from the games directory to build the
-image. The builder keeps the original sector numbers and adds 0, 39, 74 or 109
-to the track number, depending on the selected disk. It reserves all 2732
-original sectors in the D82 BAM and compares their contents after adding the
-boot program and patch credit. The loader applies that offset to U0 reads and
-writes.
-Exomizer compresses the patched boot PRG into a self-extracting Plus/4 loader.
-The D82 directory shows the patch credit `PATCHED FOR TCBM2SD BY YTM/ELYSIUM
-2026` centered in the 16-character name field between two dashed rules. All
-five lines are DEL entries.
+## Makefile
 
-Run `make -C bards_tale_iii_d82/src test` to run the sector test and the replay
-against disposable images using the same `build/vice-browser/xplus4` backend as
-Dragon Wars D82. The sector test checks KERNAL LOAD, the original intro,
-restoring the supplied party from Character into Dungeon B, and U0 writes
-to the Character disk. Run `tests/test_vice.py` with `--pi1551 /path/to/pi1551`
-to select another Pi1551 checkout.
+From `games/` run `make -C bards_tale_iii_d82/src`.
 
-The trainer regression checks both Y and N, ignores an unrelated key at the
-startup question, and verifies reads from all four disk sides and writes to
-Character. It also checks that the codewheel patch preserves the sector
-loader's Y register. A separate VICE replay reached Malefia through the native
-EVIL travel spell with N selected and no codewheel input.
+I kept the sector numbers and added 0, 39, 74 or 109 to the track number
+for U0 reads and writes. The build reserves all 2732 sectors in the BAM
+and checks them after writing the Exomizer packed boot file and DEL entries.
 
-The shared assembly still produces a byte-for-byte identical D64 boot program.
-The startup question and automatic codewheel answers are enabled for D82.
+The D64s use the same source. The codewheel option is for D82 only.
+I compared the D64 boot program byte for byte with the previous version.
+
+## Tests
+
+`make -C bards_tale_iii_d82/src test` runs the sector test and replay on
+copies of the disk. Use the same `build/vice-browser/xplus4` as for Dragon
+Wars D82. For another Pi1551 checkout pass `--pi1551 /path/to/pi1551` to
+`tests/test_vice.py`.
+
+I checked KERNAL LOAD, the intro, restoring the supplied party in Dungeon B
+and saving to Character. The test tries both answers to the codewheel
+question, checks that other keys are ignored and that the patch leaves
+the loader's Y register alone. It reads all four sides. With N selected
+I also used the EVIL spell to get to Malefia without the codewheel.
 
 ## Walkthrough and replay
 
@@ -84,19 +85,18 @@ running the original game menus, movement and map scripts.
 
 ## Full D82 campaign verification
 
-The full test used the pre-trainer image from commit `e641c35`, with SHA-256
+I played through the D82 before adding the trainer, at commit `e641c35`, with SHA-256
 `536425cd8e79a3001ea2e7f4577060999a755ed3b817f4fd11782f42934c9976`.
-It started with a new party in the Refugee Camp and continued
-through every main quest, all six statue releases in Malefia, the final
-battles and Tarjan's epilogue. It used the released D82 in the patched
-TCBM2SD VICE build, with automatic disk selection throughout.
+I started a new party in the Refugee Camp and played through the main
+quests, freed all six statues in Malefia and got to Tarjan's epilogue.
+I used VICE with TCBM2SD and automatic disk changes. Twice I had to
+restart VICE and continue with the same party from a checkpoint.
 
-The test boosted party stats and ordinary combat magic, replenished depleted
-spell points and bypassed random encounters. The game handled the quest
-items, puzzles, travel spells, scripted fights and ending. The same party
-resumed from recorded checkpoints after two emulator process interruptions.
+For this run I raised the party's stats and combat magic, topped up spell
+points and skipped random encounters. I left the quest items, puzzles,
+travel spells and scripted fights to the game.
 
-The local evidence under `tests/build/verified-full-campaign/` contains an
+I kept the recordings locally in `tests/build/verified-full-campaign/`. There is an
 accelerated MP4, the ending images and a recording archive with key logs,
 monitor commands, emulator snapshots and instructions for independent
 checkpoint replays. The VICE screenshots clip the lower part of the picture.
@@ -104,14 +104,14 @@ The archive includes the full ending bitmap and frames with the scrolling
 speech rendered from VICE RAM. YAPE 1.3.0 also displayed the same bitmap
 with the lower part visible.
 
-From the games directory, check the extracted recording against the D82:
+Run this from `games/` to check the extracted recording against the D82.
 
 ```sh
 python3 bards_tale_iii_d82/tests/verify_campaign_recording.py \
     /path/to/campaign-recording /path/to/e641c35-bards_tale_iii.d82 --finished
 ```
 
-The audit verifies the event order and the mounted image. Withdrawing five
+The script checks the order of events and the disk image. Withdrawing five
 relics from storage changed five bytes in the Character disk's storage
 sector. A separate replay reproduced the whole resulting D82 byte for byte.
 Separate checkpoint replays also covered the Gelidia lenses, the Tarmitia

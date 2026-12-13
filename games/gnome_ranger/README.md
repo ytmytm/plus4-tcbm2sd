@@ -1,53 +1,52 @@
-# Gnome Ranger for TCBM2SD
+Gnome Ranger patched for TCBM2SD and Pi1551
 
-[Download the D80 image](../gnome_ranger.d80?raw=true).
+by Maciej 'YTM/Elysium' Witkowiak
 
-Both original sides, all three parts and their pictures are on one D80. Use a
-Plus/4 with 64 KB RAM and TCBM2SD, device 8:
+# Source
+
+Gnome Ranger from [Plus/4 World](https://plus4world.com/software/Gnome_Ranger).
+
+# Notes
+
+[Download the D80 image](../gnome_ranger.d80?raw=true)
+
+Plus/4 with 64 KB RAM, device 8. All three parts and pictures are on the D80.
 
 ```basic
 LOAD"*",8
 RUN
 ```
 
-On TCBM2SD and Pi1551, keep the D80 mounted when asked for a save or game
-disk. The game skips the original I0 command, which ejects the image on
-TCBM2SD. Pictures and part changes now use the same mounted disk throughout.
+Leave the disk in when asked for a game or save disk.
+I removed `I0` because it unmounts the image on TCBM2SD.
 
-SAVE writes sectors via U0. RESTORE loads the named PRG via TCBMFAST.
-The D80 reserves space for 24 saves. Use a distinct name of up to 16
-characters for each position, avoiding names already used by the game.
-Reusing a save name replaces that position. Keep the disk layout intact.
-Disk validation can free the blocks reserved for unused slots.
+`SAVE` writes sectors with U0. `RESTORE` reads the PRG with TCBMFAST.
+There is room for 24 saves. Use up to 16 characters for the name.
+Use the same name to overwrite a save. Avoid the game's own filenames.
+
+Don't use VALIDATE. It frees the blocks I reserved for future saves.
 
 RAM SAVE, RAM RESTORE, OOPS and the original diary question remain available.
 
-## Build
+## Tools
 
-Requires `acme`, `exomizer` and `c1541`:
+Python 3, ACME, Exomizer, c1541 (from VICE)
 
-```sh
-make
-```
+## Makefile
 
-Run this from this directory. The source D64 images are included in the
-repository. Make runs the build tools. `build.py` handles binary patches and
-image layout. `make clean` removes the intermediate `build/` directory.
+`make` checks the source D64s and builds `../gnome_ranger.d80`.
 
-Both original disk hashes are checked. The initial loader and the replacement
-loader installed by the intro are patched at `$0572`. Both programs are repacked
-with Exomizer, adjusting the intro entry from `$1010` to `$100D`.
+I patched the loader at `$0572` twice, once in the loader itself and
+once in the copy installed by the intro. I repacked both with Exomizer
+and changed the intro entry from `$1010` to `$100D`.
 `loader-native.prg.exo` and `intro-native.prg.exo` hold the unpacked native programs
 at `$6000–$77CE` (entry `$7400`) and `$5000–$CFFF` (entry `$5000`).
 
-## Verification
+## Tests
 
-The original loader was inspected in YaPe with 1551 CPU emulation. The rebuilt
-D80 cold boots in VICE with the TCBM2SD backend and displays the opening picture
-and text. Parts 2 and 3 were loaded through the native part loader and compared
-byte for byte with the original 37,056 byte payloads. Disk SAVE and RESTORE were
-tested through the game's prompts. This covers loading and state persistence,
-not a complete playthrough of the adventure.
+I traced the original loader in YaPe with 1551 CPU emulation. In VICE I
+checked the opening picture and text and compared parts 2 and 3 with
+the originals (37,056 bytes each).
 
-[Test results and screenshots](tests/). Original:
-[Plus/4 World](https://plus4world.com/software/Gnome_Ranger).
+I tried `SAVE`, `EAST`, `RESTORE` and loading the save again after a restart
+in VICE with both drives. [Test results and screenshots](tests/).
