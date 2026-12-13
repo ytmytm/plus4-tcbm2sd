@@ -10,10 +10,17 @@ LOAD"*",8
 RUN
 ```
 
-Filename loading uses TCBMFAST. Native disk SAVE uses standard TCBM; RESTORE uses TCBMFAST. Both use the same
-mounted image; leave it selected when the game asks for a save or game disk. RAM SAVE,
-RAM RESTORE and OOPS remain available. The game's original diary question is
-retained. The directory reserves 24 slots for saves before the framed DEL credits.
+On TCBM2SD and Pi1551, keep the D80 mounted when asked for a save or game
+disk. The game skips the original I0 command, which ejects the image on
+TCBM2SD. Pictures and part changes now use the same mounted disk throughout.
+
+SAVE writes sectors via U0. RESTORE loads the named PRG via TCBMFAST.
+The D80 reserves space for 24 saves. Use a distinct name of up to 16
+characters for each position, avoiding names already used by the game.
+Reusing a save name replaces that position. Keep the disk layout intact.
+Disk validation can free the blocks reserved for unused slots.
+
+RAM SAVE, RAM RESTORE, OOPS and the original diary question remain available.
 
 ## Build
 

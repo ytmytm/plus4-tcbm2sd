@@ -10,11 +10,19 @@ LOAD"*",8
 RUN
 ```
 
-Press Shift at the page prompt, then choose a part. Loading uses TCBMFAST.
-Native disk SAVE uses standard TCBM; RESTORE uses TCBMFAST. Both use the mounted
-D80; leave it selected when asked
-for a save or game disk. RAM save/restore and undo remain available. The directory reserves 24
-slots for saves before the framed DEL credits.
+Press Shift at the page prompt, then choose a part.
+
+On TCBM2SD and Pi1551, keep the D80 mounted when asked for a save or game
+disk. The game skips the original I0 command, which ejects the image on
+TCBM2SD. Pictures and part changes now use the same mounted disk throughout.
+
+SAVE writes sectors via U0. RESTORE loads the named PRG via TCBMFAST.
+The D80 reserves space for 24 saves. Use a distinct name of up to 16
+characters for each position, avoiding names already used by the game.
+Reusing a save name replaces that position. Keep the disk layout intact.
+Disk validation can free the blocks reserved for unused slots.
+
+RAM save/restore and undo remain available.
 
 ## Build
 

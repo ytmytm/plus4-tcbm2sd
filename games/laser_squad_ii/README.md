@@ -17,9 +17,14 @@ In *The Assassins*, the blue **D** squares near the starting cursor belong to th
 
 ## Disk access
 
-Mission and save-slot reads use TCBMFAST. Saving uses the KERNAL's standard TCBM protocol. Saved games use the one-character slot names the game requests when loading. The directory reserves seven slots before the credits.
+Mission and save-slot reads use TCBMFAST on TCBM2SD and Pi1551.
+Save Game loads a small writer from file S. It writes the position and
+directory via U0, keeping the disk mounted. Slots 1–7 use PRG names I–O.
+Choosing an occupied slot replaces that save. Keep the disk layout intact.
+Disk validation can free the blocks reserved for unused slots.
 
-VICE with the TCBM2SD backend verified loading The Assassins, deploying the full squad and starting turn 1, and writing and reloading save slot 1.
+In patched VICE with both drive backends, slot 1 loaded after a cold start.
+Saving to slot 7 from the options menu and reloading it returned to turn 1.
 
 ## Source and credits
 

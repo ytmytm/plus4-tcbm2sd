@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 work = ROOT / "build"
 sys.path.insert(0, str(ROOT.parent))
+from d80_save import reserve
 from battle_chess.build import offset, sectors_d64, sectors_d80
 
 SOURCE_SHA256 = "b1d56bea2dffe5fbf354ab78639cfe50de0ec6cecf87d1dbd0d73b6714a6a7c3"
@@ -33,7 +34,13 @@ def prepare():
     assert startup[0x0625:0x0628] == b"\x20\xd5\xff"
     startup[0x0625:0x0628] = b"\x20\x00\x07"
     assert startup[0x046d:0x046f] == b"\xa9\x10"
+    # Load S through the existing ROM wrapper instead of calling KERNAL SAVE.
+    assert startup[0x0480:0x0483] == bytes.fromhex("202d06")
+    startup[0x0465] = 1  # Secondary address 1, use the PRG load address.
+    startup[0x046a:0x046d] = bytes.fromhex("7c a0 04")
     startup[0x046e] = 1
+    # LDA #0, JSR $0621, BCS $0483, JMP $2000, then the filename S.
+    startup[0x0472:0x047d] = bytes.fromhex("a900 202106 b00a 4c0020 53")
     (work / "startup-zp.bin").write_bytes(capture[:0x100])
     (work / "startup-low.bin").write_bytes(startup[0x0300:0x1000])
     (work / "startup-core.bin").write_bytes(b"\x00\x10" + startup[0x1000:])
@@ -61,7 +68,7 @@ def finish():
         for slot in range(8)
         if image[directory + slot * 32 + 2] == 0x82
     ]
-    assert len(entries) == 7
+    assert len(entries) == 8
     image[directory + 32:third + 256] = bytes(third + 256 - directory - 32)
     image[directory:directory + 2] = bytes((39, 2))
     image[second:second + 2] = bytes((39, 3))
@@ -69,6 +76,8 @@ def finish():
     for index, entry in enumerate(entries[1:]):
         start = second + index * 32 + 2
         image[start:start + 30] = entry
+    for slot in range(7):
+        reserve(image, directory + 34 + slot * 32, slot, 80)
     bam = offset(38, 0, sectors_d80) + 6 + 38 * 5
     extra_directory_sectors = (1 << 2) | (1 << 3)
     assert image[bam + 1] & extra_directory_sectors == extra_directory_sectors

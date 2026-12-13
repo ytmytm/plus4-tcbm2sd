@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 work = ROOT / "build"
 sys.path.insert(0, str(ROOT.parent))
-from level9_directory import finish
+from level9_directory import finish, patch_save
 
 HASHES = ('36030bb32ff05ac450e438f2dad83b1eeb1fa0c7ba201a84e678cdec74d263a0', '0d0efa4c98f9fd1444699a53696a7fcee96709865d342a55ecc298bda218826a')
 
@@ -34,7 +34,7 @@ def prepare():
     for path, digest in zip(sources, HASHES):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected source disk: {path}")
-    driver = (work / "named-load.bin").read_bytes()
+    driver = patch_save(work)
     for name, base, marker, size, address in (
         ("loader", 0x5000, 0xdd, 0x27cf, 0x7572),
         ("intro", 0x1000, 0xb3, 0xc000, 0x5572),

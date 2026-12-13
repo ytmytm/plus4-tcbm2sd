@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 work = ROOT / "build"
 sys.path.insert(0, str(ROOT.parent))
-from level9_directory import finish
+from level9_directory import finish, patch_save
 
 HASHES = ('c80c838704ecacdccc2c2317662e58c15606e27239f65f7db6ad642682bfa010', 'ae4cede342043156b3d7becfe60235a00f0005fc019d5dd99b04934baeaa05f8')
 
@@ -19,7 +19,7 @@ def prepare():
     for path, digest in zip(sources, HASHES):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected source disk: {path}")
-    driver = (work / "named-load.bin").read_bytes()
+    driver = patch_save(work)
     for name in ("loader", "intro"):
         raw = work / f"{name}-native.prg"
         data = bytearray(raw.read_bytes())

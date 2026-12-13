@@ -1,6 +1,6 @@
 !cpu 6502
 !to "load.bin", plain
-; The game calls this from its ROM-enabled LOAD wrapper. Leave SAVE to the KERNAL.
+; The game calls this from its ROM-enabled LOAD wrapper.
 *=$0700
     lda $ad
     beq kernal
