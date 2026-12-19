@@ -8,7 +8,7 @@
 ; Since GEOS Kernal low code ($8C00-$9800) and high ($C000-$FD00) are already in place
 ; we just use the system routines.
 ;
-; After RESET GEOS Kernal should load 'GEOS BOOT' to $0900 and jump into $0903.
+; Legacy GEOS BOOT entry at $0903. Patched RAM RESET uses EnterDeskTop.
 
 .include "const.inc"
 .include "geossym.inc"
@@ -73,6 +73,10 @@ GeosReset:
         dex                                     ; 0930
         bpl     :-
         stx     $FF3F                           ; 0933
+
+	; Warm RESET after FirstInit: JMP EnterDeskTop to skip the drive prompts.
+	LoadB	$CED8, $4C
+	LoadW	$CED9, EnterDeskTop
 
         lda     #$30                            ; 0936
         ldx     curDeviceP4                     ; 0938
