@@ -4,7 +4,7 @@ LD=ld65
 ASMFLAGS=-t none -I inc
 
 # Define a list of targets
-TARGETS=drv1551.prg geosboot.prg
+TARGETS=drv1551.prg geosboot.prg warmreset.prg
 
 # Default rule to build all targets
 all: geostcbm.d64
@@ -15,9 +15,11 @@ all: geostcbm.d64
 %.prg: %.cfg %.o
 	$(LD) -C $< -o $@ -m $*.map $*.o
 
+warmreset.o: inc/jumptab.inc bin/geoskernal.bf40-fcff.prg
+
 # GEOS-TCBM disk
-geos.prg: $(TARGETS) bin/geoskernal.8c00-8fff.prg bin/geoskernal.bf40-fcff.prg
-	exomizer sfx 0x900 -s "lda #0 sta 65286" -t 4 -o "geos.prg" "geosboot.prg" "bin/geoskernal.8c00-8fff.prg" "drv1551.prg" "bin/geoskernal.bf40-fcff.prg"
+geos.prg: $(TARGETS) bin/geoskernal.8c00-8fff.prg
+	exomizer sfx 0x900 -s "lda #0 sta 65286" -t 4 -o "geos.prg" "geosboot.prg" "bin/geoskernal.8c00-8fff.prg" "drv1551.prg" "warmreset.prg"
 
 geostcbm.d64: geos.prg bin/geos_3_53-clean.d64
 	cp bin/geos_3_53-clean.d64 geostcbm.d64

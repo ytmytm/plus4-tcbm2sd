@@ -8,7 +8,7 @@
 ; Since GEOS Kernal low code ($8C00-$9800) and high ($C000-$FD00) are already in place
 ; we just use the system routines.
 ;
-; After RESET GEOS Kernal should load 'GEOS BOOT' to $0900 and jump into $0903.
+; Legacy GEOS BOOT entry at $0903. Patched RAM RESET uses EnterDeskTop.
 
 .include "const.inc"
 .include "geossym.inc"
