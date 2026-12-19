@@ -11,7 +11,7 @@ COMMON := Makefile build.py loader.asm tcbm.asm sources.sha256
 .PHONY: all clean originals
 .DELETE_ON_ERROR:
 
-all: ../Bards_Tale_I-tcbmfast.zip ../Bards_Tale_II-tcbmfast.zip originals
+all: ../bards_tale_i.d80 ../bards_tale_ii.d82 originals
 
 build/1/bardstale1-tcbmfast.d80: $(COMMON) g64.py game_i.asm reset.asm ateam.bin $(BT1_SOURCES)
 	sha256sum -c sources.sha256
@@ -46,11 +46,11 @@ bardstale1-tcbmfast.d80: build/1/bardstale1-tcbmfast.d80
 bardstale2-tcbmfast.d82: build/2/bardstale2-tcbmfast.d82
 	cp $< $@
 
-../Bards_Tale_I-tcbmfast.zip: bardstale1-tcbmfast.d80 release-i.txt package.py
-	$(PYTHON) package.py $< release-i.txt $@
+../bards_tale_i.d80: bardstale1-tcbmfast.d80
+	cp $< $@
 
-../Bards_Tale_II-tcbmfast.zip: bardstale2-tcbmfast.d82 release-ii.txt package.py
-	$(PYTHON) package.py $< release-ii.txt $@
+../bards_tale_ii.d82: bardstale2-tcbmfast.d82
+	cp $< $@
 
 originals: ../Bards_Tale_I-fixed-g64.zip ../Bards_Tale_II-fixed-d64.zip
 

@@ -1,7 +1,7 @@
 THE BARD'S TALE I - PLUS/4 - TCBM2SD
 Patched by YTM/Elysium, 2026
 
-Mount bardstale1-tcbmfast.d80 on TCBM2SD device 8.
+Mount bards_tale_i.d80 on TCBM2SD device 8.
 LOAD"BARDS TALE",8,1
 RUN
 At RESET CHARACTER DISK (Y/N)? press N to keep your saves.

@@ -1,7 +1,7 @@
 THE BARD'S TALE II: THE DESTINY KNIGHT - PLUS/4 - TCBM2SD
 Patched by YTM/Elysium, 2026
 
-Mount bardstale2-tcbmfast.d82 on TCBM2SD device 8.
+Mount bards_tale_ii.d82 on TCBM2SD device 8.
 LOAD"BARDS TALE II",8,1
 RUN
 At RESET CHARACTER DISK (Y/N)? press N to keep your saves.

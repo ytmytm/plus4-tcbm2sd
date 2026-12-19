@@ -4,9 +4,10 @@ by Maciej 'YTM/Elysium' Witkowiak
 
 # Notes
 
-[The Bard's Tale (D80)](../Bards_Tale_I-tcbmfast.zip?raw=true) and
-[The Destiny Knight (D82)](../Bards_Tale_II-tcbmfast.zip?raw=true)
+[The Bard's Tale (D80)](../bards_tale_i.d80?raw=true) and
+[The Destiny Knight (D82)](../bards_tale_ii.d82?raw=true)
 each fit on one disk. Mount a writable copy as device 8.
+See the release notes for [I](release-i.txt) and [II](release-ii.txt).
 
 ```basic
 LOAD"BARDS TALE",8,1
@@ -51,9 +52,9 @@ Python 3, ACME, Exomizer, c1541 (from VICE) and `sha256sum`.
 
 ## Makefile
 
-`make` builds four ZIPs in `games/`, two for TCBM2SD and two with the
-original loaders. The TCBM2SD ZIPs include `release-i.txt` and `release-ii.txt`
-respectively. `make clean` removes `build/`.
+`make` writes `bards_tale_i.d80` and `bards_tale_ii.d82` to `games/`.
+The two ZIPs contain the fixes for the original loaders.
+`make clean` removes the local build files.
 
 ## Disk I/O
 
