@@ -36,6 +36,10 @@ def build(boot, output):
         for side, base in enumerate(TRACK_OFFSETS):
             source = source_disk(side).read_bytes()
             assert len(source) == 683 * 256, source_disk(side)
+            if side == 0:
+                # The splash checks U separately. Always take the Play branch.
+                where = source.index(bytes.fromhex("48 20 89 47 68 29 40 f0 04")) + 7
+                source = source[:where] + b"\xea\xea" + source[where + 2:]
             src = 0
             for track in range(1, 36):
                 dst_track = base + track

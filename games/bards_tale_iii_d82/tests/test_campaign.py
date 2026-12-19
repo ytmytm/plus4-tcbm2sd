@@ -120,19 +120,18 @@ def menu_key(session, recording, key, steps="12000"):
 
 
 def form_party(session, recording):
-    for index in range(6):
-        menu_key(session, recording, "A")
-        for _ in range(index):
-            menu_key(session, recording, "Down", "5000")
-        menu_key(session, recording, "Return")
-        session.command("step 12000")
-        recording.capture(f"member-{index + 1}", (WILDERNESS, 12, 15, 0))
+    menu_key(session, recording, "A")
+    for _ in range(6):
+        menu_key(session, recording, "Down", "5000")
+    menu_key(session, recording, "Return")
+    session.command("step 80000")
+    recording.capture("interplayers", (WILDERNESS, 12, 15, 0))
 
     party = session.memory(0x3e00, 0x200) + session.memory(0xbf00, 0x100)
     names = [bytes(v & 0x7f for v in party[i:i + 16].split(b"\xff", 1)[0]).decode("ascii")
              for i in range(0, len(party), 0x80)]
     assert [name.casefold() for name in names] == [
-        "magicus", "warrior", "shadow", "cugel", "morganna", "runeflinger",
+        "ironpants", "greenbolt", "gwendolyn", "shadow", "morganna", "runeflinger",
     ], names
     return names
 
@@ -259,16 +258,14 @@ def encode_movie(work):
 
 def campaign(session, work, disk, boot_end):
     """Record the original opening on a disposable disk."""
+    digest = hashlib.sha256(disk.read_bytes()).hexdigest()
+    boot(session, work, boot_end, reset=True)
     clean_disk = disk.read_bytes()
-    boot(session, work, boot_end)
-    hit(session, None, MENU_INPUT)
-    session.command("step 5000")
-
     with (work / "recording.jsonl").open("w") as trace:
         recording = Recording(session, work, trace)
-        recording.capture("restore-prompt", image_sha256=hashlib.sha256(clean_disk).hexdigest())
-        recording.key("N", menu=True)
-        hit(session, None, MAP_ENTRY)
+        recording.capture("reset", image_sha256=digest,
+                          reset_sha256=hashlib.sha256(clean_disk).hexdigest())
+        assert hit(session, None, MAP_ENTRY, MENU_INPUT) == MAP_ENTRY
         hit(session, None, MENU_INPUT)
         session.command("step 12000")
         recording.capture("refugee-camp", (WILDERNESS, 12, 15, 0))

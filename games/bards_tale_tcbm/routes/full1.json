@@ -1,7 +1,8 @@
 [
   {
-    "name": "Enter Skara Brae with *YO",
-    "keys": "sa*yo=e",
+    "name": "Enter Skara Brae with *ATEAM",
+    "reset_disk": true,
+    "keys": "sa*ateam=e",
     "state": {
       "north": 15,
       "east": 25,
@@ -306,7 +307,7 @@
   {
     "name": "Choose to answer the wizened man",
     "state": {},
-    "keys": "a",
+    "keys": " a",
     "wait_polls": 512
   },
   {
@@ -903,7 +904,6 @@
   {
     "name": "Exit the Amber Tower",
     "state": {
-      "north": 28,
       "east": 27,
       "area": 0
     },
@@ -913,12 +913,38 @@
   {
     "name": "Finish the Amber Tower exit",
     "state": {
-      "north": 28,
       "east": 27,
       "area": 0
     },
     "keys": " ",
     "wait_polls": 512
+  },
+  {
+    "name": "Walk south past the Amber Tower",
+    "state": {
+      "north": 22,
+      "east": 27,
+      "area": 0
+    },
+    "navigate": {
+      "target": [
+        22,
+        27
+      ],
+      "city": {
+        "size": 30,
+        "blocked": [
+          [
+            27,
+            27
+          ],
+          [
+            27,
+            26
+          ]
+        ]
+      }
+    }
   },
   {
     "name": "Reach the Samurai gate",
@@ -927,7 +953,7 @@
       "east": 27,
       "area": 0
     },
-    "directions": "ESSWSSSSWWSSSSSSSSSSSEESSSSS",
+    "directions": "WWSSSSSSSSSSSEESSSSS",
     "wait_polls": 512
   },
   {

@@ -17,14 +17,33 @@ For The Destiny Knight, enter `LOAD"BARDS TALE II",8,1` instead. Space
 leaves the introductory sequence. Press S at Utilities to start the game.
 Use the guild's usual character and party commands to save to the mounted image.
 
-I disabled Make Disk in the first game. It would overwrite a whole disk and the
-character disk is already part of the D80.
+The Plus/4 disks I found had already been played. I kept the saves and
+used the [C64 and Apple II character disks](character-disks/) to reconstruct
+the starting state of both games.
+
+Both games ask `RESET CHARACTER DISK (Y/N)?` before the intro.
+Press **N** to keep your saves. **Y erases your saves** and restores
+the six starting characters, `*ATEAM` and Garth's original stock.
+In II it also clears the bank accounts.
+
+After a reset press A at the Guild, type `*ATEAM` and press Return.
+Press E to leave. The old party on the supplied Plus/4 disk in II is
+called `*A TEAM` (with a space).
+
+I took the disk utilities out of the menu. To keep a backup, copy the
+D80 or D82 before you reset it.
 
 # Source
 
 For the first game I used the boot D64 and the protected character G64. For the sequel I used
 the four Plus/4 D64s and recovered damaged sectors from the C64 Dungeon
-Disk side 1. All the source disks are here. See `sources.sha256`.
+Disk side 1. See `sources.sha256` for the build inputs.
+
+I kept the character disks I used for the resets and comparisons in
+[`character-disks/`](character-disks/). To check the local copies run
+`(cd character-disks && sha256sum -c SHA256SUMS)`. The build uses the
+extracted party records. It doesn't need the C64 or Apple II emulators.
+For III see [The Thief of Fate](../bards_tale_iii_d82/#source).
 
 ## Tools
 
@@ -55,6 +74,40 @@ overlay from the character side and preserves the redirection from
 `$F800` to `$0400` during page copies. Party writes use the original
 character sector locations.
 
+The Plus/4 character disk I got had already been played. Make Disk
+copies all 683 sectors, including the saves. The [C64 instructions](https://www.mocagh.org/ea/bt1uk-alt2-manual.pdf#page=2)
+assume you still have the original with `*ATEAM` on it.
+
+For the reset I used [`bt1-c64-a2.d64`](character-disks/bt1-c64-a2.d64) from [TOSEC](https://bardstale.poverellomedia.com/thebardstale-files.html),
+`Bards Tale 1 (1985)(Electronic Arts)(Side B)(Character Disk)[a2].d64`.
+Its SHA256 is `2a2fe14203c1ce8fefdb0774ad995f93b724ec3536acbd3a6d0d9f2d42b1f23e`.
+Skip the two-byte load address in each PRG. The first 896 bytes of
+`NM00` are `ateam.bin`. The rest of `NM00` and all of `NM01` are zero.
+`NM0A` contains Garth's stock. To check the party against the disk, run
+
+```sh
+tmp=$(mktemp -d)
+c1541 character-disks/bt1-c64-a2.d64 -read nm00 "$tmp/nm00"
+cmp -n 896 -i 2:0 "$tmp/nm00" ateam.bin
+rm "$tmp/nm00"
+rmdir "$tmp"
+```
+
+I compared the six characters, the party entry and the shop with the
+[Apple II release by 4am and san inc](https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/games/rpg/bards_tale/bards_tale_I/)
+([`bt1-apple2-4am.dsk`](character-disks/bt1-apple2-4am.dsk)).
+They match byte for byte. On the character DSK take 256 bytes each
+from `$0F00`, `$0E00`, `$0D00` and 128 bytes from `$0C00`. The shop is at
+`$2F00`. Brian has 30/30 HP on both disks.
+
+The write tables at `$7C37` in the Plus/4 game give three areas on side B.
+The first two cover track 1, sectors 0–15 (32 slots of 128 bytes).
+The third is track 9, sector 2 (Garth's stock). On the D80 these are
+tracks 40 and 48. I clear the unused slots and keep unlimited stock
+(`$FF`) for items 1–22. All other counters start at zero. The launcher
+reads back and checks each sector. I also killed the Samurai, saved at
+the Guild and loaded the party after a cold start. The Samurai was back.
+
 I had to fix two addresses in Mangar's Tower.
 
 - Level 3. Solving the seven-word riddle wrote to `$FAC9` instead of `$06C9`.
@@ -81,6 +134,22 @@ make ../Bards_Tale_I-fixed-g64.zip
 ```
 
 ### The Destiny Knight
+
+I left the Plus/4 saves on the D82. For the reset I used the
+[Apple II Character disk](https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/games/rpg/bards_tale/bards_tale_II/).
+I saved `bards_tale_ii_character.dsk` as [`bt2-apple2.dsk`](character-disks/bt2-apple2.dsk).
+The six characters and `*ATEAM` match side B of the 4am and san inc
+release ([`bt2-apple2-4am.dsk`](character-disks/bt2-apple2-4am.dsk)). To check `ateam2.bin`, take
+256 bytes each at `$0F00`, `$0E00`, `$0D00` and 128 bytes at `$0C00`.
+The party includes Samson. The DOS release has Sir Grady in his place.
+
+I clear the remaining slots on track 2, sectors 1–15 and the bank
+accounts in sector 18. The shop
+sector (2/19) on my Plus/4 disk even had part of a character record in
+it. I used the stock from the [C64 version](https://bardstaleonline.com/bt2/downloads).
+On `Bard's Tale II (Character Disk).d64` ([`bt2-c64.d64`](character-disks/bt2-c64.d64))
+check the 256 bytes at `$2800`.
+Items 1–22 are always available. The rest start at zero.
 
 The second game keeps the same loader entry points at `$0200` and `$FB00`. The original
 disk-ID check selects the embedded character or dungeon side before
@@ -167,9 +236,9 @@ python3 replay.py /path/to/Pi1551-project 2 --route routes/campaign2.json
 
 ### Full games
 
-I used `routes/full1.json` on the final D80. I started from a cold boot,
-corrected and resumed chapters along the way, collected the Eye, Crystal
-Sword, three silver shapes and Onyx Key, solved the tower riddles and
+For `routes/full1.json` I started from a cold boot, answered Y and loaded
+`*ATEAM`. The replay checks the whole D80 before the intro. I collected
+the Eye, Crystal Sword, three silver shapes and Onyx Key, solved the tower riddles and
 defeated Mangar. After Kylearan gives you the reward and disappears,
 you're still in Mangar's Tower at N19 E10.
 
@@ -190,21 +259,15 @@ inventory and map changes.
 python3 replay.py /path/to/Pi1551-project 1 --route routes/full1.json
 ```
 
-I first played through II while fixing the disks and the replay script.
-I resumed from checkpoints during that run. See
-`tests/evidence/bardstale2-discovery-run.json`.
+I ran `routes/full2.json` from a cold boot, answered Y and loaded
+`*ATEAM`. All 342 checkpoints passed in one run. I collected the seven
+fragments, took them to Narn and defeated Lagoth Zanta. The last three
+screens show the King's thanks, "Congratulations, your quest is over"
+and the Guild in Tangramayne.
 
-I then ran `routes/full2.json` from a cold boot of the final D82.
-I collected all seven fragments, turned into Narn, defeated Lagoth Zanta
-and 60 Balder Guards, got the King's thanks and returned to the Guild.
-I saved and reloaded the winning party there. Only the character side changed.
-
-I corrected the script as I went and recovered from an early defeat in the
-game. I didn't load any emulator snapshots or give the party quest items.
-A duplicate combat check skipped past the King's first page. I removed
-that check. The thanks and quest-complete screens are in
-[`bardstale2-final-image-run.json`](tests/evidence/bardstale2-final-image-run.json)
-along with the key and checkpoint logs.
+The [earlier run](tests/evidence/bardstale2-final-image-run.json)
+also covered saving and reloading the winning party. That was before
+I added the reset.
 
 ```sh
 python3 replay.py /path/to/Pi1551-project 2 --route routes/full2.json

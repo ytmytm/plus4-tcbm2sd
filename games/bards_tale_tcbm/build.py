@@ -109,6 +109,20 @@ def fix_mangar(side):
 
 
 def patch_game(disks, game, work):
+    # Utilities expects separate floppies. Keep S and ignore the disk commands.
+    if game == 1:
+        menu, choices, key, mask, retry = 0x26af, 2, 0x1d3c, 0, 0xae2f
+    else:
+        menu, choices, key, mask, retry = 0x12f1a, 4, 0x1261b, 0xea, 0x900a
+    side = disks[1]
+    if side[key:key + 2] != bytes([0xc9 ^ mask, 0xc3 ^ mask]):
+        raise ValueError("Unexpected Copy Characters handler")
+    # JMP back to the same keyboard loop as the original invalid-key branch.
+    side[key:key + 3] = bytes(b ^ mask for b in (0x4c, retry & 255, retry >> 8))
+    for _ in range(choices):
+        end = side.index(mask, menu)
+        side[menu:end] = bytes([0xa0 ^ mask]) * (end - menu)
+        menu = end + 1
     if game == 2:
         loader = labels(work / "loader.labels")
         patch_stream(disks[0], 21, 0, [

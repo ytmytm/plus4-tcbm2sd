@@ -13,26 +13,28 @@ COMMON := Makefile build.py loader.asm tcbm.asm sources.sha256
 
 all: ../Bards_Tale_I-tcbmfast.zip ../Bards_Tale_II-tcbmfast.zip originals
 
-build/1/bardstale1-tcbmfast.d80: $(COMMON) g64.py game_i.asm $(BT1_SOURCES)
+build/1/bardstale1-tcbmfast.d80: $(COMMON) g64.py game_i.asm reset.asm ateam.bin $(BT1_SOURCES)
 	sha256sum -c sources.sha256
 	rm -rf build/1
 	mkdir -p build/1
 	$(ACME) -I . -f plain -DGAME=1 -DBOOT_TRACK=1 -DBOOT_SECTOR=1 -l build/1/loader.labels -o build/1/loader.bin loader.asm
 	$(ACME) -I . -f plain -l build/1/game_i.labels -o build/1/game_i.bin game_i.asm
 	$(PYTHON) build.py prepare 1
-	$(EXOMIZER) sfx 6144 -t 4 -n -o build/1/boot.prg build/1/boot-unpacked.prg
+	$(ACME) -I . -f cbm -DGAME=1 -l build/1/reset.labels -o build/1/reset.prg reset.asm
+	$(EXOMIZER) sfx 8192 -t 4 -n -o build/1/boot.prg build/1/reset.prg
 	$(C1541) -format "bards tale,bt" d80 $@
 	$(PYTHON) build.py image 1
 	$(C1541) -attach $@ -write build/1/boot.prg "bards tale"
 	$(PYTHON) build.py finish 1
 
-build/2/bardstale2-tcbmfast.d82: $(COMMON) $(BT2_SOURCES)
+build/2/bardstale2-tcbmfast.d82: $(COMMON) reset.asm ateam2.bin $(BT2_SOURCES)
 	sha256sum -c sources.sha256
 	rm -rf build/2
 	mkdir -p build/2
 	$(ACME) -I . -f plain -DGAME=2 -DBOOT_TRACK=3 -DBOOT_SECTOR=0 -l build/2/loader.labels -o build/2/loader.bin loader.asm
 	$(PYTHON) build.py prepare 2
-	$(EXOMIZER) sfx 6144 -t 4 -n -o build/2/boot.prg build/2/boot-unpacked.prg
+	$(ACME) -I . -f cbm -DGAME=2 -l build/2/reset.labels -o build/2/reset.prg reset.asm
+	$(EXOMIZER) sfx 9472 -t 4 -n -o build/2/boot.prg build/2/reset.prg
 	$(C1541) -format "bards tale ii,bt" d82 $@
 	$(PYTHON) build.py image 2
 	$(C1541) -attach $@ -write build/2/boot.prg "bards tale ii"

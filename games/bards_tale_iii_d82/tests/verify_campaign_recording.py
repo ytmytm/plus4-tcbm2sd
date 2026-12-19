@@ -27,6 +27,27 @@ disk=work/'card'/'GAME.D82'
 assert digest==trace[0]['image_sha256']
 expected_disk=bytearray(args.published.read_bytes())
 storage_sector=472064  # D82 track 67 sector 14, Character track 28 sector 14
+reset = trace[0]['label'] == 'reset'
+if reset:
+    from vice_fixture import reset_image
+
+    expected_disk = reset_image(expected_disk)
+    assert hashlib.sha256(expected_disk).hexdigest() == trace[0]['reset_sha256']
+    assert (work / 'reset.d82').read_bytes() == expected_disk
+    assert expected_disk[storage_sector:storage_sector + 256] == bytes(256)
+    # The elder puts the ten prizes in storage after Tarmitia.
+    expected_disk[0x734f0:0x734fa] = bytes.fromhex('7b 7c 74 73 87 88 99 98 9d 9c')
+    expected_disk[0x73df0:0x73dfa] = bytes.fromhex('ff 0a ff ff ff ff ff ff ff ff')
+    assert (work / 'elder-storage.d82').read_bytes() == expected_disk
+    assert trace[1]['label'] == 'refugee-camp' and not trace[1]['keys']
+    for row, slot in zip(trace[2:8], (0, 1, 3, 2, 4, 5)):
+        assert row['label'] == f'member-{slot}'
+        assert row['keys'] == ['A'] + ['Down'] * slot + ['Return']
+    assert not any(row['label']=='same-campaign-checkpoint-resumed' for row in trace)
+else:
+    assert trace[0]['label']=='restore-prompt'
+    assert trace[1]['label']=='refugee-camp' and trace[1]['keys']==['N']
+    assert [row['label'] for row in trace[2:8]]==[f'member-{n}' for n in range(1,7)]
 withdrawals={0x7b:240,0x73:243,0x88:245,0x99:246,0x9d:248}
 withdrawn={
     int(row['item'],16) for row in trace if row['label'].startswith('native-storage-take-')
@@ -38,13 +59,12 @@ for item in withdrawn:
     assert expected_disk[address]==item
     expected_disk[address]=0
 assert disk.read_bytes()==expected_disk, 'Unexpected change to the mounted campaign image'
-assert trace[0]['label']=='restore-prompt'
-assert trace[1]['label']=='refugee-camp' and trace[1]['keys']==['N']
-assert [row['label'] for row in trace[2:8]]==[f'member-{n}' for n in range(1,7)]
+if reset:
+    assert withdrawn == set(withdrawals)
 assert trace[8]['label']=='assisted-party'
 
-corrections=records('recording-key-corrections.jsonl')
-speed_inputs=records('keyboard-speed.jsonl')
+corrections=[] if reset else records('recording-key-corrections.jsonl')
+speed_inputs=[] if reset else records('keyboard-speed.jsonl')
 assert all(record['key']=='Down' and record['last_frame'] in images for record in speed_inputs)
 for amendment in corrections:
     original=records(amendment['source_log'])[int(Path(amendment['source_frame']).stem)]
@@ -56,7 +76,7 @@ for index,row in enumerate(trace):
         assert any(sha256(path)==row['checkpoint_sha256']
                    for path in work.glob('*.vsf')),row
 required=['native-brilhasti-victory','native-valarian-artifacts',
-          'native-arboria-turn-in','native-crystal-lens','native-smokey-lens',
+          'elder-after-arboria' if reset else 'native-arboria-turn-in','native-crystal-lens','native-smokey-lens',
           'native-black-lens','native-lanatir-relics','native-gelidia-turn-in',
           'native-luce-ileg-lesson','luce-arrived','native-crystal-key',
           'native-dragon-blood','native-cyanis-triangle','native-rainbow-rose',
@@ -105,10 +125,16 @@ if args.finished:
         rejected.append(attempt['frame'])
     successful=[row for row in trace if row['label']=='native-malefia-statue-freed'
                 and row['frame'] not in rejected]
-    assert [row['statue'] for row in successful]==[
-        'sceadu','ferofist','alliria','lanatir','werra','valarian'
-    ]
-    assert all(row['confirmed_fade'] for row in successful[-2:])
+    if reset:
+        assert [row['statue'] for row in successful] == [
+            'sceadu','ferofist','werra','alliria','valarian','lanatir'
+        ]
+        assert all(row['confirmed_fade'] for row in successful)
+    else:
+        assert [row['statue'] for row in successful] == [
+            'sceadu','ferofist','alliria','lanatir','werra','valarian'
+        ]
+        assert all(row['confirmed_fade'] for row in successful[-2:])
     gate=next(row['frame'] for row in trace if row['label']=='native-malefia-inner-gate-after-all-six')
     assert all(row['frame']<gate for row in successful)
 labels=[row['label'] for row in trace]
@@ -123,18 +149,68 @@ if args.finished:
     assert trace[-1]['script_page']==7 and trace[-1]['next_script_word']=='0000'
     memory=(work/'native-ending.ram').read_bytes()
     assert memory[0xb4a2]==7 and memory[0x9311:0x9313]==b'\x00\x00'
-    assert any(memory[0x3a40:0x3f40]), 'Missing ending text in the TED bitmap'
+    if reset:
+        assert [row['script_page'] for row in trace if row['label']=='tarjan-epilogue-scroll'] == list(range(1,8))
+        # Page seven ends with the text area cleared. $3e00 starts the party.
+        for page in range(1,7):
+            bitmap = (work / f'epilogue-{page}.ram').read_bytes()
+            assert bitmap[0xb4a2] == page and any(bitmap[0x3a40:0x3e00])
+        assert memory == (work / 'epilogue-7.ram').read_bytes()
+    else:
+        assert any(memory[0x3a40:0x3f40]), 'Missing ending text in the TED bitmap'
     allowed_writes={(0xb5,1)}
     for base in (0x3e00,0x3e80,0x3f00,0x3f80,0xbf00,0xbf80,0x1f80):
         allowed_writes.update(
             (base+offset,length) for offset,length in
             ((0x10,5),(0x1d,4),(0x21,8),(0x25,2),(0x2d,1),(0x54,9),(0x5c,2),(0x66,1),(0x69,1))
         )
-    for row in records('monitor-late-campaign.jsonl'):
+    if reset:
+        allowed_writes.add((0x32,1))  # text speed
+        monitor = json.loads((work / 'monitor.json').read_text())
+        assert [row['command'] for row in monitor if row['command'].startswith('r pc=')][:2] == [
+            'r pc=$0800', 'r pc=$100d'
+        ]
+        start = next(i for i,row in enumerate(monitor) if row['command']=='r pc=$100d')
+        monitor = monitor[start+1:]
+        assert not any(row['command'].startswith(('load ', 'bload ', 'undump ')) for row in monitor)
+        codes = {'Return': 0x8d, 'Down': 0x95, 'Up': 0x88, 'Left arrow': 0x9b, 'Space': 0xa0}
+        inputs = [int(row['command'].split()[2], 16) for row in monitor
+                  if row['command'].startswith('> $b5 ')]
+        keys = [key for row in trace for key in row['keys']]
+        assert len(inputs) == len(keys)
+        for key, code in zip(keys, inputs):
+            if key in codes:
+                assert code == codes[key]
+            else:
+                # The menus and movement routines use different letter cases.
+                assert code in (ord(key.lower()) | 0x80, ord(key.upper()) | 0x80)
+    else:
+        monitor = records("monitor-late-campaign.jsonl")
+        from test_campaign import KEY_CODES
+        codes = dict(KEY_CODES, Up=0x88)
+        keys = []
+        frame = 0
+        for row in monitor:
+            command = row['command']
+            if command.startswith('> $b5 '):
+                keys.append(int(command.split()[2], 16))
+            if command.startswith('screenshot ') and '/frames/' in command:
+                assert Path(command.split('"')[1]).name == images[frame]
+                expected = trace[frame]['keys']
+                assert len(keys) == len(expected), frame
+                for code, key in zip(keys, expected):
+                    if key in codes:
+                        assert code == codes[key], frame
+                    else:
+                        assert code in (ord(key.lower()) | 128, ord(key.upper()) | 128), frame
+                keys.clear()
+                frame += 1
+        assert frame == len(trace) and not keys
+    for row in monitor:
         for command in row['command'].splitlines():
             if command.startswith('> '):
                 _,address,*payload=command.split()
-                assert (int(address[1:],16),len(payload)) in allowed_writes,command
+                assert (int(address.lstrip("$"),16),len(payload)) in allowed_writes,command
             if command.startswith('r pc='):
                 assert command[5:] in ('$9dc9','$9c18','$9b40','$9bff'),command
 print(json.dumps({

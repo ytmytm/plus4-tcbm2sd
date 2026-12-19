@@ -1,6 +1,7 @@
 [
   {
-    "name": "Load the original A TEAM in Tangramayne",
+    "name": "Load the original ATEAM in Tangramayne",
+    "reset_disk": true,
     "state": {
       "north": 8,
       "east": 2,
@@ -9,20 +10,43 @@
     "wait_polls": 32,
     "prepare_party": true,
     "combat_magic": false,
-    "keys": "sa*a team="
-  },
-  {
-    "name": "Save Flashhand in the guild to free a quest slot",
-    "state": {},
-    "wait_polls": 32,
-    "member": "FLASHHAND",
-    "keys": "r@"
+    "keys": "sa*ateam="
   },
   {
     "name": "Leave the Tangramayne guild",
     "state": {},
     "wait_polls": 32,
     "keys": "e"
+  },
+  {
+    "name": "Make room for quest items on Brian the Fist",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "0 e0d1d1d1d1 "
+  },
+  {
+    "name": "Make room for quest items on Samson",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "1 e0d2d2d2d2 "
+  },
+  {
+    "name": "Make room for quest items on El Cid",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "2 e0d2d2d2d2 "
+  },
+  {
+    "name": "Make room for quest items on Markus",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "3 e0d2d2d2d2d2 "
+  },
+  {
+    "name": "Make room for quest items on Merlin",
+    "state": {},
+    "wait_polls": 32,
+    "keys": "4 e0d2 "
   },
   {
     "name": "Exit Tangramayne into the wilderness",
@@ -786,7 +810,7 @@
     "name": "Buy the Masterkey from the merchant",
     "state": {},
     "wait_polls": 32,
-    "member": "GOLDENMOUTH",
+    "member": "BRIAN THE FIST",
     "keys": "b@"
   },
   {
@@ -794,6 +818,15 @@
     "state": {},
     "wait_polls": 32,
     "keys": "e"
+  },
+  {
+    "name": "Keep the Masterkey with Markus when Brian leaves",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 110,
+      "to": "MARKUS"
+    }
   },
   {
     "name": "Equip the purchased Masterkey",
@@ -1324,7 +1357,7 @@
     "wait_polls": 32,
     "trade_item": {
       "item": 119,
-      "to": "GOLDENMOUTH"
+      "to": "MARKUS"
     }
   },
   {
@@ -3124,7 +3157,12 @@
       "east": 10
     },
     "wait_polls": 32,
-    "directions": "S"
+    "navigate": {
+      "target": [
+        18,
+        10
+      ]
+    }
   },
   {
     "name": "Return to the Maze entrance",
@@ -3213,7 +3251,34 @@
     "wait_polls": 32,
     "trade_item": {
       "item": 115,
-      "to": "GUAMA BAPTER"
+      "to": "OMAR"
+    }
+  },
+  {
+    "name": "Keep fragment 2 with Merlin before visiting the Guild",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 120,
+      "to": "MERLIN"
+    }
+  },
+  {
+    "name": "Keep fragment 3 with Merlin before visiting the Guild",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 121,
+      "to": "MERLIN"
+    }
+  },
+  {
+    "name": "Keep fragment 4 with Merlin before visiting the Guild",
+    "state": {},
+    "wait_polls": 32,
+    "trade_item": {
+      "item": 122,
+      "to": "MERLIN"
     }
   },
   {
@@ -3225,17 +3290,17 @@
     "cast": "apar=+++++ n"
   },
   {
-    "name": "Save Strong Dwarf at the Guild",
+    "name": "Save Samson at the Guild",
     "state": {},
     "wait_polls": 32,
-    "member": "STRONG DWARF",
+    "member": "SAMSON",
     "keys": "r@"
   },
   {
-    "name": "Save Sir Noble at the Guild",
+    "name": "Save Brian the Fist at the Guild",
     "state": {},
     "wait_polls": 32,
-    "member": "SIR NOBLE",
+    "member": "BRIAN THE FIST",
     "keys": "r@"
   },
   {
@@ -3713,18 +3778,18 @@
     }
   },
   {
-    "name": "Train Gandalf as an Archmage",
+    "name": "Train Merlin as an Archmage",
     "state": {},
     "wait_polls": 32,
-    "member": "GANDALF",
+    "member": "MERLIN",
     "prepare_party": true,
     "keys": "c@a "
   },
   {
-    "name": "Train Guama Bapter as an Archmage",
+    "name": "Train Omar as an Archmage",
     "state": {},
     "wait_polls": 32,
-    "member": "GUAMA BAPTER",
+    "member": "OMAR",
     "prepare_party": true,
     "keys": "c@a "
   },
@@ -4882,7 +4947,7 @@
     "wait_polls": 32,
     "trade_item": {
       "item": 123,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
@@ -4937,19 +5002,19 @@
       "area": 0
     },
     "wait_polls": 32,
-    "cast": "sasp="
+    "keys": "c2sasp="
   },
   {
-    "name": "Restore Strong Dwarf from the Guild roster",
+    "name": "Restore Samson from the Guild roster",
     "state": {},
     "wait_polls": 32,
-    "keys": "astrong dwarf="
+    "keys": "asamson="
   },
   {
-    "name": "Restore Sir Noble from the Guild roster",
+    "name": "Restore Brian the Fist from the Guild roster",
     "state": {},
     "wait_polls": 32,
-    "keys": "asir noble="
+    "keys": "abrian the fist="
   },
   {
     "name": "Prepare the full party for Grey Crypt",
@@ -8867,84 +8932,66 @@
     "keys": "l"
   },
   {
-    "name": "Free Gandalf inventory space by discarding $3C",
-    "state": {},
-    "wait_polls": 32,
-    "discard_item": {
-      "item": 60,
-      "member": "GANDALF"
-    }
-  },
-  {
-    "name": "Free Gandalf inventory space by discarding $46",
-    "state": {},
-    "wait_polls": 32,
-    "discard_item": {
-      "item": 70,
-      "member": "GANDALF"
-    }
-  },
-  {
-    "name": "Give fragment 1/7 to Archmage Gandalf",
+    "name": "Give fragment 1/7 to Archmage Merlin",
     "state": {},
     "wait_polls": 32,
     "trade_item": {
       "item": 119,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
-    "name": "Give fragment 2/7 to Archmage Gandalf",
+    "name": "Give fragment 2/7 to Archmage Merlin",
     "state": {},
     "wait_polls": 32,
     "trade_item": {
       "item": 120,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
-    "name": "Give fragment 3/7 to Archmage Gandalf",
+    "name": "Give fragment 3/7 to Archmage Merlin",
     "state": {},
     "wait_polls": 32,
     "trade_item": {
       "item": 121,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
-    "name": "Give fragment 4/7 to Archmage Gandalf",
+    "name": "Give fragment 4/7 to Archmage Merlin",
     "state": {},
     "wait_polls": 32,
     "trade_item": {
       "item": 122,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
-    "name": "Give fragment 5/7 to Archmage Gandalf",
+    "name": "Give fragment 5/7 to Archmage Merlin",
     "state": {},
     "wait_polls": 32,
     "trade_item": {
       "item": 123,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
-    "name": "Give fragment 6/7 to Archmage Gandalf",
+    "name": "Give fragment 6/7 to Archmage Merlin",
     "state": {},
     "wait_polls": 32,
     "trade_item": {
       "item": 124,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
-    "name": "Give fragment 7/7 to Archmage Gandalf",
+    "name": "Give fragment 7/7 to Archmage Merlin",
     "state": {},
     "wait_polls": 32,
     "trade_item": {
       "item": 125,
-      "to": "GANDALF"
+      "to": "MERLIN"
     }
   },
   {
@@ -8997,10 +9044,10 @@
     "keys": "a"
   },
   {
-    "name": "Offer the seven fragments with Archmage Gandalf",
+    "name": "Offer the seven fragments with Archmage Merlin",
     "state": {},
     "wait_polls": 32,
-    "member": "GANDALF",
+    "member": "MERLIN",
     "items": [
       126
     ],

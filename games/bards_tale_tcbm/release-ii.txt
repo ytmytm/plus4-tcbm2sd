@@ -4,11 +4,21 @@ Patched by YTM/Elysium, 2026
 Mount bardstale2-tcbmfast.d82 on TCBM2SD device 8.
 LOAD"BARDS TALE II",8,1
 RUN
+At RESET CHARACTER DISK (Y/N)? press N to keep your saves.
+Y erases all saves and bank accounts, puts *ATEAM back and resets
+Garth's shop. Copy the D82 first if you want to keep a backup.
+
 Press Space to leave the introduction, then S to start.
+After a reset press A at the Guild, type *ATEAM and press Return.
+On the supplied Plus/4 save the old party is called *A TEAM.
+Press E to leave.
 
 One writable D82 contains all four original disk sides. No disk changes
 are needed. Save characters and parties using the usual guild commands.
-The original parties are preserved; the release image has no test cheats.
+I kept the Plus/4 saves. For the reset I took *ATEAM from the Apple II
+disk bards_tale_ii_character.dsk and Garth's stock from the C64
+Character Disk on Bard's Tale Online. I kept both in
+games/bards_tale_tcbm/character-disks as bt2-apple2.dsk and bt2-c64.d64.
 The BASIC launcher is packed with Exomizer. Directory credits are centred
 inside the 16-character filenames, between two rows of hyphens.
 
@@ -17,18 +27,7 @@ Dungeon Disk side 1. One damaged combat sector on disk 4 was restored
 from its identical copies on disks 2 and 3. TCBM2SD combat requests use
 the selected embedded side, including the Fanskar encounters.
 
-The full native campaign reached all seven Wand segments, the Temple of
-Narn, the Destiny Knight transformation and the Scepter, Lagoth Zanta's
-defeat, the King's quest-complete ending and return to the Guild. The
-optional Dark Domain/Princess quest also reached its native ending.
-Validation used maximum party stats and test RAM combat immunity in
-disposable sessions. A fresh boot of the final D82 also reached the native
-ending and saved/reloaded the winning party. Driver chapter corrections
-and native quest recovery were used; no emulator snapshot was loaded in
-that run. Detailed reports and recorded inputs are in the source tree.
-
-The completed party was saved and reloaded through the native guild UI;
-writes were verified as restricted to the embedded character side.
-
-Build sources, full gameplay route and test evidence:
-games/bards_tale_tcbm
+I started with a character disk reset and *ATEAM, collected all seven
+pieces of the Destiny Wand, defeated Lagoth Zanta and got back to the
+Guild after the King's message. I boosted the party in VICE for the test.
+The replay is in games/bards_tale_tcbm/routes/full2.json.

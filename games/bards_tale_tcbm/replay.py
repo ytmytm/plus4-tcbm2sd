@@ -215,7 +215,7 @@ class Replay:
                 casters.append(normalized_text(name))
         unknown = 0
         try_magic = True
-        for _ in range(240):
+        for _ in range(500):
             if not self.state()["battle_flag"]:
                 self.restore_combat_damage()
                 return
@@ -404,6 +404,14 @@ class Replay:
                     continue
                 if owner == destination:
                     return
+                if self.game == 2 and 0x77 <= item <= 0x7d:
+                    # Random loot may fill the Archmage's last slot. Keep his
+                    # starting staff and every piece of the Destiny Wand.
+                    inventory = party[destination * 128 + 0x51:destination * 128 + 0x60:2]
+                    if 0 not in inventory:
+                        loot = next(i for i in inventory if not 0x77 <= i <= 0x7d
+                                    and (i != 5 or inventory.count(5) > 1))
+                        self.discard(loot, to)
                 for keys in (str(owner + (self.game == 1)), " ", f"t{slot + 1}",
                              str(destination + (self.game == 1)), " "):
                     self.send(keys)
@@ -425,7 +433,8 @@ class Replay:
         for keys in (str(number), " ", f"d{slot + 1}", " "):
             self.send(keys)
             self.settle(512)
-        if item in self.session.memory(address, 0x80)[0x51:0x60:2]:
+        remaining = self.session.memory(address, 0x80)[0x51:0x60:2]
+        if remaining.count(item) != record[0x51:0x60:2].count(item) - 1:
             raise AssertionError(f"Item ${item:02x} was not discarded by {member}")
 
     def equip(self, item):
@@ -560,7 +569,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="bards-tale-replay-") as temp:
         work = Path(temp)
         with mounted_game(args.vice_project, args.vice_data, image, work) as (session, mounted):
-            boot_game(session, mounted, args.game, work)
+            reset_disk = bool(chapters and chapters[0].get("reset_disk"))
+            boot_game(session, mounted, args.game, work, reset_disk)
             replay = Replay(session, work, args.game)
             replay.run(chapters, output)
             if args.record:

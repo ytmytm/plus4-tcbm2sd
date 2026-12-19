@@ -14,9 +14,9 @@ for the extra space. Even with a D81 the loader still talks TCBM.
 | Game | TCBM2SD / [Pi1551](https://github.com/ytmytm/Pi1551) + YaPe | TCBM2SD / [Pi1551](https://github.com/ytmytm/Pi1551) only | Plus/4 World | Notes |
 | --- | --- | --- | --- | --- |
 | [Alpharay](alpharay/) | [D81](alpharay-tcbm.d81?raw=true) | — | [Page](https://plus4world.powweb.com/software/Alpharay) | |
-| [Bard's Tale I](bards_tale_tcbm/) | — | [D80 (ZIP)](Bards_Tale_I-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale) | **D80 — no disk swapping required.** [Tested through the ending](bards_tale_tcbm/#gameplay-replays). Both downloads fix the riddle stairs and the three-shape gate in Mangar's Tower. **Original loader with tower fixes** — [D64 + G64 (ZIP)](Bards_Tale_I-fixed-g64.zip?raw=true). [Fix details](bards_tale_tcbm/#disk-io). |
-| [Bard's Tale II](bards_tale_tcbm/) | — | [D82 (ZIP)](Bards_Tale_II-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale_II) | **D82 — no disk swapping required.** [Tested through the ending](bards_tale_tcbm/#gameplay-replays). Both downloads restore Dark Domain events on disk 3 and fix a combat crash on disk 4. **Original loader with disk repairs** — [4 D64s (ZIP)](Bards_Tale_II-fixed-d64.zip?raw=true). [Repair details](bards_tale_tcbm/#disk-io). |
-| [Bard's Tale III](bards_tale_iii_d82/) | — | [D82](bards_tale_iii.d82?raw=true), [4 D64s (ZIP)](Bards_Tale_III-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale_III) | **D82 — no disk swapping required.** Optional codewheel trainer. [Tested through the ending](bards_tale_iii_d82/#full-d82-campaign-verification). [D64 details](bards_tale_iii/). |
+| [Bard's Tale I](bards_tale_tcbm/) | — | [D80 (ZIP)](Bards_Tale_I-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale) | **D80 — no disk swapping required.** [Tested through the ending](bards_tale_tcbm/#gameplay-replays) with `*ATEAM`. You can [reset the character disk to its starting state](#starting-a-new-game-in-the-bards-tale). Both downloads fix the riddle stairs and the three-shape gate in Mangar's Tower. **Original loader with tower fixes** — [D64 + G64 (ZIP)](Bards_Tale_I-fixed-g64.zip?raw=true). [Fix details](bards_tale_tcbm/#disk-io). |
+| [Bard's Tale II](bards_tale_tcbm/) | — | [D82 (ZIP)](Bards_Tale_II-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale_II) | **D82 — no disk swapping required.** [Tested through the ending](bards_tale_tcbm/#gameplay-replays) with `*ATEAM`. You can [reset the character disk to its starting state](#starting-a-new-game-in-the-bards-tale). Both downloads restore Dark Domain events on disk 3 and fix a combat crash on disk 4. **Original loader with disk repairs** — [4 D64s (ZIP)](Bards_Tale_II-fixed-d64.zip?raw=true). [Repair details](bards_tale_tcbm/#disk-io). |
+| [Bard's Tale III](bards_tale_iii_d82/) | — | [D82](bards_tale_iii.d82?raw=true), [4 D64s (ZIP)](Bards_Tale_III-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Bards_Tale_III) | **D82 — no disk swapping required.** You can [reset the character disk to its starting state](#starting-a-new-game-in-the-bards-tale) and enable the optional codewheel trainer. [Tested through the ending](bards_tale_iii_d82/#full-d82-campaign-verification). [D64 details](bards_tale_iii/). |
 | [Battle Chess](battle_chess/) | — | [D80](battle_chess.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Battle_Chess_1551) | **D80 — no disk swapping required.** Fast sector reads and writes. |
 | [Dragon Wars](dragon_wars_d82/) | — | [D82](dragon_wars.d82?raw=true), [5 D64s (ZIP)](Dragon_Wars-tcbmfast.zip?raw=true) | [Page](https://plus4world.powweb.com/software/Dragon_Wars) | **D82 — no disk swapping required.** All 147 paragraphs in the game. [Tested through the ending](dragon_wars_d82/src/README.md#campaign-replay). All three versions have the Plus/4 ending fix. **Original 1551 with ending fix** — [5 D64s (ZIP)](dragon%20wars%20fixed%20ending%20%281551%29.zip?raw=true). [D64 and ending-fix details](dragon_wars/#plus4-ending-fix). |
 | [Ghosts 'n Goblins Arcade](ghosts_n_goblins/) | [D64](ghosts_n_goblins-tcbm.d64?raw=true) | — | [Page](https://plus4world.powweb.com/software/Ghosts_N_Goblins_Arcade_Version) | |
@@ -35,6 +35,17 @@ for the extra space. Even with a D81 the loader still talks TCBM.
 | [The Goonies](goonies/) | — | [D80](goonies.d80?raw=true) | [Page](https://plus4world.powweb.com/software/Goonies) | Original intro and rooms. |
 | [The Lands of Zador](lands_of_zador/) | — | [D80](lands_of_zador.d80?raw=true) | [Page](https://plus4world.powweb.com/software/The_Lands_Of_Zador) | Original intro and levels. Fixed an intermittent black screen after the intro. |
 | [Turbo Outrun](turbo_outrun/) | [D64](turbo_outrun-tcbm.d64?raw=true) | [D64](turbo_outrun-tcbmfast.d64?raw=true) | [Page](https://plus4world.powweb.com/software/Turbo_Outrun) | |
+
+## Starting a new game in The Bard's Tale
+
+The Plus/4 disks I found had already been played. I kept those saves and
+reconstructed the starting state for all three games from the [C64 and
+Apple II character disks](bards_tale_tcbm/character-disks/).
+
+On the D80 and D82 versions, answer **Y** to `RESET CHARACTER DISK (Y/N)?`
+for a clean start with `*ATEAM` in [I and II](bards_tale_tcbm/#notes) or
+`*Interplayers` in [III](bards_tale_iii_d82/#notes). **Y overwrites your
+saves.** Press **N** to keep them.
 
 ## Games already compatible with TCBM2SD
 

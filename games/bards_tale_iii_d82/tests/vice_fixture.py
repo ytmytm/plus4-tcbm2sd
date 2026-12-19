@@ -22,7 +22,23 @@ def hit(session, entry, *checkpoints):
     return reached
 
 
-def boot(session, work, boot_end, codewheel="Y"):
+def reset_image(original):
+    from build_d82 import offset
+
+    expected = bytearray(original)
+    roster = (SRC / "roster.bin").read_bytes().ljust(4096, b"\0")
+    for sector in (9, 2, 13, 6, 17, 10, 14):
+        pos = offset(67, sector)
+        expected[pos:pos + 256] = bytes(256)
+    pos = offset(68, 0)
+    expected[pos:pos + 256] = bytes(256)
+    for index in range(16):
+        pos = offset(68, (11 * (index + 1)) % 18)
+        expected[pos:pos + 256] = roster[index * 256:(index + 1) * 256]
+    return expected
+
+
+def boot(session, work, boot_end, codewheel="Y", reset=False):
     # With sound emulation disabled VICE reads $FF from TED's volume register,
     # so the original intro fade cannot see that the volume has reached zero.
     session.command('resset "SoundDeviceName" "dummy"')
@@ -36,7 +52,17 @@ def boot(session, work, boot_end, codewheel="Y"):
     boot = (SRC / "bardstale3-d82-exo.prg").read_bytes()
     assert session.memory(0x1001, len(boot) - 2) == boot[2:]
     trainer = read_trainer_symbols()
-    hit(session, 0x100d, trainer["CodewheelKey"])
+    from vice_session import read_symbols
+    ask = read_symbols(SRC / "reset.labels")["ask"]
+    hit(session, 0x100d, ask)
+    session.command("step 10000")  # Let TED draw the whole reset prompt.
+    hit(session, None, ask)
+    disk = work / "card" / "GAME.D82"
+    expected = disk.read_bytes()
+    session.command(f'screenshot "{work / "reset-choice.png"}" 2')
+    (work / "key.txt").write_text("10 3 1\n" if reset else "10 4 7\n")
+    hit(session, None, trainer["CodewheelKey"])
+    assert disk.read_bytes() == (reset_image(expected) if reset else expected)
     session.command("step 10000")
     session.command(f'screenshot "{work / "codewheel-choice.png"}" 2')
     key_path = work / "key.txt"
@@ -72,7 +98,10 @@ def boot(session, work, boot_end, codewheel="Y"):
             keyboard.join()
             key_path.unlink(missing_ok=True)
 
-    key_until(7, 4, 0x4075)  # Space dismisses the splash.
+    if reset:
+        key_until(3, 6, 0x4075)  # U must also enter the game on D82.
+    else:
+        key_until(7, 4, 0x4075)  # Space dismisses the splash.
     hit(session, None, 0x0663)
     assert hit(session, None, 0x67f8, 0x67fb) == 0x67f8
     assert session.memory(0x6ad8, 1) == b"\x01"

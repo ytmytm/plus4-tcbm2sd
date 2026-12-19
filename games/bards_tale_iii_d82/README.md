@@ -7,6 +7,12 @@ by Maciej 'YTM/Elysium' Witkowiak
 [Csory's Plus/4 version](../bards_tale_iii/). I put Boot, Character,
 Dungeon A and Dungeon B on one disk.
 
+I used the Character disks from [Bard's Tale Online](https://bardstaleonline.com/bt3/downloads).
+I kept the C64 source as [`bt3-c64.d64`](../bards_tale_tcbm/character-disks/bt3-c64.d64)
+and the Apple II copy I compared it with as [`bt3-apple2.dsk`](../bards_tale_tcbm/character-disks/bt3-apple2.dsk).
+The DSK in the archive is two bytes short (143358 bytes). I left it as
+downloaded. All seven records are complete.
+
 # Notes
 
 Mount [bards_tale_iii.d82](../bards_tale_iii.d82?raw=true) on TCBM2SD device 8
@@ -17,11 +23,35 @@ LOAD"BARDS TALE III",8,1
 RUN
 ```
 
+The Plus/4 disk I found had a saved game in Hiroshima. I kept it on
+the D82 and reconstructed the starting state using the C64 character
+disk. I checked the starting party against the Apple II version.
+
+At `RESET CHARACTER DISK (Y/N)?` press **N** to keep your saves.
+**Y erases the saved game, roster and stored items.** Copy the D82
+first if you want a backup. After a reset you start at the Refugee Camp
+with an empty storage room and just the six original characters on the
+roster. Press A and select `*Interplayers` to add the whole party.
+
 At `DO YOU WANT TO USE CODEWHEEL (Y/N)?` press Y to play as usual or N
 to have the game answer its own questions. This lasts until you restart.
 
-The game switches sides automatically and saves to the D82. For the U/Utility
-backup and transfer options you'll still need the separate D64s.
+The game switches sides automatically and saves to the D82. I disabled
+U (Utilities) on this image. You can still use it on the separate D64s.
+
+All six C64 characters and the `*Interplayers` party entry match the
+Apple II records byte for byte. The DOS party has the same
+six names in the same order.
+
+To check `src/roster.bin`, take 128 bytes at each offset in order.
+
+| Character disk | Ironpants, Greenbolt, Gwendolyn, Shadow, Morganna, Runeflinger, *Interplayers |
+| --- | --- |
+| C64 D64 | $23D00, $23680, $23D80, $23600, $24100, $24180, $23A00 |
+| Apple II DSK | $22000, $22E80, $22080, $22E00, $22D00, $22D80, $22C00 |
+
+The reset writes and reads back 24 sectors on tracks 67 and 68.
+The VICE test compares the whole disk before the title screen.
 
 ## Makefile
 
@@ -69,8 +99,8 @@ Pass `--pi1551 /path/to/pi1551` to use another build of the same backend.
 ## Recorded campaign opening
 
 Run `make -C bards_tale_iii_d82/src campaign` from the games directory with the
-same VICE backend and FFmpeg. The test boots a fresh copy of the D82, declines
-the supplied save, assembles the party in the Refugee Camp and follows the
+same VICE backend and FFmpeg. The test boots a fresh copy of the D82, resets
+the Character disk, assembles the party in the Refugee Camp and follows the
 walkthrough through the Wilderness, Skara Brae and the Review Board to the
 Mad God's Temple. The party gives the priest the walkthrough password, descends
 from the Catacombs into the Tunnels and reaches the clue for the next dungeon.
@@ -85,37 +115,41 @@ running the original game menus, movement and map scripts.
 
 ## Full D82 campaign verification
 
-I played through the D82 before adding the trainer, at commit `e641c35`, with SHA-256
-`536425cd8e79a3001ea2e7f4577060999a755ed3b817f4fd11782f42934c9976`.
-I started a new party in the Refugee Camp and played through the main
-quests, freed all six statues in Malefia and got to Tarjan's epilogue.
-I used VICE with TCBM2SD and automatic disk changes. Twice I had to
-restart VICE and continue with the same party from a checkpoint.
+I booted a copy of the D82, answered Y to reset and N for the codewheel.
+I added the six members of `*Interplayers` one at a time, with Shadow
+third and Gwendolyn fourth. I bought wineskins at the Scrapwood Tavern.
 
-For this run I raised the party's stats and combat magic, topped up spell
-points and skipped random encounters. I left the quest items, puzzles,
-travel spells and scripted fights to the game.
+I played through all six worlds, freed all six statues in Malefia and
+defeated Tarjan. I recorded 9868 keys and 6974 frames through the last
+page of the epilogue. I didn't reload any snapshots on the way.
 
-I kept the recordings locally in `tests/build/verified-full-campaign/`. There is an
-accelerated MP4, the ending images and a recording archive with key logs,
-monitor commands, emulator snapshots and instructions for independent
-checkpoint replays. The VICE screenshots clip the lower part of the picture.
-The archive includes the full ending bitmap and frames with the scrolling
-speech rendered from VICE RAM. YAPE 1.3.0 also displayed the same bitmap
-with the lower part visible.
+I used xplus4 with the TCBM2SD test backend. I boosted the party's stats
+and combat magic in RAM, revived fallen characters, sped up the text and
+skipped random encounters. I got the items and travel spells in the game.
 
-Run this from `games/` to check the extracted recording against the D82.
+I checked the storage room separately. It was empty after the reset.
+When I returned from Tarmitia the elder said he'd put the prizes there.
+The game wrote ten items at the end of track 67 sector 14 and their
+charges on track 68 sector 0. I took five items from storage. I already
+had Werra's shield. These were the only two sectors that changed after
+the reset. I reset the finished disk again and compared it with the
+one I started with. They matched byte for byte.
+
+I replayed the epilogue from a snapshot taken just after the victory.
+The final bitmap and colour data matched the first run. When I tried
+replaying the battle itself from an earlier snapshot, the recorded keys
+went out of sync with the combat menus.
+
+To check the recording I kept locally, run
 
 ```sh
 python3 bards_tale_iii_d82/tests/verify_campaign_recording.py \
-    /path/to/campaign-recording /path/to/e641c35-bards_tale_iii.d82 --finished
+    /path/to/campaign-recording bards_tale_iii.d82 --finished
 ```
 
-The script checks the order of events and the disk image. Withdrawing five
-relics from storage changed five bytes in the Character disk's storage
-sector. A separate replay reproduced the whole resulting D82 byte for byte.
-Separate checkpoint replays also covered the Gelidia lenses, the Tarmitia
-battlefields, the Malefia entrance through Hawkslayer's Strifespear and the
-epilogue after defeating Tarjan.
+The script checks the image, the keys against the VICE monitor log,
+the order of the quests, the six statue messages and the epilogue.
+The earlier recording at `e641c35` started with items in storage.
+I kept support for checking that recording against its original D82.
 
 The D64 release passed a separate boot, save and restore check.

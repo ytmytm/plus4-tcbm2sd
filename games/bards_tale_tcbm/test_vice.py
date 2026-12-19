@@ -14,7 +14,7 @@ from build import D80, offset
 ROOT = Path(__file__).resolve().parent
 
 
-def boot_game(session, image, game, work):
+def boot_game(session, image, game, work, reset_disk=False):
     name = "BARDS TALE" if game == 1 else "BARDS TALE II"
     source = (ROOT.parent / "dragon_wars_d82/tests/boot.asm").read_text()
     fixture = work / "boot.asm"
@@ -39,7 +39,26 @@ def boot_game(session, image, game, work):
     session.command("delete")
     session.command("> 0527 52 55 4e 0d")  # RUN and Return in the KERNAL keyboard buffer.
     session.command("> ef 04")
+    ask = read_symbols(ROOT / f"build/{game}/reset.labels")["ask"]
+    session.run_until(None, [ask], 60)
+    session.command("delete")
+    expected = bytearray(image.read_bytes())
+    if reset_disk:
+        if game == 1:
+            roster = offset(D80, 40, 0)
+            shop = offset(D80, 48, 2)
+            party = (ROOT / "ateam.bin").read_bytes().ljust(4096, b"\0")
+        else:
+            roster = offset(D80, 41, 1)
+            shop = offset(D80, 41, 19)
+            expected[shop - 256:shop] = bytes(256)
+            party = (ROOT / "ateam2.bin").read_bytes().ljust(15 * 256, b"\0")
+        expected[roster:roster + len(party)] = party
+        expected[shop:shop + 256] = bytes(1) + b"\xff" * 22 + bytes(233)
+    key = "3 1" if reset_disk else "4 7"
+    (work / "key.txt").write_text(f"2 {key}\n")
     session.run_until(None, [intro], 60)
+    assert image.read_bytes() == expected, "Unexpected disk contents before the intro"
     session.command("delete")
     (work / "key.txt").write_text("1 7 4\n")
     session.run_until(None, [ready], 90)
@@ -140,6 +159,23 @@ def mounted_game(project, vice_data, image, work):
         session.close()
 
 
+def check_menu(session, image, game, work):
+    from replay import POLL, key_code
+
+    boot_game(session, image, game, work, reset_disk=True)
+    (work / "key.txt").unlink()
+    original = image.read_bytes()
+    session.run_until(None, [POLL[game]], 90)
+    for key in "cmut":
+        session.command(f"> 2a {key_code(key):02x}")
+        session.run_until(None, [POLL[game]], 15)
+    assert image.read_bytes() == original
+    session.command("> 2a d3")  # S starts the game.
+    session.run_until(None, [POLL[game]], 45)
+    assert session.memory(0xe0, 1) == bytes([1 if game == 1 else 7])
+    print(f"PASS {game}: reset, ignored disk commands and Guild", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("vice_project", type=Path, help="directory with tools/vice_session.py and build/vice-browser/xplus4")
@@ -151,6 +187,10 @@ def main():
             work = Path(temp)
             with mounted_game(args.vice_project, args.vice_data, image, work) as (session, mounted):
                 run_test(session, mounted, game, work)
+        with tempfile.TemporaryDirectory(prefix=f"bardstale{game}-menu-") as temp:
+            work = Path(temp)
+            with mounted_game(args.vice_project, args.vice_data, image, work) as (session, mounted):
+                check_menu(session, mounted, game, work)
 
 
 if __name__ == "__main__":

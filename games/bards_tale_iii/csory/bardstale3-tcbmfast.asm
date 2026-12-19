@@ -474,6 +474,18 @@ CodewheelQuestion:
 .pc=$17a7
 InstallD82Startup:
 .if (d82) {
+    // The launcher copies the first saved character byte to the unused
+    // byte after the JMP at $c99c. Skip Restore if there is no party.
+    lda $c99f
+    bne !+
+    lda #$4c
+    sta $06a8
+    lda #$ad
+    sta $06a9
+    lda #$06
+    sta $06aa
+!:
+
 	lda #$20
 	sta $67c7
 	lda #<SelectDisk
