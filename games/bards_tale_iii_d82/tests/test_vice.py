@@ -3,7 +3,7 @@
 
 import re
 
-from vice_fixture import boot_and_restore, hit, read_trainer_symbols, run_test
+from vice_fixture import boot, boot_and_restore, hit, read_trainer_symbols, reset_image, run_test
 from build_d82 import TRACK_OFFSETS, d64_sectors, offset, source_disk
 
 
@@ -67,5 +67,22 @@ def verify(session, work, disk, boot_end):
     print("PASS: U0 writes affect exactly one sector on Character disk", flush=True)
 
 
+def verify_reset(session, work, disk, boot_end):
+    """Make every byte in the 13 writable Character blocks differ from a fresh start."""
+    expected = reset_image(disk.read_bytes())
+    dirty = bytearray(expected)
+    for track, sectors in ((67, (9, 2, 13, 6, 17, 10, 3, 14, 7)), (68, range(18))):
+        for sector in sectors:
+            if track == 68 and sector == 7:
+                continue  # First sector of the next block ($118).
+            start = offset(track, sector)
+            dirty[start:start + 256] = bytes(b ^ 0xff for b in expected[start:start + 256])
+    disk.write_bytes(dirty)
+    boot(session, work, boot_end, reset=True)
+    assert disk.read_bytes() == expected
+    print("PASS: reset restored all 26 Character sectors and left the rest of the D82 intact")
+
+
 if __name__ == "__main__":
+    run_test(verify_reset, "reset")
     run_test(verify, "sectors")

@@ -30,6 +30,11 @@ def reset_image(original):
     for sector in (9, 2, 13, 6, 17, 10, 14):
         pos = offset(67, sector)
         expected[pos:pos + 256] = bytes(256)
+    # The storage name and item flags match the Apple II Character disk.
+    apple = (GAMES / "bards_tale_tcbm/character-disks/bt3-apple2.dsk").read_bytes()
+    for sector, start in ((3, 0x21300), (7, 0x21100)):
+        pos = offset(67, sector)
+        expected[pos:pos + 256] = apple[start:start + 256]
     pos = offset(68, 0)
     expected[pos:pos + 256] = bytes(256)
     for index in range(16):

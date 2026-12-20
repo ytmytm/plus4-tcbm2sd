@@ -14,7 +14,7 @@ all: ../../bards_tale_iii.d82
 bardstale3-d82.prg: $(ASSEMBLY) $(CSORY)/boot1.bin
 	$(JAVA) -jar "$(KICKASS)" $< -odir "$(CURDIR)" :d82=1
 
-reset.prg: bardstale3-d82.prg roster.bin $(COMMON)/reset.asm $(COMMON)/tcbm.asm
+reset.prg: bardstale3-d82.prg roster.bin $(COMMON)/character-disks/bt3-c64.d64 $(COMMON)/reset.asm $(COMMON)/tcbm.asm
 	$(ACME) -I . -I $(COMMON) -f cbm -DGAME=3 -l reset.labels -o $@ $(COMMON)/reset.asm
 
 bardstale3-d82-exo.prg: reset.prg

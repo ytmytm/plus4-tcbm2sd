@@ -154,14 +154,14 @@ check_save:
     jsr finish
     jmp $1700
 sectors:
-    !byte 9,2,13,6,17,10,14
+    !byte 9,2,13,6,17,10,3,14,7
     !byte 0,11,4,15,8,1,12,5,16,9,2,13,6,17,10,3,14
 }
 address_params:
 !if GAME = 3 {
     ldy sector
     ldx #67
-    cpy #7
+    cpy #9
     bcc +
     inx
 +   lda sectors,y
@@ -207,10 +207,15 @@ roster:
     !fill roster+16*256-*,0
 }
 !if GAME = 3 {
-    ; Six saved game sectors, storage, charges, then the 32 roster slots.
-    !fill 8*256,0
+    ; Blocks $10B-$10D (save), $10E-$10F (storage), $110-$117 (roster).
+    !fill 6*256,0
+    ; Restore the two metadata pages from the C64 Character disk.
+    !bin "../bards_tale_tcbm/character-disks/bt3-c64.d64",256,$22300
+    !fill 256,0
+    !bin "../bards_tale_tcbm/character-disks/bt3-c64.d64",256,$22700
+    !fill 256,0
     !bin "roster.bin"
-    !fill roster+24*256-*,0
+    !fill roster+26*256-*,0
 } else {
     ; Garth's shop. Unlimited stock of items 1 to 22.
     !byte 0

@@ -50,8 +50,17 @@ To check `src/roster.bin`, take 128 bytes at each offset in order.
 | C64 D64 | $23D00, $23680, $23D80, $23600, $24100, $24180, $23A00 |
 | Apple II DSK | $22000, $22E80, $22080, $22E00, $22D00, $22D80, $22C00 |
 
-The reset writes and reads back 24 sectors on tracks 67 and 68.
-The VICE test compares the whole disk before the title screen.
+The reset writes and reads back 26 sectors on tracks 67 and 68.
+Blocks $10B-$10D hold the saved game, $10E-$10F the storage room and
+$110-$117 the 32 roster slots.
+
+I used to clear just the item numbers and charges in storage (67/14
+and 68/0). This left the other two sectors of those blocks untouched.
+I now restore 67/3 and 67/7 from the C64 Character disk at $22300
+and $22700. They match the Apple II disk at $21300 and $21100.
+
+The VICE test flips every bit in all 26 sectors, answers Y and compares
+the whole disk with the expected image before the title screen.
 
 ## Makefile
 
@@ -117,10 +126,10 @@ running the original game menus, movement and map scripts.
 
 I booted a copy of the D82, answered Y to reset and N for the codewheel.
 I added the six members of `*Interplayers` one at a time, with Shadow
-third and Gwendolyn fourth. I bought wineskins at the Scrapwood Tavern.
+third and Gwendolyn fourth. I bought a wineskin at the Scrapwood Tavern.
 
 I played through all six worlds, freed all six statues in Malefia and
-defeated Tarjan. I recorded 9868 keys and 6974 frames through the last
+defeated Tarjan. I recorded 9457 keys and 7051 frames through the last
 page of the epilogue. I didn't reload any snapshots on the way.
 
 I used xplus4 with the TCBM2SD test backend. I boosted the party's stats
